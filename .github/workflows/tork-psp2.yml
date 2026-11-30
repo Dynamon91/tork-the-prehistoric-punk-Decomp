@@ -37,7 +37,7 @@ jobs:
           symbol_size=$(nm -S psp-2.0/viewer/TORK_DIAG.elf | awk '$4 == "scene_pr" {print $2}')
           test "$symbol_size" = "000afc80"
           echo "scene_pr_bytes=$((16#${symbol_size}))"
-          readelf -S psp-2.0/viewer/TORK_DIAG.elf | grep -E '\\.bss'
+          readelf -S psp-2.0/viewer/TORK_DIAG.elf | grep -F '.bss'
           readelf -l psp-2.0/viewer/TORK_DIAG.elf | grep LOAD
 
       - name: Publish PSP build outputs
