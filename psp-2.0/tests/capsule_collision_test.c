@@ -21,6 +21,17 @@ static void test_wall_height_and_walkable_slope(void) {
     assert(!tork_capsule_sweep_triangle(floor_tri, from, into, 0.18f, 1.05f));
 }
 
+static void test_ceiling_head_sweep(void) {
+    const float ceiling[3][3]={{-2,-2,1.5f},{2,-2,1.5f},{2,2,1.5f}};
+    const float from[3]={0,0,0},into[3]={0,0,0.5f};
+    const float outside_from[3]={2.3f,0,0},outside_to[3]={2.3f,0,0.5f};
+    const float falling_from[3]={0,0,0.6f},falling_to[3]={0,0,0.4f};
+    const float floor_tri[3][3]={{-2,-2,0},{2,-2,0},{2,2,0}};
+    assert(tork_capsule_ceiling_sweep_triangle(ceiling,from,into,0.18f,1.05f));
+    assert(!tork_capsule_ceiling_sweep_triangle(ceiling,outside_from,outside_to,0.18f,1.05f));
+    assert(!tork_capsule_ceiling_sweep_triangle(ceiling,falling_from,falling_to,0.18f,1.05f));
+    assert(!tork_capsule_ceiling_sweep_triangle(floor_tri,from,into,0.18f,1.05f));
+}
 static void test_invalid_geometry_is_safe(void) {
     const float degenerate[3][3] = {{0,0,0},{0,0,0},{0,0,0}};
     const float from[3] = {0,0,0};
@@ -32,6 +43,7 @@ static void test_invalid_geometry_is_safe(void) {
 int main(void) {
     test_capsule_radius_stops_before_wall();
     test_wall_height_and_walkable_slope();
+    test_ceiling_head_sweep();
     test_invalid_geometry_is_safe();
     puts("capsule collision tests: PASS");
     return 0;

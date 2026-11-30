@@ -5,4 +5,9 @@
 int tork_capsule_sweep_triangle(const float triangle[3][3],
                                 const float from[3], const float to[3],
                                 float radius, float height);
+/* Vertical upward sweep of the capsule head against a ceiling/platform underside.
+ * from/to are feet positions and must share X/Y. Returns 1 on head contact. */
+int tork_capsule_ceiling_sweep_triangle(const float triangle[3][3],
+                                        const float from[3], const float to[3],
+                                        float radius, float height);
 #endif

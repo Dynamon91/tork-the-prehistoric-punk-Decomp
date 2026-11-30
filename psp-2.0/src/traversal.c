@@ -41,6 +41,12 @@ static int walk_blocked(TorkWalk *w, TorkWall wall, void *ctx,
     return wall(ctx, from, to, WALK_RADIUS, WALK_HEIGHT);
 }
 
+static int walk_ceiling_blocked(TorkWalk *w,TorkCeiling ceiling,void *ctx,
+                                const float from[3],const float to[3]){
+    w->ceiling_sweeps++;
+    return ceiling(ctx,from,to,WALK_RADIUS,WALK_HEIGHT);
+}
+
 static void walk_axis(TorkWalk *w, TorkWall wall, void *ctx,
                       float dx, float dy) {
     if (dx == 0.0f && dy == 0.0f) return;
@@ -57,8 +63,9 @@ static void walk_axis(TorkWalk *w, TorkWall wall, void *ctx,
 }
 
 void tork_walk_step(TorkWalk *w, const float spawn[3], float dx, float dy,
-                    int jump, TorkFloor floor, TorkWall wall, void *ctx) {
-    if (!w || !finite3(spawn) || !floor || !wall ||
+                    int jump, TorkFloor floor, TorkWall wall,
+                    TorkCeiling ceiling, void *ctx) {
+    if (!w || !finite3(spawn) || !floor || !wall || !ceiling ||
         !finite3(w->p) || !isfinite(w->vz) || !isfinite(dx) || !isfinite(dy))
         return;
 
@@ -124,9 +131,20 @@ void tork_walk_step(TorkWalk *w, const float spawn[3], float dx, float dy,
         if (!w->grounded) {
             float old_z = w->p[2];
             w->vz = maxf(w->vz - WALK_GRAVITY / WALK_HZ, WALK_TERMINAL_SPEED);
-            w->p[2] += w->vz / WALK_HZ;
+            float next[3];
+            memcpy(next,w->p,sizeof next);
+            next[2] += w->vz / WALK_HZ;
+            int ceiling_hit=0;
+            if(w->vz>0.0f&&walk_ceiling_blocked(w,ceiling,ctx,w->p,next)){
+                w->vz=0.0f;
+                w->ceiling_hits++;
+                w->blocked++;
+                ceiling_hit=1;
+            }else{
+                w->p[2]=next[2];
+            }
             float h;
-            if (w->vz <= 0.0f &&
+            if (!ceiling_hit && w->vz <= 0.0f &&
                 walk_floor(floor, ctx, w->p, w->p[2] - 0.02f,
                            old_z + 0.02f, &h)) {
                 w->p[2] = h;

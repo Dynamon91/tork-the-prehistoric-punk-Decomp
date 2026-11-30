@@ -134,9 +134,27 @@ col_total measurements still require original TSC1 caches and PPSSPP runtime
 testing. The GitHub Actions build remains responsible for the complete MIPS-II
 viewer link and EBOOT.PBP packaging.
 
+## Phase 43: capsule ceiling response
+
+The diagnostic player capsule now checks upward head motion against source-derived
+collision triangles. The ceiling query uses the existing spatial block bounds,
+then tests the triangle's projected footprint against the capsule radius and
+checks whether the head crosses the triangle plane. A blocked upward sweep
+cancels vertical velocity at the previous feet position; gravity resumes on
+the next tick. This prevents the diagnostic player from jumping through
+horizontal ceilings and overhanging platforms in the supported collision model.
+
+Host tests cover ceiling contact, radius edge rejection, downward motion,
+floor rejection, and the complete jump-hit-fall-land sequence. Existing wall,
+step, fall-recovery, and traversal tests remain enabled. The implementation is
+still a conservative diagnostic approximation: player dimensions, jump speed,
+gravity and fixed-step rate are provisional, and the original Xbox contact
+solver/controller has not been recovered. See
+`reports/traversal_ceiling_phase43.txt`.
+
 ## Build and install
 
-Run `sh tests/run_phase42.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase43.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Status
 

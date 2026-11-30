@@ -1,0 +1,34 @@
+Phase 43 — player capsule ceiling response
+==========================================
+
+Implementation
+--------------
+The diagnostic traversal now performs an upward capsule-head sweep against
+source-derived collision triangles. It checks the vertical plane height at the
+closest point in the triangle's XY projection and includes the capsule radius
+when testing edge overlap. The sweep rejects vertical/degenerate projections,
+non-finite input, downward motion, and non-vertical paths.
+
+The viewer broad-phases ceiling candidates through the existing Morton-ordered
+eight-triangle bounds and then tests the original triangle records. A blocked
+jump is stopped at the previous feet position, vertical velocity is cleared,
+and gravity resumes on the following simulation tick. The diagnostic log now
+records ceiling sweeps, candidate triangles, and ceiling hits.
+
+Regression coverage
+-------------------
+- A synthetic ceiling at 1.5 world units blocks an upward jump before the
+  capsule head crosses its plane.
+- A player outside the ceiling triangle's radius does not collide.
+- Downward motion and a floor below the player are not classified as ceilings.
+- The traversal integration test verifies the player falls back and lands
+  after the blocked jump.
+- Existing wall radius/height, wall sliding, step-up, fall recovery, and
+  long-distance traversal tests remain in the suite.
+
+This remains a conservative diagnostic collision model, not the original
+Xbox contact solver. The 0.18 m radius, 1.05 m height, 30 Hz step, gravity,
+and jump speed remain provisional viewer parameters. Moving bodies, exact
+contact manifolds, animation-driven movement and original controller input
+semantics are still outstanding. Original campaign caches and PPSSPP runtime
+are required to validate this against real game scenes.

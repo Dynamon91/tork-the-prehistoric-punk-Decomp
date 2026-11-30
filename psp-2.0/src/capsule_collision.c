@@ -95,3 +95,53 @@ int tork_capsule_sweep_triangle(const float triangle[3][3],
     }
     return 0;
 }
+
+static float cross2(float ax,float ay,float bx,float by){return ax*by-ay*bx;}
+static void closest_segment_2d(float px,float py,const float a[3],
+                               const float b[3],float *qx,float *qy){
+    float dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
+    float t=den>1e-20f?((px-a[0])*dx+(py-a[1])*dy)/den:0.0f;
+    if(t<0.0f)t=0.0f;
+    if(t>1.0f)t=1.0f;
+    *qx=a[0]+t*dx;*qy=a[1]+t*dy;
+}
+int tork_capsule_ceiling_sweep_triangle(const float triangle[3][3],
+                                        const float from[3],const float to[3],
+                                        float radius,float height){
+    if(!triangle||!finite3(from)||!finite3(to)||
+       !finite3(triangle[0])||!finite3(triangle[1])||!finite3(triangle[2])||
+       !isfinite(radius)||!isfinite(height)||radius<=0.0f||height<=0.24f)
+        return 0;
+    if(to[2]<=from[2]||absf(to[0]-from[0])>1e-6f||
+       absf(to[1]-from[1])>1e-6f)return 0;
+    float e1[3],e2[3],normal[3];
+    sub3(triangle[1],triangle[0],e1);sub3(triangle[2],triangle[0],e2);
+    cross3(e1,e2,normal);
+    float normal2=dot3(normal,normal);
+    if(!isfinite(normal2)||normal2<1e-12f||
+       absf(normal[2])<1e-6f*sqrtf(normal2))return 0;
+    float px=from[0],py=from[1],qx=px,qy=py;
+    float s0=cross2(triangle[1][0]-triangle[0][0],triangle[1][1]-triangle[0][1],px-triangle[0][0],py-triangle[0][1]);
+    float s1=cross2(triangle[2][0]-triangle[1][0],triangle[2][1]-triangle[1][1],px-triangle[1][0],py-triangle[1][1]);
+    float s2=cross2(triangle[0][0]-triangle[2][0],triangle[0][1]-triangle[2][1],px-triangle[2][0],py-triangle[2][1]);
+    int inside=(s0>=-1e-6f&&s1>=-1e-6f&&s2>=-1e-6f)||
+               (s0<=1e-6f&&s1<=1e-6f&&s2<=1e-6f);
+    float best=0.0f;
+    if(!inside){
+        float x,y,dx,dy;
+        closest_segment_2d(px,py,triangle[0],triangle[1],&x,&y);
+        dx=px-x;dy=py-y;best=dx*dx+dy*dy;qx=x;qy=y;
+        closest_segment_2d(px,py,triangle[1],triangle[2],&x,&y);
+        dx=px-x;dy=py-y;
+        if(dx*dx+dy*dy<best){best=dx*dx+dy*dy;qx=x;qy=y;}
+        closest_segment_2d(px,py,triangle[2],triangle[0],&x,&y);
+        dx=px-x;dy=py-y;
+        if(dx*dx+dy*dy<best){best=dx*dx+dy*dy;qx=x;qy=y;}
+        if(best>radius*radius)return 0;
+    }
+    float plane_z=triangle[0][2]-
+        (normal[0]*(qx-triangle[0][0])+normal[1]*(qy-triangle[0][1]))/normal[2];
+    float head_from=from[2]+height,head_to=to[2]+height;
+    if(!isfinite(plane_z)||!isfinite(head_from)||!isfinite(head_to))return 0;
+    return head_from<=plane_z+1e-4f&&head_to>=plane_z-1e-4f;
+}
