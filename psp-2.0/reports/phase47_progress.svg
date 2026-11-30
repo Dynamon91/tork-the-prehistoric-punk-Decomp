@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="24" fill="#101827"/>
+<text x="54" y="66" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="700">TORK PSP 2.0 — PHASE 47</text>
+<text x="54" y="108" fill="#b9c7d8" font-family="Arial,sans-serif" font-size="18">Linked-motion regression milestone • 30 November 2026</text>
+<text x="54" y="178" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Overall engineering progress</text>
+<rect x="54" y="198" width="892" height="28" rx="14" fill="#344256"/>
+<rect x="54" y="198" width="303" height="28" rx="14" fill="#54b6a4"/>
+<text x="54" y="270" fill="#ffffff" font-family="Arial,sans-serif" font-size="44" font-weight="700">34%</text>
+<text x="165" y="266" fill="#b9c7d8" font-family="Arial,sans-serif" font-size="18">weighted engineering estimate — unchanged</text>
+<text x="54" y="322" fill="#ffffff" font-family="Arial,sans-serif" font-size="19">Phase 47: flag-plan, auxiliary lifecycle, basis-scale and rate-update tests</text>
+<text x="54" y="356" fill="#f3c969" font-family="Arial,sans-serif" font-size="17">Complete original campaign verified: 0% • PSP runtime testing: pending</text>
+<text x="54" y="390" fill="#8fa2b8" font-family="Arial,sans-serif" font-size="14">Status graphic, not a gameplay screenshot</text>
+</svg>

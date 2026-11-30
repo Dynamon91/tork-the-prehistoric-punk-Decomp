@@ -1,0 +1,23 @@
+TORK PSP 2.0 — Phase 47 linked-motion regression
+Date: 2026-11-30
+Base commit: 89877dedec7d30b11acee61e1ff64c68049fe711
+
+Scope
+- Added strict C99 regression coverage for the existing linked-motion field projection and arithmetic.
+- Verified flag normalization plans for unchanged, ordinary update, auxiliary allocation, and auxiliary release cases.
+- Verified allocation remains explicitly pending because callback-dependent post-allocation flag checks are unresolved.
+- Verified inconsistent auxiliary-presence state is rejected.
+- Verified identity/scaled/non-finite basis classification.
+- Verified zero-damping rate integration, normalization threshold, and invalid-input non-mutation.
+
+Validation
+- The Phase 47 runner first executes the complete Phase 46 regression chain.
+- It then compiles linked_motion.c with -Wall -Wextra -Werror -pedantic and runs the new test.
+- CI workflow is updated to execute Phase 47 before the PSP diagnostic build.
+
+Limits
+- This milestone validates the recovered helper layer; it does not reconstruct the Xbox allocator,
+  release callback, recursive flag handler, transform writer, contact solver, or linked-entity scheduler.
+- No new campaign gameplay is claimed. Overall engineering estimate remains 34%; verified
+  complete original campaign remains 0%.
+- PPSSPP and physical PSP runtime validation remain pending.
