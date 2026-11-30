@@ -81,6 +81,25 @@ prioritize texture-sized allocation and vertex streaming without reducing source
 texture resolution. PPSSPP runtime and physical PSP testing are still pending;
 see reports/build_phase40.txt and the [successful build run](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46432336656).
 
+## Phase 41: compact projected-scene cache
+
+The scene renderer now stores only projected XYZ for each cached source vertex.
+UV coordinates remain in the original source-derived scene vertex array and are
+attached when each triangle is submitted. This removes redundant UV copies
+without changing texture resolution, UV values, triangle ordering, clipping,
+or the camera projection.
+
+The previous cache used Project (five floats, 20 bytes) for 60,000 vertices:
+1,200,000 bytes (1.14 MiB). The compact cache uses three floats (12 bytes):
+720,000 bytes (0.69 MiB), saving 480,000 bytes (0.46 MiB) of static PSP memory.
+A compile-time size assertion prevents accidental ABI padding from invalidating
+the estimate. The host test checks the compact record layout; CI also performs
+the complete MIPS-II PSP viewer link and PBP packaging.
+
+This is a storage optimization only. It does not claim better frame rate until
+PPSSPP profiling is completed, and it does not reduce the 20.28 MiB Phase 40
+load-segment baseline by the full amount until the new ELF is measured.
+
 ## Build and install
 
 Run `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.

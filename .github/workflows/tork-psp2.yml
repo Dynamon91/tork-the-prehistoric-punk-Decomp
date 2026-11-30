@@ -24,9 +24,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld python3
 
-      - name: Run traversal and capsule tests
+      - name: Run traversal, capsule and memory-layout tests
         working-directory: psp-2.0
-        run: sh tests/run_phase40.sh
+        run: sh tests/run_phase41.sh
 
       - name: Build diagnostic PSP executable
         working-directory: psp-2.0

@@ -1,0 +1,27 @@
+Tork PSP 2.0 — Phase 41 projected-cache optimization
+
+Change
+  Replaced the per-vertex Project cache (x, y, z, u, v) with a compact
+  TorkSceneProjected record (x, y, z). UVs are read from the original
+  scene_v vertex record when a triangle is submitted.
+
+Before
+  60,000 vertices x 20 bytes = 1,200,000 bytes (1.144 MiB)
+
+After
+  60,000 vertices x 12 bytes = 720,000 bytes (0.687 MiB)
+
+Static memory reduction
+  480,000 bytes (0.458 MiB), without changing texture resolution, UV precision,
+  projection math, clipping, or source scene geometry.
+
+Validation
+  Compile-time assertion: Project remains 20 bytes on the target ABI.
+  Compile-time assertion: TorkSceneProjected is exactly 12 bytes.
+  Host layout test: included in tests/run_phase41.sh.
+  Full MIPS-II viewer build and PBP packaging: delegated to GitHub Actions.
+
+Not claimed
+  This is a static storage reduction, not a measured frame-rate gain.
+  The final ELF .bss and load-segment totals must be read from the Phase 41
+  artifact. PPSSPP runtime and physical PSP validation remain pending.
