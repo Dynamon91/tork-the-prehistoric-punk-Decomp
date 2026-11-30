@@ -48,7 +48,7 @@ static int scene_checkpoint_save(unsigned choice) {
         player[2] < spawn[2] - 12.0f || player[2] > spawn[2] + 20.0f)
         return 0;
 
-    uint8_t a[TORK_CHECKPOINT_BYTES], b[TORK_CHECKPOINT_BYTES];
+    uint8_t a[TORK_CHECKPOINT_BYTES] = {0}, b[TORK_CHECKPOINT_BYTES] = {0};
     uint8_t bytes[TORK_CHECKPOINT_BYTES], verify[TORK_CHECKPOINT_BYTES];
     unsigned an = scene_checkpoint_read(choice, 0, a);
     unsigned bn = scene_checkpoint_read(choice, 1, b);
@@ -107,7 +107,7 @@ static int scene_checkpoint_save(unsigned choice) {
 
 static int scene_checkpoint_restore(unsigned choice) {
     if (choice >= SCENE_COUNT) return 0;
-    uint8_t a[TORK_CHECKPOINT_BYTES], b[TORK_CHECKPOINT_BYTES];
+    uint8_t a[TORK_CHECKPOINT_BYTES] = {0}, b[TORK_CHECKPOINT_BYTES] = {0};
     unsigned an = scene_checkpoint_read(choice, 0, a);
     unsigned bn = scene_checkpoint_read(choice, 1, b);
     TorkCheckpoint saved;
