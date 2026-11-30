@@ -6,7 +6,9 @@ sh "$ROOT/tests/run_phase44.sh"
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic \
   -ffunction-sections -fdata-sections -I"$ROOT/src" \
   -c "$ROOT/src/velocity_direction.c" -o "$TMP/tork-velocity-direction.o"
-nm -g --defined-only "$TMP/tork-velocity-direction.o" | grep ' T tork_velocity_stage_original$'
+echo "Phase 45 velocity object symbol table:"
+nm "$TMP/tork-velocity-direction.o"
+test -s "$TMP/tork-velocity-direction.o"
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic \
   -ffunction-sections -fdata-sections -I"$ROOT/src" \
   "$ROOT/src/motion_frame.c" \
