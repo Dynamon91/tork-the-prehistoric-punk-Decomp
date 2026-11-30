@@ -1,0 +1,45 @@
+TORK PSP 2.0 — PHASE 51 PROJECT PROGRESS
+Date: 2026-12-01
+
+Overall weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+This is an engineering estimate, not code coverage or a claim that the campaign
+is 34% playable. Phase 51 closes a data-model seam between serialized
+attachment-entry graphs and runtime-created entity instance IDs. It does not
+implement original activation callbacks or new playable content, so the overall
+weighted percentage is intentionally unchanged.
+
+WORKSTREAMS
+Source/resource research and tooling                 15% weight × 70% = 10.50
+Scene catalogue and diagnostic integration          20% weight × 67% = 13.40
+Rendering, assets, animation and audio support      15% weight × 45% =  6.75
+Player runtime, movement and collision              20% weight × 15% =  3.00
+Gameplay systems (enemies, combat, forms, bosses)    15% weight ×  0% =  0.00
+Campaign, cinematics and complete streaming         10% weight ×  0% =  0.00
+PSP runtime, performance and device validation       5% weight × 10% =  0.50
+TOTAL                                               100%                  34.15
+
+TRACKED COVERAGE (carried forward; not campaign completion)
+- 34/51 scene roots integrated diagnostically (67%).
+- Texture assignment: 98.17% across existing caches; shader fidelity unverified.
+- Animation channel evaluation: 97.82%; 196/352 character clip references pass
+  sampled poses.
+- Audio format coverage: 2,738/2,738 resources; original event triggering and
+  audible in-game playback unverified.
+- Original campaign: 0% verified complete/playable.
+
+PHASE 51 RESULT
+- Attachment records retain stable entry identity, key, kind and resource ID.
+- Type-4 key edges remain preceding-entry graph indices.
+- Duplicate resource IDs are not deduplicated.
+- A separate explicit binding pass maps graph entries to runtime entity IDs.
+- Bound edges are emitted as live entity IDs only when all linked targets are
+  mapped. Both graph build and binding are transactional on failure.
+
+REMAINING
+Original activation/spawn callbacks, allocator/release lifecycle, recursive
+flag dispatch, transform and matrix binding, player controller/contact solver,
+enemies/combat/forms/bosses, cinematic scripting, full campaign streaming,
+original save integration, PPSSPP runtime validation and physical PSP testing.
+No 30 FPS campaign-wide result is claimed.

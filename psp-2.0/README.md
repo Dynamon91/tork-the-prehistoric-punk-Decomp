@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 50
+# Tork: Prehistoric Punk — PSP 2.0, Phase 51
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 50
+## Current project progress — Phase 51
 
-![Tork PSP 2.0 Phase 50 progress milestone](reports/phase50_progress.svg)
+![Tork PSP 2.0 Phase 51 progress milestone](reports/phase51_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase50.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase51.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -347,12 +347,48 @@ child activation, transform binding and viewer integration remain outstanding.
 The weighted estimate stays at 34% (34.15/100); verified complete campaign
 playability remains 0%. GitHub Actions [run 46512368901](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46512368901) passed the Phase 40–50 host regressions, MIPS-II diagnostic build and projected-cache allocation guard. The [diagnostic EBOOT.PBP and TORK_DIAG.elf](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46512368901/artifacts/15422353468) are available; PPSSPP execution is still pending. See `reports/attachment_links_phase50.txt`.
 
+
+## Phase 51: attachment resource-to-instance graph
+
+The attachment table is now materialized as a stable node graph. Each node
+retains its attachment-entry index, key, kind and serialized resource ID;
+type-4 edges are stored as flattened references to preceding attachment
+entries. Duplicate resource IDs are not collapsed, so two attachment records
+that reference the same source resource remain two distinct instance slots.
+
+A second, transactional binding step accepts the live entity IDs produced by
+the runtime instantiator, indexed by attachment-entry index. It converts graph
+edges into live entity IDs only after every linked target has a valid instance.
+Entries without a resource reference must remain unbound; resource-backed
+entries may remain unbound when they are not live entities. The caller decides
+whether repeated resource references produce separate instances or an explicit
+shared instance by supplying the corresponding IDs.
+
+This closes the data-model gap between attachment-table indices and runtime
+entity IDs without inventing the original Xbox spawn callback, heap allocator,
+or activation order. It does not yet spawn entities, execute child activation,
+bind transforms, or update the PSP viewer. The original source-level mapping
+policy and callback side effects still require recovery and runtime data.
+
+Run:
+
+```sh
+sh tests/run_phase51.sh
+```
+
+The tests cover resource-reference retention, duplicate-resource entries,
+prior-entry edge resolution, live-ID edge projection, missing target rollback,
+invalid mappings, and insufficient storage. Overall weighted progress remains
+**34% (34.15/100)** and verified complete campaign playability remains **0%**.
+PPSSPP execution and physical PSP testing remain pending. See
+`reports/attachment_graph_phase51.txt`.
+
 ## Build and install
 
-Run `sh tests/run_phase50.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase51.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 
 All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
 
-See the [Phase 50 progress assessment](reports/project_progress_phase50.txt), the [Phase 50 milestone picture](reports/phase50_progress.svg), and the [Phase 50 technical report](reports/attachment_links_phase50.txt).
+See the [Phase 51 progress assessment](reports/project_progress_phase51.txt), the [Phase 51 milestone picture](reports/phase51_progress.svg), and the [Phase 51 technical report](reports/attachment_graph_phase51.txt).

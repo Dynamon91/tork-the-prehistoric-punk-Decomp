@@ -36,4 +36,36 @@ int tork_attach_entry_links(const TorkAttach*,uint32_t,uint8_t,uint32_t*,uint16_
  * The variant is explicit: this API does not infer that placement variant
  * selects the attachment vector's allocation class. */
 int tork_scene_post_attachment_links(const TorkSceneEntityPost*,uint32_t,uint8_t,uint32_t*,uint16_t,TorkEntityLinks*);
+/* A graph node preserves attachment-entry identity and its serialized resource
+ * reference. Resource IDs are not live runtime entity IDs. Duplicate resource
+ * references remain separate nodes. Links are flattened prior-entry indices. */
+typedef struct {
+ uint32_t entry_index,key,resource_id,first_link;
+ uint16_t link_count;
+ uint8_t kind,has_resource;
+} TorkAttachGraphNode;
+typedef struct {
+ TorkAttachGraphNode *nodes;
+ uint32_t *links;
+ uint32_t node_count,node_capacity,link_count,link_capacity;
+} TorkAttachGraph;
+/* Runtime binding is supplied by the entity-instantiation layer. entity_ids is
+ * indexed by attachment entry; use TORK_NULL_ID for entries that did not
+ * produce a live entity. Every link target must have a live ID. */
+typedef struct {
+ uint32_t entry_index,key,resource_id,entity_id,first_link;
+ uint16_t link_count;
+ uint8_t kind,has_resource;
+} TorkAttachLiveNode;
+typedef struct {
+ TorkAttachLiveNode *nodes;
+ uint32_t *links;
+ uint32_t node_count,node_capacity,link_count,link_capacity;
+} TorkAttachLiveGraph;
+int tork_attach_graph_build(const TorkAttach*,TorkAttachGraphNode*,uint32_t,
+                            uint32_t*,uint32_t,TorkAttachGraph*);
+int tork_attach_graph_bind_instances(const TorkAttachGraph*,const uint32_t*,
+                                     uint32_t,TorkAttachLiveNode*,uint32_t,
+                                     uint32_t*,uint32_t,TorkAttachLiveGraph*);
+
 #endif

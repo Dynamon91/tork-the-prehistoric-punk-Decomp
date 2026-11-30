@@ -1,0 +1,46 @@
+# Phase 51 — attachment resource-to-instance graph
+Date: 2026-12-01
+Base commit: 7e6d4378ce5d8d504e446d515f71befffef9ea05
+
+## Implementation
+- Materializes every attachment-table record as a stable graph node.
+- Retains entry index, key, kind, and the serialized resource reference.
+- Stores type-4 edges as flattened references to preceding attachment entries.
+- Preserves duplicate resource IDs as separate attachment nodes; it does not
+  deduplicate resources or pretend an attachment index is a resource ID.
+- Adds a separate runtime binding pass. The caller supplies one live entity ID
+  per attachment entry, indexed by entry index. Edges are projected to those
+  IDs only when every linked target has a live instance.
+- Null resource references and non-resource entry kinds remain explicitly
+  unbound. The caller may leave resource-backed non-entity entries unbound.
+- Both passes preflight all structure and capacity before writing. Failure
+  leaves output descriptors, edge storage and output graph views unchanged.
+
+## Semantics and limits
+The new graph is a data-model bridge, not an Xbox activation implementation.
+It does not infer that every referenced resource is an entity, choose whether
+repeated resource references share one live object, allocate entity memory,
+run recursive flag handlers, bind matrices, or execute child callbacks.
+Those actions remain the responsibility of the recovered runtime instantiator.
+The live-ID mapping is explicit input rather than a guessed conversion.
+
+## Regression coverage
+- Resource IDs and attachment entry identities remain distinct.
+- Duplicate resource references preserve separate graph nodes.
+- Type-4 duplicate edges remain duplicated and resolve to prior entries.
+- Live entity IDs replace entry indices only in the bound graph.
+- Missing live targets return unresolved without modifying caller storage.
+- Non-resource entries cannot be assigned live entity IDs.
+- Invalid graph edges and insufficient storage are rejected transactionally.
+- The Phase 40–50 regression chain runs before the Phase 51 suite.
+
+Run:
+```sh
+sh tests/run_phase51.sh
+```
+
+## Progress assessment
+Weighted engineering estimate remains 34.15/100 (34%). This phase improves
+the attachment/runtime data bridge but does not yet add player control,
+enemy behaviour, campaign streaming, cinematics or verified playable content.
+Complete original campaign playability remains 0%.

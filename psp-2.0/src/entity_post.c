@@ -97,3 +97,114 @@ int tork_scene_post_attachment_links(const TorkSceneEntityPost *scene,
  return tork_attach_entry_links(&scene->attachment,attachment_entry,variant,
                                 storage,storage_capacity,out);
 }
+
+
+static int attach_graph_valid(const TorkAttachGraph *g) {
+ uint32_t cursor=0;
+ if(!g||g->node_count>g->node_capacity||g->link_count>g->link_capacity||
+    (g->node_count&&!g->nodes)||(g->link_count&&!g->links))return 0;
+ for(uint32_t i=0;i<g->node_count;i++){
+  const TorkAttachGraphNode *n=&g->nodes[i];
+  if(n->entry_index!=i||n->first_link!=cursor||cursor>g->link_count||
+     n->link_count>g->link_count-cursor||n->has_resource>1u)return 0;
+  if(n->kind!=1u&&n->kind!=3u&&n->kind!=4u)return 0;
+  if((n->has_resource!=0u)!=(n->resource_id!=TORK_NULL_ID))return 0;
+  if((n->kind==3u&&n->has_resource)||(n->kind!=4u&&n->link_count))return 0;
+  for(uint32_t j=0;j<n->link_count;j++)
+   if(g->links[cursor+j]>=i)return 0;
+  cursor+=n->link_count;
+ }
+ return cursor==g->link_count;
+}
+
+/* Materialize each serialized attachment record as a stable graph node.
+ * The resource ID is copied from that record's reference-array slot. A node
+ * index is never rewritten as a resource ID or a runtime entity ID. */
+int tork_attach_graph_build(const TorkAttach *a,TorkAttachGraphNode *nodes,
+                            uint32_t node_capacity,uint32_t *links,
+                            uint32_t link_capacity,TorkAttachGraph *out) {
+ uint32_t required=0;
+ TorkAttachGraph candidate;
+ if(!a||!a->data||!out)return -1;
+ if(a->count>node_capacity||(a->count&&!nodes))return -1;
+ for(uint32_t i=0;i<a->count;i++){
+  TorkAttachEntry e;
+  if(!tork_attach_entry(a,i,&e))return -1;
+  if(e.kind!=4u&&e.link_count)return -1;
+  if(e.link_count>UINT32_MAX-required)return -1;
+  for(uint32_t j=0;j<e.link_count;j++){
+   uint32_t target;
+   if(!tork_attach_link(a,i,j,&target)||target>=i)return -1;
+  }
+  required+=e.link_count;
+ }
+ if(required>link_capacity||(required&&!links))return -1;
+ candidate.nodes=nodes;candidate.node_capacity=node_capacity;
+ candidate.links=links;candidate.link_capacity=link_capacity;
+ candidate.node_count=a->count;candidate.link_count=required;
+ uint32_t cursor=0;
+ for(uint32_t i=0;i<a->count;i++){
+  TorkAttachEntry e;
+  if(!tork_attach_entry(a,i,&e))return -1;
+  TorkAttachGraphNode n;
+  n.entry_index=i;n.key=e.key;n.resource_id=e.ref;
+  n.first_link=cursor;n.link_count=(uint16_t)e.link_count;
+  n.kind=(uint8_t)e.kind;
+  n.has_resource=(uint8_t)((e.kind==1u||e.kind==4u)&&e.ref!=TORK_NULL_ID);
+  if(!n.has_resource)n.resource_id=TORK_NULL_ID;
+  nodes[i]=n;
+  for(uint32_t j=0;j<e.link_count;j++){
+   uint32_t target;
+   if(!tork_attach_link(a,i,j,&target))return -1;
+   links[cursor++]=target;
+  }
+ }
+ *out=candidate;
+ return 1;
+}
+
+/* Bind graph nodes to runtime-created entity instances. The caller supplies
+ * one ID per attachment entry, indexed by entry index. Resource IDs are not
+ * assumed to be entity IDs; resource-backed non-entity entries may stay null.
+ * A missing linked target returns 0 (unresolved); invalid input returns -1.
+ * No caller storage is written unless the complete mapping can be produced. */
+int tork_attach_graph_bind_instances(const TorkAttachGraph *g,
+                                     const uint32_t *entity_ids,
+                                     uint32_t entity_id_count,
+                                     TorkAttachLiveNode *nodes,
+                                     uint32_t node_capacity,
+                                     uint32_t *links,uint32_t link_capacity,
+                                     TorkAttachLiveGraph *out) {
+ TorkAttachLiveGraph candidate;
+ if(!out||!attach_graph_valid(g))return -1;
+ if(entity_id_count!=g->node_count||(g->node_count&&!entity_ids)||
+    g->node_count>node_capacity||(g->node_count&&!nodes)||
+    g->link_count>link_capacity||(g->link_count&&!links))return -1;
+ for(uint32_t i=0;i<g->node_count;i++){
+  const TorkAttachGraphNode *n=&g->nodes[i];
+  if(!n->has_resource&&entity_ids[i]!=TORK_NULL_ID)return -1;
+ }
+ for(uint32_t i=0;i<g->node_count;i++){
+  const TorkAttachGraphNode *n=&g->nodes[i];
+  for(uint32_t j=0;j<n->link_count;j++){
+   uint32_t target=g->links[n->first_link+j];
+   if(entity_ids[target]==TORK_NULL_ID)return 0;
+  }
+ }
+ candidate.nodes=nodes;candidate.node_capacity=node_capacity;
+ candidate.links=links;candidate.link_capacity=link_capacity;
+ candidate.node_count=g->node_count;candidate.link_count=g->link_count;
+ for(uint32_t i=0;i<g->node_count;i++){
+  const TorkAttachGraphNode *src=&g->nodes[i];
+  TorkAttachLiveNode dst;
+  dst.entry_index=src->entry_index;dst.key=src->key;
+  dst.resource_id=src->resource_id;dst.entity_id=entity_ids[i];
+  dst.first_link=src->first_link;dst.link_count=src->link_count;
+  dst.kind=src->kind;dst.has_resource=src->has_resource;
+  nodes[i]=dst;
+ }
+ for(uint32_t i=0;i<g->link_count;i++)
+  links[i]=entity_ids[g->links[i]];
+ *out=candidate;
+ return 1;
+}
