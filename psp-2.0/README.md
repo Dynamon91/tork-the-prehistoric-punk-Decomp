@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 46
+# Tork: Prehistoric Punk — PSP 2.0, Phase 48
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 46
+## Current project progress — Phase 48
 
-![Tork PSP 2.0 Phase 45 progress milestone](reports/phase46_progress.svg)
+![Tork PSP 2.0 Phase 48 progress milestone](reports/phase48_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase46.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase48.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -263,12 +263,41 @@ continues to use its provisional capsule traversal. The weighted project
 estimate remains 34% (34.15/100); complete original campaign playability
 remains 0% verified. See reports/motion_runtime_phase46.txt.
 
+## Phase 48: linked graph scene-runtime bridge
+
+Added a linked-runtime node exporter that projects the current linked position,
+anchor and motion velocity into the caller-owned graph snapshot. The new
+`tork_motion_runtime_step_linked` entry point validates that the graph's owner
+node exactly matches the runtime state before advancing a candidate frame.
+
+For the supported graph path, the runtime composes the recovered directional
+velocity stage with the position prefix and linked displacement correction.
+When a collider is supplied, a new resolved-transform reindex path reloads the
+original collision tree and rebuilds broadphase bounds from the candidate
+matrix. Runtime state and collider state commit together only after both
+operations succeed.
+
+Tests cover linked graph displacement, matching collider update, stale graph
+snapshot rejection, missing link descriptor rejection, unbound entity rejection
+and rollback on collision-resource failure. Run:
+
+```sh
+sh tests/run_phase48.sh
+```
+
+This is a graph-snapshot integration seam, not the original Xbox linked-transform
+writer or auxiliary allocation/release lifecycle. The viewer/player controller
+does not yet use this runtime. Scheduler order, geometric contact generation,
+PPSSPP execution and physical PSP testing remain unresolved. The weighted
+estimate remains 34% (34.15/100); complete original campaign playability
+remains 0% verified. See `reports/linked_runtime_phase48.txt`.
+
 ## Build and install
 
-Run `sh tests/run_phase46.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase48.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 
 All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
 
-See the [Phase 46 progress assessment](reports/project_progress_phase46.txt) and the [Phase 46 milestone picture](reports/phase46_progress.svg).
+See the [Phase 48 progress assessment](reports/project_progress_phase48.txt) and the [Phase 48 milestone picture](reports/phase48_progress.svg).

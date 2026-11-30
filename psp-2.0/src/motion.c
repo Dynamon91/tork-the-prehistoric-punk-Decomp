@@ -30,9 +30,17 @@ static int update(TorkMotion*s,const float p[3],TorkMotionEvent*e,int add){
 }
 int tork_motion_set(TorkMotion*s,const float p[3],TorkMotionEvent*e){return update(s,p,e,0);}
 int tork_motion_add(TorkMotion*s,const float p[3],TorkMotionEvent*e){return update(s,p,e,1);}
+int tork_motion_reindex_resolved(const TorkResourceSet*set,const TorkMotion*m,TorkSceneCollider*c,void*buf,size_t cap){
+ if(!set||!m||!c||!buf||m->entity!=c->entity)return -1;
+ for(unsigned i=0;i<16;i++)if(!isfinite(m->placement.m[i]))return -1;
+ size_t n;TorkCollisionTree t;
+ if(!tork_set_read(set,c->collision,buf,cap,&n)||!tork_tree_open(buf,n,&t))return -1;
+ c->placement=m->placement;
+ tork_tree_world_bounds(&c->placement,t.lo,t.hi,c->lo,c->hi);
+ return 1;
+}
 int tork_motion_reindex(const TorkResourceSet*set,const TorkMotion*m,TorkSceneCollider*c,void*buf,size_t cap){
  if(!set||!m||!c||!buf||m->entity!=c->entity)return -1;
  if((m->entity_flags&0x80u)||!(m->entity_flags&1u))return 0;
- size_t n;TorkCollisionTree t;if(!tork_set_read(set,c->collision,buf,cap,&n)||!tork_tree_open(buf,n,&t))return -1;
- c->placement=m->placement;tork_tree_world_bounds(&c->placement,t.lo,t.hi,c->lo,c->hi);return 1;
+ return tork_motion_reindex_resolved(set,m,c,buf,cap);
 }

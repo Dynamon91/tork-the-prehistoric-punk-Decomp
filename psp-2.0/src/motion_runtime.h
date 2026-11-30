@@ -3,8 +3,6 @@
 
 #include "motion_frame.h"
 
-/* Runtime-owned entity state. The auxiliary block is stored beside the entity
- * so candidate state can be copied and committed atomically. */
 typedef struct {
     TorkMotion entity;
     TorkMotionCore core;
@@ -12,17 +10,7 @@ typedef struct {
     int aux_present;
 } TorkMotionRuntime;
 
-/* Advances one direct-placement scene entity through the recovered directional
- * velocity and position stages. Only entity_flags bit 0 set and bit 0x80 clear
- * are supported: linked entities and unresolved auxiliary lifecycle callbacks
- * remain deferred.
- *
- * If collider is non-null, resources and caller-owned scratch must be supplied;
- * the collision tree is re-read and its world bounds are rebuilt from the
- * candidate transform before either runtime or collider state is committed.
- *
- * 1 committed, 0 unsupported/unresolved stage, -1 invalid input or resource.
- * The caller still chooses the frame order; neither order is asserted original. */
+/* Direct-placement runtime entry point. The caller chooses frame order. */
 int tork_motion_runtime_step(
     TorkMotionRuntime *runtime,
     TorkSceneCollider *collider,
@@ -30,6 +18,39 @@ int tork_motion_runtime_step(
     void *collision_scratch,
     size_t collision_scratch_bytes,
     const TorkMotionFrameOriginalInput *input,
+    TorkMotionFrameOrder order);
+
+/* A linked graph frame carries an immutable snapshot. owner_node identifies the
+ * snapshot entry corresponding to runtime.entity. The entry's position,
+ * anchor and velocity must exactly match the runtime state at frame start.
+ * The caller retains graph ownership and refreshes the node before next frame. */
+typedef struct {
+    TorkMotionFrameOriginalInput frame;
+    uint32_t owner_node;
+} TorkMotionLinkedRuntimeInput;
+
+/* Export runtime linked state into a caller-owned graph node. Graph flags and
+ * link index are caller-owned metadata and are preserved verbatim. */
+int tork_motion_runtime_linked_node(
+    const TorkMotionRuntime *runtime,
+    uint32_t flags,
+    uint32_t link,
+    TorkMotionNode *out);
+
+/* Advances a linked entity through the recovered position prefix and linked
+ * displacement graph using the caller's node/link snapshot. This is not the
+ * unresolved Xbox linked-transform writer or auxiliary allocator/releaser.
+ * A collider is reindexed only after the candidate matrix has been advanced.
+ *
+ * 1 committed, 0 unsupported/unbound/lifecycle path, -1 invalid input/resource
+ * or stale graph snapshot. Frame order remains caller-selected. */
+int tork_motion_runtime_step_linked(
+    TorkMotionRuntime *runtime,
+    TorkSceneCollider *collider,
+    const TorkResourceSet *resources,
+    void *collision_scratch,
+    size_t collision_scratch_bytes,
+    const TorkMotionLinkedRuntimeInput *input,
     TorkMotionFrameOrder order);
 
 #endif

@@ -1,0 +1,38 @@
+# Phase 48 — linked graph scene-runtime bridge
+Date: 2026-11-30
+Base: Phase 47 commit 986f784c68a4dd9fa94c0dcf119e41101c0a762a
+
+## Implementation
+- Added a linked-runtime node exporter that projects linked position, anchor and
+  current velocity into the caller-owned TorkMotionNode graph format. Graph
+  flags and link indices remain caller-owned metadata.
+- Added tork_motion_runtime_step_linked. It requires a bound linked entity and
+  a graph snapshot whose owner node exactly matches runtime state at frame entry.
+- When core flag 0x400 requests linked displacement, the owner node link index
+  must match the selected descriptor and the descriptor must be present.
+- The frame is evaluated on private runtime copies through the recovered
+  directional velocity stage, position prefix and linked displacement graph.
+- Added tork_motion_reindex_resolved so collision bounds can be rebuilt from a
+  transform already advanced by the supplied graph snapshot. The existing
+  direct-placement reindex API keeps its linked-entity guard.
+- Runtime and collider commit together only after frame and collision-resource
+  validation both succeed.
+
+## Regression coverage
+- Linked graph displacement and collider placement/bounds commit together.
+- Stale owner-node position is rejected without runtime mutation.
+- Missing link descriptor is rejected without runtime mutation.
+- Collision resource failure rolls back runtime and collider byte-for-byte.
+- Unbound linked entity is rejected without writes.
+- Full Phase 47 suite remains chained before the new tests.
+
+## Limits
+This is a graph-snapshot integration seam, not a reconstruction of the original
+Xbox linked-transform writer, recursive flag handler, auxiliary allocator or
+release callback. It does not infer frame scheduler order, generate geometric
+contacts, or wire linked entities into the PSP viewer/player controller.
+Unresolved position lifecycle cases still return without commit. PPSSPP and
+physical PSP runtime verification remain pending.
+
+The weighted engineering estimate remains 34.15/100, rounded to 34%.
+Verified complete original campaign playability remains 0%.
