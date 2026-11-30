@@ -21,6 +21,7 @@ static int finite3(const float *p) {
     return isfinite(p[0]) && isfinite(p[1]) && isfinite(p[2]);
 }
 
+static float absf(float x) { return x < 0.0f ? -x : x; }
 static float maxf(float a, float b) { return a > b ? a : b; }
 
 static int segment_triangle(const float from[3], const float to[3],
@@ -32,7 +33,7 @@ static int segment_triangle(const float from[3], const float to[3],
     sub3(c, a, edge2);
     cross3(direction, edge2, h);
     float determinant = dot3(edge1, h);
-    if (fabsf(determinant) < 1e-7f) return 0;
+    if (absf(determinant) < 1e-7f) return 0;
     float inverse = 1.0f / determinant;
     sub3(from, a, s);
     float u = dot3(s, h) * inverse;
