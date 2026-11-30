@@ -36,7 +36,7 @@ static int scene_load(unsigned choice){if(choice>=SCENE_COUNT)return 0;uint8_t h
  scene_textured=0;for(unsigned i=0;i<snt;i++){for(int j=0;j<3;j++)if(scene_t[i][j]>=snv)goto done;if(scene_t[i][3]!=65535){if(scene_t[i][3]>=snx)goto done;scene_textured++;}}
  for(unsigned i=0;i<snc;i++)for(int j=0;j<3;j++)for(int k=0;k<3;k++)if(!isfinite(scene_col[i][j][k])||absf(scene_col[i][j][k])>1e5f)goto done;
  for(int j=0;j<3;j++)if(!isfinite(spawn[j])||absf(spawn[j])>1e5f)goto done;
- {uint8_t extra;if(sceIoRead(f,&extra,1)!=0)goto done;}tork_visual_bounds(visual_bounds,scene_v,scene_t,snt);tork_collision_bounds(collision_bounds,scene_col,snc);ok=1;
+ {uint8_t extra;if(sceIoRead(f,&extra,1)!=0)goto done;}if(!tork_collision_spatial_order(scene_col,snc))goto done;tork_visual_bounds(visual_bounds,scene_v,scene_t,snt);tork_collision_bounds(collision_bounds,scene_col,snc);ok=1;
  done:sceIoClose(f);return ok;}
 /* Vertical floor query against source collision triangles. Dynamic objects and the original
  * Xbox contact solver are not reconstructed by this diagnostic callback. */

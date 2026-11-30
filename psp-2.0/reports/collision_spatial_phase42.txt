@@ -1,0 +1,40 @@
+Phase 42 — collision spatial ordering
+=========================================
+
+Implementation
+--------------
+The viewer validates the complete TSC1 cache first, then reorders its collision
+triangle array in-place using a 30-bit Morton key derived from each triangle
+centroid. The existing eight-triangle collision-bound blocks are rebuilt after
+the reorder. The same reordered triangles and matching bounds are used by
+ground queries, capsule sweeps, and camera-cut calculations.
+
+The sort is an in-place heapsort. It adds no persistent index array or full-size
+temporary collision buffer. Triangle records remain intact; only their order
+changes. The TSC1 exporter and file format are unchanged.
+
+Regression evidence
+-------------------
+A deterministic host fixture uses 256 triangles distributed over a 16x16 grid
+and deliberately permutes their original order. Summed XY area across
+eight-triangle block bounds changed as follows:
+
+  unsorted: 620848 square units
+  ordered:   10248 square units
+  ratio:     0.0165 (1.65%)
+  reduction: 98.35%
+
+The test verifies every input triangle is preserved exactly once, degenerate
+axes and one-element arrays are accepted, empty input is safe, and NaN input
+is rejected without mutation. Strict C99 compilation passed. AddressSanitizer
+and UndefinedBehaviorSanitizer passed. The new scene_bounds.c also compiled
+as a freestanding MIPS-II object.
+
+Interpretation and remaining validation
+----------------------------------------
+The area reduction is from a synthetic fixture only. It demonstrates that the
+existing coarse blocks become more spatially coherent; it is not an observed
+collision-query reduction on original game data and does not establish a
+frame-rate improvement. The viewer already records col_considered and col_total;
+those counters must be compared on actual TSC1 caches in PPSSPP. Full original
+campaign playability and PPSSPP runtime verification remain unclaimed.

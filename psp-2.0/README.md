@@ -1,4 +1,4 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 40
+# Tork: Prehistoric Punk — PSP 2.0, Phase 42
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
@@ -98,14 +98,45 @@ the complete MIPS-II PSP viewer link and PBP packaging. The Phase 41 build
 measured .bss at 19.68 MiB and the load segment at 19.82 MiB, down from
 20.13 MiB and 20.28 MiB respectively in Phase 40. The load-segment reduction
 is 479,936 bytes (0.46 MiB). The exact symbol size is checked automatically in
-CI. See the [successful Phase 41 build](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46436594655).
+CI. See the [successful Phase 41 build](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46437524289).
 
 This is a static-memory optimization only. It does not claim a frame-rate gain
 until PPSSPP profiling is completed.
 
+## Phase 42: spatially coherent collision cache
+
+The diagnostic scene loader now reorders the validated source-derived collision
+triangles in-place by a 30-bit Morton key computed from each triangle centroid.
+The existing eight-triangle collision-bound blocks are then rebuilt over this
+spatial order. Floor and capsule queries can reject tighter blocks before
+testing individual triangles; camera-cut queries use the same reordered array
+and matching bounds.
+
+The ordering uses an in-place heapsort. It adds no persistent index array,
+temporary collision copy, or new static collision buffer. Triangle vertex data
+is copied byte-for-byte as complete records: no triangle is dropped, split,
+retriangulated, or geometrically modified. The exporter and TSC1 cache format
+remain unchanged. Sorting is applied only after the viewer has checked cache
+sizes, indices, and finite coordinates.
+
+The host regression fixture scrambles 256 small triangles on a 16×16 grid.
+The summed XY area of eight-triangle block bounds falls from 620,848 to 10,248
+square units (1.65% of the unsorted value, a 98.35% reduction). The test also
+checks that every original triangle survives exactly once, degenerate spatial
+axes are accepted, zero-length input is safe, and NaN input is rejected without
+mutating the input. Strict C99 warnings, AddressSanitizer and
+UndefinedBehaviorSanitizer checks pass. A standalone MIPS-II object compile
+also passes.
+
+This is a synthetic spatial-locality result, not a measured reduction for the
+original game caches and not a frame-rate claim. Actual col_considered and
+col_total measurements still require original TSC1 caches and PPSSPP runtime
+testing. The GitHub Actions build remains responsible for the complete MIPS-II
+viewer link and EBOOT.PBP packaging.
+
 ## Build and install
 
-Run `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase42.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Status
 
