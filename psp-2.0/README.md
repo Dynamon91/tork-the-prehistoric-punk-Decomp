@@ -4,7 +4,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 
 ## Current project progress — Phase 49
 
-![Tork PSP 2.0 Phase 48 progress milestone](reports/phase49_progress.svg)
+![Tork PSP 2.0 Phase 49 progress milestone](reports/phase49_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -318,7 +318,7 @@ This is a reusable entity-link storage layer, not a reconstruction of Xbox
 entity activation or child dispatch. It is not yet wired into the PSP viewer.
 No new campaign gameplay is claimed, so the weighted estimate remains
 34% (34.15/100) and complete original campaign playability remains 0% verified.
-See `reports/entity_links_phase49.txt`.
+GitHub Actions [run 46508410956](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46508410956) passed the source checksum check, all Phase 40–49 host regressions, the MIPS-II diagnostic build, the projected-cache allocation check and artifact upload. The diagnostic package is available as [EBOOT.PBP and TORK_DIAG.elf](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46508410956/artifacts/15421153485). PPSSPP execution is still pending. See `reports/entity_links_phase49.txt`.
 
 ## Build and install
 

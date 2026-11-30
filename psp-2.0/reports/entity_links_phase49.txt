@@ -31,6 +31,18 @@ Run:
 sh tests/run_phase49.sh
 ```
 
+## Validation
+GitHub Actions run 46508410956 completed successfully for commit
+a5d8d12e4929785cd0390b16f532405ca293925d. The source checksum manifest passed;
+the Phase 40–49 host regression chain passed, including
+"Phase 49 bounded entity-link storage tests: PASS"; the MIPS-II diagnostic
+viewer linked successfully; the 720,000-byte projected-cache allocation
+guard passed; and the diagnostic EBOOT.PBP / TORK_DIAG.elf artifact uploaded.
+Artifact: https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46508410956/artifacts/15421153485
+The archive is 145,173 bytes and expires 2027-02-28. This is a diagnostic
+build, not a complete playable game. PPSSPP and physical PSP execution remain
+unverified.
+
 ## Limits
 This is a bounded host/runtime data-structure improvement. It does not recreate
 the Xbox heap allocator, child-entity activation callbacks, recursive entity

@@ -27,5 +27,10 @@ Independent indicators:
 - PPSSPP runtime validation and physical PSP testing: pending.
 - 30 FPS campaign-wide: not achieved or verified.
 
+Phase 49 GitHub Actions run 46508410956 passed the checksum manifest, complete
+Phase 40–49 host regression chain, MIPS-II diagnostic viewer build, projected
+cache allocation guard and artifact upload. This verifies build/test pipeline
+health only; PPSSPP and physical PSP execution remain pending.
+
 This is an engineering planning estimate, not code coverage or a claim that
 34% of the original game is playable.
