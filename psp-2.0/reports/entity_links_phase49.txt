@@ -1,0 +1,41 @@
+# Phase 49 — bounded entity-link storage
+Date: 2026-11-30
+Base commit: ccc5e8316dff2f901a29ccb9fc320e63086d9aa4
+
+## Implementation
+- Split the entity child/link vector's logical capacity from its caller-owned
+  backing-store capacity through tork_entity_links_init_bounded.
+- Preserved the existing initializer as a compatibility wrapper with a fixed
+  logical capacity.
+- Kept the recovered growth increments: 8 entries for the standard variant
+  (maximum 255), and 32 entries for the extended variant (maximum 511).
+- Growth is bounded by the supplied storage slots. The implementation does
+  not call malloc/realloc or invent the Xbox allocator; insufficient backing
+  returns -1 before changing count or logical capacity.
+- Added invariant checks for count, logical capacity, storage capacity and
+  backing-pointer consistency before add/remove operations.
+- Preserved the existing reverse-search and swap-with-last removal behaviour.
+
+## Regression coverage
+- Full standard-vector growth from 0 to 255 entries.
+- Full extended-vector growth from 0 to 511 entries.
+- Growth at each 8/32-entry boundary and the final capped capacity.
+- Insufficient backing storage leaves count and capacity unchanged.
+- Invalid initialization and malformed state are rejected.
+- Existing fixed-capacity initializer remains compatible.
+- Duplicate removal and swap-tail ordering are retained.
+- The Phase 48 motion/runtime suite runs before these new tests.
+
+Run:
+```sh
+sh tests/run_phase49.sh
+```
+
+## Limits
+This is a bounded host/runtime data-structure improvement. It does not recreate
+the Xbox heap allocator, child-entity activation callbacks, recursive entity
+dispatch, linked-transform writer, or player controller. The viewer does not
+yet consume this child-vector API. No new playable campaign coverage is claimed.
+The weighted engineering estimate remains 34.15/100 (34%); verified complete
+original campaign playability remains 0%. PPSSPP and physical PSP runtime
+validation remain pending.

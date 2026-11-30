@@ -57,19 +57,84 @@ int tork_entity_dispatch_gate(uint32_t f,uint16_t kind,uint32_t pf,uint8_t pg,ui
     if((mf&0x80u)&&!(pf&0x20000u))return 0;
     return 1;
 }
-int tork_entity_links_init(TorkEntityLinks*s,uint32_t*buf,uint16_t capacity,uint8_t variant){
-    if(!s||(!buf&&capacity))return 0;
-    *s=(TorkEntityLinks){buf,0,0,capacity,variant};return 1;
+static unsigned entity_link_limit(uint8_t variant) {
+    return (variant & 4u) ? 511u : 255u;
 }
-int tork_entity_link_add(TorkEntityLinks*s,uint32_t id){
-    if(!s)return -1;
-    unsigned max=(s->variant&4u)?511u:255u,step=(s->variant&4u)?32u:8u;
-    if(s->count>=max)return 0;
-    if(s->count>=s->capacity){unsigned next=s->capacity+step;if(next>max)next=max;if(next>s->storage)return -1;s->capacity=(uint16_t)next;}
-    s->items[s->count++]=id;return 1;
+
+static int entity_links_valid(const TorkEntityLinks *s) {
+    unsigned limit;
+    if (!s)
+        return 0;
+    limit = entity_link_limit(s->variant);
+    if (s->count > s->capacity || s->capacity > s->storage ||
+        s->capacity > limit || (s->storage && !s->items))
+        return 0;
+    return 1;
 }
-int tork_entity_link_remove(TorkEntityLinks*s,uint32_t id){
-    if(!s)return -1;
-    for(unsigned i=s->count;i>0;i--)if(s->items[i-1]==id){s->items[i-1]=s->items[--s->count];return 1;}
+
+int tork_entity_links_init_bounded(TorkEntityLinks *s, uint32_t *buf,
+                                   uint16_t initial_capacity,
+                                   uint16_t storage_capacity,
+                                   uint8_t variant) {
+    TorkEntityLinks candidate;
+    unsigned limit;
+    if (!s)
+        return 0;
+    limit = entity_link_limit(variant);
+    if (initial_capacity > storage_capacity ||
+        initial_capacity > limit ||
+        (storage_capacity && !buf))
+        return 0;
+    candidate.items = buf;
+    candidate.count = 0;
+    candidate.capacity = initial_capacity;
+    candidate.storage = storage_capacity;
+    candidate.variant = variant;
+    *s = candidate;
+    return 1;
+}
+
+int tork_entity_links_init(TorkEntityLinks *s, uint32_t *buf,
+                           uint16_t capacity, uint8_t variant) {
+    unsigned limit = entity_link_limit(variant);
+    uint16_t initial = capacity > limit ? (uint16_t)limit : capacity;
+    /* Compatibility entry point: logical capacity equals the supplied
+     * backing size (clamped to the original vector's maximum element count). */
+    return tork_entity_links_init_bounded(s, buf, initial, capacity, variant);
+}
+
+int tork_entity_link_add(TorkEntityLinks *s, uint32_t id) {
+    unsigned limit, step;
+    if (!entity_links_valid(s))
+        return -1;
+    limit = entity_link_limit(s->variant);
+    step = (s->variant & 4u) ? 32u : 8u;
+    if (s->count >= limit)
+        return 0;
+    if (s->count >= s->capacity) {
+        unsigned next = (unsigned)s->capacity + step;
+        if (next > limit)
+            next = limit;
+        /* The caller owns a fixed PSP-side backing store. Never claim growth
+         * beyond it, and do not change capacity when the reserve cannot fit. */
+        if (next <= s->capacity || next > s->storage)
+            return -1;
+        s->capacity = (uint16_t)next;
+    }
+    if (!s->items)
+        return -1;
+    s->items[s->count++] = id;
+    return 1;
+}
+
+int tork_entity_link_remove(TorkEntityLinks *s, uint32_t id) {
+    if (!entity_links_valid(s))
+        return -1;
+    for (unsigned i = s->count; i > 0; i--) {
+        if (s->items[i - 1u] == id) {
+            s->items[i - 1u] = s->items[--s->count];
+            return 1;
+        }
+    }
     return 0;
 }

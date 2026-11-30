@@ -16,6 +16,10 @@ int tork_entity_dispatch_gate(uint32_t entity_flags,uint16_t kind,uint32_t physi
 /* Original child-vector storage rules. External physics and notification hooks
  * are surfaced to the caller, not executed here. Caller owns fixed backing. */
 typedef struct {uint32_t *items;uint16_t count,capacity,storage;uint8_t variant;} TorkEntityLinks;
+/* Fixed caller-owned backing. Logical capacity may grow by the recovered
+ * 8/32-entry increments up to storage_capacity; no heap allocator is called. */
+int tork_entity_links_init_bounded(TorkEntityLinks*,uint32_t*,uint16_t initial_capacity,uint16_t storage_capacity,uint8_t);
+/* Compatibility initializer: logical capacity equals the supplied backing size. */
 int tork_entity_links_init(TorkEntityLinks*,uint32_t*,uint16_t,uint8_t);
 int tork_entity_link_add(TorkEntityLinks*,uint32_t);
 int tork_entity_link_remove(TorkEntityLinks*,uint32_t);
