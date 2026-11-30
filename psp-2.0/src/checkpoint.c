@@ -10,7 +10,8 @@ static int finite_bounded(float v){return v==v&&v>=-100000.0f&&v<=100000.0f;}
 static int valid_checkpoint(const TorkCheckpoint*c){if(!c||!c->generation||c->form>=4)return 0;for(unsigned i=0;i<3;i++)if(!finite_bounded(c->position[i]))return 0;return finite_bounded(c->camera_angle)&&finite_bounded(c->face_angle);}
 static uint32_t crc32(const uint8_t*p,size_t n){uint32_t c=0xffffffffu;while(n--){c^=*p++;for(unsigned k=0;k<8;k++)c=(c>>1)^(0xedb88320u&(uint32_t)-(int32_t)(c&1u));}return ~c;}
 int tork_checkpoint_encode(const TorkCheckpoint*c,uint8_t out[TORK_CHECKPOINT_BYTES]){
- if(!out||!valid_checkpoint(c))return 0;memset(out,0,TORK_CHECKPOINT_BYTES);
+ if(!out||!valid_checkpoint(c))return 0;
+ memset(out,0,TORK_CHECKPOINT_BYTES);
  out[0]='T';out[1]='C';out[2]='K';out[3]='2';put_u16(out+4,TORK_CHECKPOINT_VERSION);put_u16(out+6,TORK_CHECKPOINT_BYTES);
  put_u32(out+8,c->generation);put_u32(out+12,c->scene_index);put_u32(out+16,c->scene_root);put_u32(out+20,c->form);
  put_u32(out+24,float_bits(c->position[0]));put_u32(out+28,float_bits(c->position[1]));put_u32(out+32,float_bits(c->position[2]));
@@ -26,7 +27,8 @@ int tork_checkpoint_decode(const uint8_t*p,size_t n,TorkCheckpoint*out){
 }
 int tork_checkpoint_is_newer(uint32_t a,uint32_t b){return a!=b&&(int32_t)(a-b)>0;}
 int tork_checkpoint_select(const uint8_t*a,size_t an,const uint8_t*b,size_t bn,uint32_t scene,uint32_t root,TorkCheckpoint*out,unsigned*selected){
- if(!out)return 0;TorkCheckpoint ca,cb;int va=tork_checkpoint_decode(a,an,&ca)&&ca.scene_index==scene&&ca.scene_root==root;
+ if(!out)return 0;
+ TorkCheckpoint ca,cb;int va=tork_checkpoint_decode(a,an,&ca)&&ca.scene_index==scene&&ca.scene_root==root;
  int vb=tork_checkpoint_decode(b,bn,&cb)&&cb.scene_index==scene&&cb.scene_root==root;if(!va&&!vb)return 0;
  unsigned slot=!va?1u:!vb?0u:(tork_checkpoint_is_newer(cb.generation,ca.generation)?1u:0u);*out=slot?cb:ca;if(selected)*selected=slot;return 1;
 }
