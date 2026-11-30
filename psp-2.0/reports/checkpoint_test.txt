@@ -1,0 +1,32 @@
+Tork PSP 2.0 — Phase 39 checkpoint validation
+===============================================
+
+Host C test command:
+  cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Isrc src/checkpoint.c tests/checkpoint_test.c -o /tmp/tork-checkpoint-test
+  /tmp/tork-checkpoint-test
+
+Results:
+  round-trip records:                 10,000 passed
+  single-bit corruption rejections:  960,000 passed
+  truncated-record rejections:       480,000 passed
+  newest-slot selection:             passed
+  damaged-newest fallback:           passed
+  scene-root mismatch rejection:     passed
+  generation wrap comparison:        passed
+
+Record format:
+  48-byte little-endian TCK2 v1 record; scene index/root, character form,
+  XYZ position, camera/facing angles, monotonic generation, CRC-32.
+
+Storage behavior:
+  checkpoint_a.bin and checkpoint_b.bin alternate writes. The previous
+  newest valid slot is never overwritten by the same save operation.
+  Every write is read back and decoded before being counted as successful.
+  Startup selects the newest valid record matching the selected scene/root.
+  Missing or damaged slot is repaired by the next successful checkpoint write.
+
+Scope:
+  This is a PSP diagnostic-session checkpoint, not the original Xbox save
+  format and not a completed campaign save system. Full viewer rebuild,
+  PPSSPP execution of this revision, and deliberate on-device corruption of
+  the newest slot remain pending.
