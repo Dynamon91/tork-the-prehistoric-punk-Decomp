@@ -74,8 +74,12 @@ object checks. GitHub Actions then completed the full diagnostic viewer build an
 PBP packaging for commit 55de76eb9f8cc5c05809eaa859e12eca36e2fb9f, producing
 EBOOT.PBP (185,004 bytes) and TORK_DIAG.elf (184,696 bytes). The PBP header and
 MIPS-II O32 ELF metadata were inspected. Its load segment reserves 20.28 MiB,
-so memory profiling remains a priority. PPSSPP runtime and physical PSP testing
-are still pending; see reports/build_phase40.txt and the [successful build run](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46432336656).
+so memory profiling remains a priority. The symbol-size audit is in
+reports/memory_audit_phase40.txt: the six fixed 512x512 RGBA texture slots and
+GE vertex staging array account for roughly 10.12 MiB together. Phase 41 will
+prioritize texture-sized allocation and vertex streaming without reducing source
+texture resolution. PPSSPP runtime and physical PSP testing are still pending;
+see reports/build_phase40.txt and the [successful build run](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46432336656).
 
 ## Build and install
 

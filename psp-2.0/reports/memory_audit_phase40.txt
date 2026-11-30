@@ -1,0 +1,43 @@
+Tork PSP 2.0 — Phase 40 static memory audit
+
+Artifact
+  EBOOT.PBP / TORK_DIAG.elf from GitHub Actions run 46432876337.
+  ELF: 32-bit little-endian MIPS-II O32, entry 0x08804000.
+
+Memory totals
+  .bss: 0x01422780 = 21,112,704 bytes = 20.13 MiB
+  LOAD segment memory: 0x01446ec0 = 21,262,016 bytes = 20.28 MiB
+
+Largest static objects (nm -S --size-sort)
+  tex               6,291,552 bytes   6.00 MiB
+  ge_v              4,320,000 bytes   4.12 MiB
+  scene_tex         1,572,864 bytes   1.50 MiB
+  scene_v           1,200,000 bytes   1.14 MiB
+  scene_pr          1,200,000 bytes   1.14 MiB
+  ge_list             800,000 bytes   0.76 MiB
+  scene_col           720,000 bytes   0.69 MiB
+  scene_t             560,000 bytes   0.53 MiB
+  screen              557,056 bytes   0.53 MiB
+  terrain_frame       557,056 bytes   0.53 MiB
+  main.gallery        557,056 bytes   0.53 MiB
+  depth               522,240 bytes   0.50 MiB
+  terrain_depth       522,240 bytes   0.50 MiB
+
+Interpretation
+  The six 512x512 RGBA character texture slots and the 180,000-vertex GE
+  staging array account for about 10.12 MiB together. The scene texture cache,
+  projected-vertex arrays, and duplicate frame/depth buffers account for most
+  of the remaining static footprint.
+
+Phase 41 optimization targets
+  1. Replace fixed maximum texture slots with dimension-sized allocation while
+     preserving full source texture resolution and checking allocation failure.
+  2. Investigate GE vertex batching/streaming so the 180,000-vertex staging
+     array does not need to remain resident for the whole frame.
+  3. Remove or reuse the full-screen gallery snapshot if the gallery can be
+     deterministically redrawn after returning from diagnostic modes.
+  4. Add peak-memory and frame-time telemetry before changing quality limits.
+
+No memory reductions are claimed in this audit. PSP hardware and PPSSPP runtime
+memory behavior have not yet been measured. Keep the 20.28 MiB load segment as
+the current baseline until a replacement build is measured and tested.
