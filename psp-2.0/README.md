@@ -11,14 +11,15 @@ Tests in reports/: native_scene_audio.json (TORK_01, both local tracks, movement
 ## Phase 39: resilient diagnostic checkpoints
 
 The scene viewer now stores its diagnostic session in two alternating files:
-`checkpoint_a.bin` and `checkpoint_b.bin`. Each 48-byte TCK2 record contains
+`checkpoint_<scene>_a.bin` and `checkpoint_<scene>_b.bin`. Each 48-byte TCK2 record contains
 the selected scene index and source root, character form, player XYZ position,
 camera/facing angles, a generation counter and CRC-32. The reader rejects
 truncated, oversized, corrupt, unsupported-version, non-finite and out-of-range
 records. It restores only a checkpoint whose scene index and source root match
 the selected scene.
 
-A new write targets the slot that does not contain the newest valid record,
+Each scene has its own A/B pair, so visiting another scene cannot evict its
+checkpoint history. A new write targets the slot that does not contain the newest valid record,
 then reads the new record back and verifies it. At startup the viewer selects
 the newest valid matching slot; if the newest slot is damaged, it falls back
 to the older valid slot and repairs the missing/damaged copy on the next save.

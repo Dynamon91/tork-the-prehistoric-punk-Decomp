@@ -19,11 +19,11 @@ Record format:
   XYZ position, camera/facing angles, monotonic generation, CRC-32.
 
 Storage behavior:
-  checkpoint_a.bin and checkpoint_b.bin alternate writes. The previous
+  Each scene owns checkpoint_<scene>_a.bin and checkpoint_<scene>_b.bin. The previous
   newest valid slot is never overwritten by the same save operation.
   Every write is read back and decoded before being counted as successful.
   Startup selects the newest valid record matching the selected scene/root.
-  Missing or damaged slot is repaired by the next successful checkpoint write.
+  Missing, damaged or source-root-mismatched slots are repaired by the next successful checkpoint write.
 
 Scope:
   This is a PSP diagnostic-session checkpoint, not the original Xbox save
