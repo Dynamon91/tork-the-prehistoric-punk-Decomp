@@ -24,9 +24,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld python3
 
-      - name: Calculate corrected Phase 46 runner checksum
-        run: sha256sum psp-2.0/tests/run_phase46.sh
-
       - name: Verify PSP 2.0 source manifest
         working-directory: psp-2.0
         run: sha256sum --check SHA256SUMS
