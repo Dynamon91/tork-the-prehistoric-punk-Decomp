@@ -235,10 +235,10 @@ original campaign remains 0% verified playable.
  
 ## Build and install
 
-Run `sh tests/run_phase44.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase45.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 
 All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
 
-See the [Phase 44 progress assessment](reports/project_progress_phase44.txt) and the [Phase 44 milestone picture](reports/phase44_progress.svg).
+See the [Phase 45 progress assessment](reports/project_progress_phase45.txt) and the [Phase 45 milestone picture](reports/phase45_progress.svg).
