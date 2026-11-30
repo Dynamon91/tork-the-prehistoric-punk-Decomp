@@ -4,7 +4,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 
 ## Current project progress — Phase 50
 
-![Tork PSP 2.0 Phase 49 progress milestone](reports/phase50_progress.svg)
+![Tork PSP 2.0 Phase 50 progress milestone](reports/phase50_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 

@@ -4,7 +4,7 @@
 #include <string.h>
 
 #define CHECK(x) do { if (!(x)) { \
-    fprintf(stderr, "attachment-link test failed at line %d: %s\\n", __LINE__, #x); \
+    fprintf(stderr, "attachment-link test failed at line %d: %s\n", __LINE__, #x); \
     return __LINE__; \
 } } while (0)
 
