@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-mkdir -p obj
+mkdir -p obj float_src
 rm -f obj/*.o
 python3 make_float.py
 CFLAGS="--target=mipsel-none-elf -march=mips2 -msingle-float -mabi=32 -mno-check-zero-division -mno-abicalls -fno-pic -G0 -O2 -ffreestanding -fno-builtin -fno-stack-protector -ffp-contract=off -ffunction-sections -fdata-sections -Iinclude -I../src"
