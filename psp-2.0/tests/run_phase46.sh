@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-TMP=\${TMPDIR:-/tmp}
+TMP=/tmp
 sh "$ROOT/tests/run_phase45.sh"
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic \
   -ffunction-sections -fdata-sections -I"$ROOT/src" \
