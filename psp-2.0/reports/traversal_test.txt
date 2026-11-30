@@ -1,0 +1,35 @@
+Tork PSP 2.0 — Phase 40 traversal and capsule collision verification
+
+Host build
+  cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic
+  traversal tests: PASS
+  capsule collision tests: PASS
+
+Coverage
+  - fixed 30 Hz movement integration
+  - 0.05 m maximum horizontal sweep substep
+  - bounded per-tick displacement (0.80 m maximum component)
+  - axis-separated movement and wall sliding
+  - capsule radius 0.18 m and height 1.05 m callback contract
+  - wall stop before plane contact
+  - jump arc and grounded landing
+  - 0.20 m step-up and rejection of a 0.40 m step
+  - ledge drop, fall counter and spawn recovery
+  - movement beyond the former 19 m spawn-radius clamp
+  - invalid non-finite input rejection
+  - wall triangles block; horizontal floor triangles do not
+  - capsule height filtering and degenerate-triangle rejection
+
+Sanitizers
+  AddressSanitizer + UndefinedBehaviorSanitizer: both host test binaries PASS
+
+Cross-target compilation
+  Clang freestanding MIPS-II compilation: traversal.c PASS; capsule_collision.c PASS.
+  Objects are MIPS-II relocatables. This is not a full EBOOT.PBP link or emulator run.
+
+Limitations
+  Movement constants are provisional diagnostic values, not recovered Xbox controller
+  constants. The capsule sweep is a conservative triangle approximation using three
+  vertical samples and three wall-normal offsets. It is not the original Xbox contact
+  solver and does not yet include ceiling contacts, moving bodies, combat, or animation
+  state transitions. Full PSP viewer rebuild and PPSSPP verification remain pending.

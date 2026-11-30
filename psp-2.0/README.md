@@ -1,4 +1,4 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 39
+# Tork: Prehistoric Punk — PSP 2.0, Phase 40
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
@@ -41,10 +41,42 @@ cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Isrc src/checkpoint.c tests/che
 The deliberate newest-slot corruption test in PPSSPP and full PSP viewer
 rebuild for this commit are still pending.
 
+## Phase 40: capsule traversal and collision foundation
+
+The diagnostic scene viewer now moves with a swept player-sized collision volume
+instead of a single chest-height line. The capsule uses a provisional 0.18 m
+radius and 1.05 m height. Wall triangles are checked at three vertical levels
+and with center/normal-offset sweeps; walkable floor triangles are excluded from
+side-wall blocking. Spatial block bounds are expanded by the capsule radius
+before triangle tests.
+
+Horizontal movement is subdivided into 0.05 m maximum component steps and
+bounded to 0.80 m per simulation tick to reduce tunnelling. X/Y movement is
+resolved separately so the player can slide along walls. Ground contact allows
+a provisional 0.30 m step up/down; higher steps are rejected. Jumping, falling,
+landing, terminal velocity, and fall recovery are now covered by deterministic
+tests. The previous arbitrary 19 m spawn-radius clamp is removed so traversal
+is not artificially limited to a small circle around the scene spawn.
+
+These values and collision samples are diagnostic approximations, not recovered
+Xbox controller constants or the original contact solver. The current callback
+still does not resolve ceilings, moving bodies, combat contacts, or animation
+state transitions.
+
+Run both host suites with:
+
+```sh
+sh tests/run_phase40.sh
+```
+
+The report in reports/traversal_test.txt records host, sanitizer, and MIPS-II
+object checks. The MIPS-II objects are relocatable compile checks only; a full
+EBOOT.PBP link and PPSSPP runtime verification remain pending.
+
 ## Build and install
 
 Run `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Status
 
-All 44 original archives cataloged; 35 bounded environment sections across 34 numbered archives; 34/51 scene roots integrated diagnostically. Texture assignment 98.17% across existing caches, not verified shader fidelity. Animation channel evaluation 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage 2,738/2,738 resources. Verified complete original campaign: 0%. Original player controller, contact response, transformations, enemies, combat, bosses, cinematics, original soundtrack events, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS; not achieved across the game.
+All 44 original archives cataloged; 35 bounded environment sections across 34 numbered archives; 34/51 scene roots integrated diagnostically. Texture assignment 98.17% across existing caches, not verified shader fidelity. Animation channel evaluation 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage 2,738/2,738 resources. Verified complete original campaign: 0%. Original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original soundtrack events, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS; not achieved across the game.
