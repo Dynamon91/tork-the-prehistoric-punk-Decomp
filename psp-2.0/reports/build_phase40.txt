@@ -1,0 +1,39 @@
+Tork PSP 2.0 — Phase 40 build verification
+
+Source commit
+  55de76eb9f8cc5c05809eaa859e12eca36e2fb9f
+
+GitHub Actions
+  Run ID: 46432336656
+  Result: success
+  Host traversal tests: PASS
+  Host capsule collision tests: PASS
+  viewer/build.sh: PASS
+  EBOOT.PBP and TORK_DIAG.elf artifact upload: PASS
+
+Build artifact
+  Artifact ID: 15386635101
+  ZIP size: 139,616 bytes
+  ZIP SHA-256: 343364acf3fed3a4b96a400c8a2bbf9f7885eedc0f56bcda87981a0ed152ea7a
+  Contents: EBOOT.PBP; TORK_DIAG.elf
+
+EBOOT.PBP
+  Size: 185,004 bytes
+  SHA-256: 11bfbe1264e569f1123f06fcd235b4fc90da38c185ee56b1970bb616b5201292
+  PBP magic: 00 50 42 50
+  Header version: 00 00 01 00
+  Section offsets: monotonic and within file size
+
+TORK_DIAG.elf
+  Size: 184,696 bytes
+  SHA-256: 88f6392f892ed7179f48d2e9d49c3edc03b31403587944b08b19b78a2be252a7
+  ELF32 little-endian, statically linked
+  Machine: MIPS R3000; flags: O32, MIPS-II
+  Entry point: 0x08804000
+  Load-segment memory size: 0x01446ec0 (20.28 MiB)
+
+Limitations
+  This verifies compilation, linking and PBP packaging only. PPSSPP runtime, scene
+  loading with original archives, input behavior, save recovery in emulator, frame
+  pacing, and physical PSP operation have not yet been tested. The 20.28 MiB load
+  segment makes memory profiling and optimization a priority before hardware tests.

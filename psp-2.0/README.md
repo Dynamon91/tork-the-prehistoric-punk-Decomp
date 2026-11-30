@@ -70,8 +70,12 @@ sh tests/run_phase40.sh
 ```
 
 The report in reports/traversal_test.txt records host, sanitizer, and MIPS-II
-object checks. The MIPS-II objects are relocatable compile checks only; a full
-EBOOT.PBP link and PPSSPP runtime verification remain pending.
+object checks. GitHub Actions then completed the full diagnostic viewer build and
+PBP packaging for commit 55de76eb9f8cc5c05809eaa859e12eca36e2fb9f, producing
+EBOOT.PBP (185,004 bytes) and TORK_DIAG.elf (184,696 bytes). The PBP header and
+MIPS-II O32 ELF metadata were inspected. Its load segment reserves 20.28 MiB,
+so memory profiling remains a priority. PPSSPP runtime and physical PSP testing
+are still pending; see reports/build_phase40.txt and the [successful build run](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46432336656).
 
 ## Build and install
 
