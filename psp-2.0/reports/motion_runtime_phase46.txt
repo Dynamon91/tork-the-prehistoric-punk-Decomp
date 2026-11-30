@@ -1,0 +1,51 @@
+# Phase 46 — scene-entity motion runtime bridge
+
+## Implementation
+
+Added src/motion_runtime.c and src/motion_runtime.h with the
+tork_motion_runtime_step API. The function owns a candidate copy of the scene
+entity, motion core and optional auxiliary state, and runs the recovered
+tork_motion_frame_original_velocity_candidate against the entity placement
+matrix.
+
+For a supplied scene collider, the bridge also copies the collider, re-reads
+its original collision-tree resource through TorkResourceSet, and calls the
+existing source-derived bounds projection against the candidate placement.
+Only after both the recovered motion frame and collision-tree read/validation
+succeed are the entity runtime and collider published.
+
+## Supported path
+
+The bridge currently supports direct-placement entities where bit 0x01 is
+set and linked-transform bit 0x80 is clear. The caller supplies the linear
+context, position velocity, link snapshot, timestep, and explicit frame order.
+If no collider is supplied, the caller can advance the entity transform without
+rebuilding a collision index. If a collider is supplied, its entity ID must
+match and the resource set plus scratch buffer are mandatory.
+
+## Regression coverage
+
+tests/motion_runtime_test.c uses a minimal, valid BIG archive containing an
+empty collision mesh and a valid one-leaf collision tree. It verifies:
+
+- entity transform and collider world bounds commit from the same candidate;
+- invalid collision resource lookup rolls back runtime and collider byte-for-byte;
+- linked entities return unsupported without writes;
+- auxiliary presence must match core flag bit 0;
+- missing collision resources/scratch are rejected without writes.
+
+Run the complete chain with sh tests/run_phase46.sh. GitHub Actions also
+rebuilds and packages the diagnostic PSP viewer after the host suites.
+
+## Scope and limitations
+
+This bridge is host-side and is not yet called by viewer/main.c. It is not
+the original player controller, does not infer frame order, and does not solve
+geometric contacts. Linked entity transforms, auxiliary allocation/release,
+the remaining position-stage callbacks, enemy motion, and the original
+campaign scheduler remain unresolved. The provisional diagnostic capsule
+controller remains separate. No PPSSPP or physical PSP runtime verification is
+claimed.
+
+The overall weighted project estimate remains 34% (34.15/100 rounded), and
+complete original campaign playability remains 0% verified.

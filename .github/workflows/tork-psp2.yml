@@ -24,6 +24,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang lld python3
 
+      - name: Calculate Phase 46 manifest entries
+        run: sha256sum psp-2.0/src/motion_runtime.c psp-2.0/src/motion_runtime.h psp-2.0/tests/motion_runtime_test.c psp-2.0/tests/run_phase46.sh psp-2.0/reports/project_progress_phase46.txt psp-2.0/reports/motion_runtime_phase46.txt psp-2.0/reports/phase46_progress.svg
+
       - name: Verify PSP 2.0 source manifest
         working-directory: psp-2.0
         run: sha256sum --check SHA256SUMS

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#172b3b"/></linearGradient>
+ <linearGradient id="bar" x2="1"><stop stop-color="#3bd3b2"/><stop offset="1" stop-color="#4f9bdc"/></linearGradient>
+ <style>
+ .t{font-family:Arial,sans-serif;fill:#edf5fb}.m{font-family:Arial,sans-serif;fill:#a9bdce}
+ .k{font-family:Arial,sans-serif;fill:#67dfc4;font-weight:700}
+ .card{fill:#1b2b3c;stroke:#38536a;stroke-width:2}
+ .small{font-size:23px}.body{font-size:27px}.head{font-size:38px;font-weight:700}
+ </style>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<rect x="44" y="40" width="1512" height="920" rx="26" fill="none" stroke="#37566d" stroke-width="2"/>
+<text x="84" y="105" class="k" font-size="24">TORK: THE PREHISTORIC PUNK · PSP 2.0</text>
+<text x="84" y="158" class="t" font-size="48" font-weight="700">PHASE 46 — SCENE MOTION INTEGRATION</text>
+<text x="84" y="198" class="m small">Source-driven Xbox-to-PSP reconstruction · engineering status, not a gameplay screenshot</text>
+<rect x="84" y="238" width="700" height="300" rx="20" class="card"/>
+<text x="122" y="292" class="m small">OVERALL ENGINEERING ESTIMATE</text>
+<text x="122" y="405" class="t" font-size="126" font-weight="700">34%</text>
+<rect x="122" y="438" width="620" height="20" rx="10" fill="#33485a"/>
+<rect x="122" y="438" width="211" height="20" rx="10" fill="url(#bar)"/>
+<text x="122" y="495" class="m small">34.15 / 100 weighted estimate · unchanged this milestone</text>
+<rect x="816" y="238" width="700" height="300" rx="20" class="card"/>
+<text x="854" y="292" class="m small">PHASE 46 VERIFIED SCOPE</text>
+<text x="854" y="352" class="k head">ENTITY + COLLIDER TRANSACTION</text>
+<text x="854" y="402" class="t body">Recovered velocity / position stages</text>
+<text x="854" y="444" class="t body">Candidate transform and collision reindex</text>
+<text x="854" y="486" class="t body">Atomic commit or complete rollback</text>
+<rect x="84" y="578" width="450" height="250" rx="18" class="card"/>
+<text x="122" y="632" class="m small">SCENE ROOTS</text>
+<text x="122" y="714" class="t" font-size="72" font-weight="700">67%</text>
+<text x="122" y="765" class="m body">34 / 51 diagnostic roots</text>
+<rect x="566" y="578" width="450" height="250" rx="18" class="card"/>
+<text x="604" y="632" class="m small">ORIGINAL CAMPAIGN</text>
+<text x="604" y="714" class="t" font-size="72" font-weight="700">0%</text>
+<text x="604" y="765" class="m body">Not yet verified playable</text>
+<rect x="1048" y="578" width="468" height="250" rx="18" class="card"/>
+<text x="1086" y="632" class="m small">PSP RUNTIME</text>
+<text x="1086" y="690" class="t head">DIAGNOSTIC BUILD</text>
+<text x="1086" y="740" class="m body">PPSSPP / device test pending</text>
+<text x="84" y="895" class="k small">NEXT: linked-transform callbacks · auxiliary lifecycle · player controller · campaign scheduler</text>
+<text x="84" y="930" class="m small">Host-tested integration layer only; not yet wired into the PSP viewer.</text>
+</svg>

@@ -1,0 +1,61 @@
+# Project progress — Phase 46
+
+**Overall estimated engineering progress: 34%** (weighted estimate 34.15/100,
+rounded). This is not automated code coverage and does not mean 34% of the
+original campaign is playable.
+
+**Verified complete original campaign: 0%.**
+
+| Workstream | Weight | Estimated completion | Weighted contribution |
+|---|---:|---:|---:|
+| Source/resource research and tooling | 15% | 70% | 10.50 |
+| Scene catalogue and diagnostic integration | 20% | 67% | 13.40 |
+| Rendering, assets, animation and audio support | 15% | 45% | 6.75 |
+| Player runtime, movement and collision | 20% | 15% | 3.00 |
+| Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% | 0.00 |
+| Campaign, cinematics and complete streaming | 10% | 0% | 0.00 |
+| PSP runtime, performance and device validation | 5% | 10% | 0.50 |
+| **Total** | **100%** | | **34.15 / 100 → 34%** |
+
+Phase 45 added the recovered f9270 directional velocity correction to the
+transactional motion-frame adapter. Phase 46 adds a host-side scene-entity
+runtime bridge: the recovered velocity/position stages update a direct-placement
+entity transform, then the original collision tree is re-read and its world
+bounds are rebuilt before the entity and collider are committed together.
+Failure of the collision read rolls back both objects.
+
+The workstream percentages remain unchanged. This bridge is not yet wired into
+the PSP diagnostic viewer, does not support linked-entity transforms or
+unresolved auxiliary lifecycle callbacks, and does not replace the provisional
+capsule controller. The complete original player controller and campaign loop
+remain unverified.
+
+## Independent coverage measures
+
+- 34/51 scene roots (67%) integrated diagnostically; not 67% playable levels.
+- 98.17% texture assignment across existing caches; shader fidelity is not
+  verified.
+- 97.82% animation channel evaluation; 196/352 character clip references pass
+  sampled poses.
+- 2,738/2,738 audio resources covered by the format reader; original soundtrack
+  event triggering and audible in-game playback are not verified.
+- Complete original campaign: 0% verified.
+- PSP diagnostic EBOOT.PBP and ELF can be built by CI; PPSSPP runtime and
+  physical PSP validation remain pending.
+- 30 FPS campaign-wide has not been achieved or verified.
+
+## Phase 46 validation boundary
+
+- Host-tested direct-placement entity transform plus collision-bound transaction.
+- Collision resource failure leaves both runtime and collider unchanged.
+- Linked entity transform and auxiliary lifecycle remain explicitly unsupported.
+- PSP diagnostic viewer still does not call the new host-side runtime bridge.
+
+## Next critical work
+
+Recover the original frame-scheduler order from source evidence, resolve the
+remaining position-stage callbacks and linked auxiliary lifecycle, and connect
+the verified motion stages to the actual player/entity runtime. Then replace
+the provisional diagnostic movement path only where the recovered state and
+collision behavior are sufficiently understood. Continue campaign scene,
+enemy, combat, transformation, cinematic and streaming reconstruction.
