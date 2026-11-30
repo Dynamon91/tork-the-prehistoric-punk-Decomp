@@ -1,0 +1,49 @@
+# Phase 44 — transactional recovered motion-frame adapter
+
+## Implementation
+
+Added `src/motion_frame.c/.h` as a narrow integration seam around the recovered
+velocity and position stages. The caller supplies the linear context, timestep,
+position-displacement velocity, optional linked-object snapshot and optional
+contact handler. The caller must also select one of two explicit stage orders:
+velocity-then-position or position-then-velocity.
+
+The adapter evaluates both stages against private candidate copies of the
+motion core, optional auxiliary state and world matrix. It publishes all three
+only after both stages succeed. An unresolved contact or unsupported
+position-stage lifecycle returns 0 without committing; invalid input or failed
+arithmetic returns -1 without committing.
+
+The contact callback is restricted to editing its candidate arguments. It must
+not publish external effects because the later position stage may still reject
+the frame. This contract makes rollback meaningful across the composed stages.
+
+## Verification
+
+`tests/motion_frame_test.c` exercises:
+
+- both caller-selected stage orders and the successful position commit;
+- an unsupported position lifecycle after velocity evaluation;
+- contact that has no resolved callback;
+- a contact callback that edits candidate velocity and rejects the candidate;
+- invalid stage order and non-finite timestep;
+- byte-for-byte rollback of core, auxiliary state and world matrix on every
+  rejected path.
+
+Run the full regression chain with:
+
+```sh
+sh tests/run_phase44.sh
+```
+
+The CI workflow runs the same host test before rebuilding the PSP diagnostic
+EBOOT.PBP and ELF.
+
+## Scope and limitations
+
+This adapter does not guess the original Xbox frame-scheduler order. The two
+orders are explicit caller choices, not recovered facts. It does not invent
+player physics constants, resolve geometric contacts, allocate/release linked
+motion auxiliaries, or connect the diagnostic viewer to the original player
+controller. It is a tested composition seam for the next controller-recovery
+step, not a claim that the campaign is playable.

@@ -152,9 +152,32 @@ gravity and fixed-step rate are provisional, and the original Xbox contact
 solver/controller has not been recovered. See
 `reports/traversal_ceiling_phase43.txt`.
 
+## Phase 44: transactional recovered motion-frame adapter
+
+A new host-tested adapter composes the recovered velocity and position stages
+against private candidate copies of the motion core, optional auxiliary state
+and world matrix. Both stages must succeed before any of those values are
+committed. The caller explicitly chooses velocity-then-position or
+position-then-velocity; the original Xbox frame-scheduler order is still
+unresolved, so neither order is presented as recovered fact.
+
+The adapter accepts caller-supplied linear context, timestep, position velocity,
+optional linked-object snapshot and optional contact handler. An unresolved
+contact or unsupported lifecycle returns without committing. Contact handlers
+may edit candidate arguments only and must not publish external side effects,
+because the later stage can still reject the frame. Host tests cover both
+explicit orders, successful position commit, unresolved contact, callback
+rejection, unsupported lifecycle rollback, invalid order and non-finite time.
+Run `sh tests/run_phase44.sh`; CI repeats this suite before PSP packaging.
+
+This is an integration seam, not the original player controller. It does not
+infer scheduler order, invent physics constants, resolve geometric contacts,
+or wire the viewer's provisional movement into the recovered runtime.
+See `reports/motion_frame_phase44.txt`.
+
 ## Build and install
 
-Run `sh tests/run_phase43.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase44.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Status
 
