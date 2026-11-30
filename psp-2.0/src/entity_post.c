@@ -52,3 +52,48 @@ int tork_scene_entity_post(const TorkResourceSet*s,const void*list,size_t len,ui
  if(x.has_attachment<0||x.has_bounds<0)return -1;
  *out=x;return 1;
 }
+
+static unsigned attachment_link_limit(uint8_t variant) {
+ return (variant & 4u) ? 511u : 255u;
+}
+
+/* Materialize the serialized type-4 key list as attachment-table indices.
+ * The two-pass lookup ensures missing/forward keys and insufficient backing
+ * are rejected before either the caller's vector or its storage is modified. */
+int tork_attach_entry_links(const TorkAttach *a,uint32_t entry_index,
+                            uint8_t variant,uint32_t *storage,
+                            uint16_t storage_capacity,TorkEntityLinks *out) {
+ TorkAttachEntry entry;
+ TorkEntityLinks candidate;
+ unsigned limit,step,required;
+ uint32_t target;
+ if(!a||!a->data||!out||!tork_attach_entry(a,entry_index,&entry))return -1;
+ if(entry.kind!=4u)return 0;
+ limit=attachment_link_limit(variant);
+ step=(variant&4u)?32u:8u;
+ if(entry.link_count>limit)return -1;
+ required=entry.link_count?((entry.link_count+step-1u)/step)*step:0u;
+ if(required>limit)required=limit;
+ if(required>storage_capacity||(storage_capacity&&!storage))return -1;
+ for(uint32_t i=0;i<entry.link_count;i++)
+  if(!tork_attach_link(a,entry_index,i,&target))return -1;
+ if(!tork_entity_links_init_bounded(&candidate,storage,0,
+                                    storage_capacity,variant))return -1;
+ for(uint32_t i=0;i<entry.link_count;i++){
+  if(!tork_attach_link(a,entry_index,i,&target)||
+     tork_entity_link_add(&candidate,target)!=1)return -1;
+ }
+ *out=candidate;
+ return 1;
+}
+
+int tork_scene_post_attachment_links(const TorkSceneEntityPost *scene,
+                                     uint32_t attachment_entry,
+                                     uint8_t variant,uint32_t *storage,
+                                     uint16_t storage_capacity,
+                                     TorkEntityLinks *out) {
+ if(!scene||!out||scene->has_attachment<0||scene->has_attachment>1)return -1;
+ if(!scene->has_attachment)return 0;
+ return tork_attach_entry_links(&scene->attachment,attachment_entry,variant,
+                                storage,storage_capacity,out);
+}

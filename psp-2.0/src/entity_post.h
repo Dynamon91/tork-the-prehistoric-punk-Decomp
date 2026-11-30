@@ -25,4 +25,15 @@ int tork_post_local_bounds(const void*,size_t,const TorkEntityPost*,float[6]);
  * storage, valid until that storage is reused. No callback execution. */
 typedef struct {TorkSceneEntityExtended entity;TorkEntityPost post;TorkAttach attachment;float local_bounds[6];int has_attachment,has_bounds;} TorkSceneEntityPost;
 int tork_scene_entity_post(const TorkResourceSet*,const void*,size_t,uint32_t,uint32_t,void*,size_t,void*,size_t,TorkSceneEntityPost*);
+
+/* Build a bounded link vector from one type-4 attachment entry. Each value is
+ * an index into this TorkAttach table, not a resource ID or scene-list slot.
+ * Returns 1 for a type-4 list (even if empty), 0 for other entry kinds,
+ * -1 for malformed/unknown links or insufficient caller-owned backing.
+ * On failure, out and storage remain unchanged. */
+int tork_attach_entry_links(const TorkAttach*,uint32_t,uint8_t,uint32_t*,uint16_t,TorkEntityLinks*);
+/* Bridge a parsed scene post-load result to one selected attachment entry.
+ * The variant is explicit: this API does not infer that placement variant
+ * selects the attachment vector's allocation class. */
+int tork_scene_post_attachment_links(const TorkSceneEntityPost*,uint32_t,uint8_t,uint32_t*,uint16_t,TorkEntityLinks*);
 #endif

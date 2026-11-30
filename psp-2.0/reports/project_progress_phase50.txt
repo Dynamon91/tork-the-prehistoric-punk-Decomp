@@ -1,0 +1,33 @@
+TORK PSP 2.0 — PROJECT PROGRESS, PHASE 50
+Date: 2026-11-30
+Weighted engineering estimate: 34.15 / 100 -> 34%
+Verified complete original campaign: 0%
+
+Workstream                              Weight   Est. completion   Contribution
+Source/resource research and tooling      15%          70%             10.50
+Scene catalogue and diagnostic integration20%          67%             13.40
+Rendering, assets, animation and audio    15%          45%              6.75
+Player runtime, movement and collision    20%          15%              3.00
+Gameplay systems (enemies, combat, forms) 15%           0%              0.00
+Campaign, cinematics and full streaming   10%           0%              0.00
+PSP runtime, performance and device tests  5%          10%              0.50
+TOTAL                                    100%                           34.15
+
+Phase 50 bridges the parsed scene post-load attachment resource to the bounded
+entity-link vector. Type-4 attachment key lists are resolved to preceding
+attachment-table indices, with transactional validation and caller-owned
+storage. This does not identify those indices as live scene entities and does
+not execute activation callbacks or linked transforms. It therefore does not
+change the weighted estimate or verified campaign coverage.
+
+Independent indicators:
+- Scene roots integrated diagnostically: 34/51 (67%); not playable campaign coverage.
+- Texture assignment across existing caches: 98.17%; shader fidelity unverified.
+- Animation channel evaluation: 97.82%; 196/352 character clip references pass sampled poses.
+- Audio format resources: 2,738/2,738; original soundtrack triggering unverified.
+- Complete original campaign verified playable: 0%.
+- PPSSPP runtime validation and physical PSP testing: pending.
+- 30 FPS campaign-wide: not achieved or verified.
+
+This is an engineering planning estimate, not code coverage or a claim that
+34% of the original game is playable.

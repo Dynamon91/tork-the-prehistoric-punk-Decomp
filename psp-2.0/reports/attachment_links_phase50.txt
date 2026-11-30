@@ -1,0 +1,46 @@
+# Phase 50 — attachment-key graph integration
+Date: 2026-11-30
+Base commit: 63a793847b190efaaf6ae1197f194037fc3e76f0
+
+## Implementation
+- Added tork_attach_entry_links to materialize the key list of a serialized
+  type-4 attachment record into the existing bounded TorkEntityLinks storage.
+- Each vector value is explicitly an index into the attachment table. It is
+  not re-labelled as a resource ID, scene-list slot, or live game entity.
+- Link keys are resolved with the recovered preceding-entry lookup rule in
+  tork_attach_link; unresolved and forward references are rejected.
+- The builder preflights every key and computes the required 8/32-entry
+  reserve before writing. Unknown keys and insufficient backing leave both
+  caller vector and storage unchanged.
+- Added tork_scene_post_attachment_links as the bridge from the parsed
+  TorkSceneEntityPost result to one caller-selected attachment entry. The
+  vector allocation variant is explicit rather than inferred from placement.
+
+## Regression coverage
+- Parses a synthetic attachment resource containing three type-4 records and
+  a non-type-4 record.
+- Resolves a two-edge graph to prior attachment-table indices [0, 1].
+- Preserves duplicate keys and therefore duplicate edges.
+- Rejects unknown/forward keys transactionally.
+- Rejects insufficient 8-entry and 32-entry reserve before modifying storage.
+- Confirms non-type-4 records and scenes without attachments return the
+  documented no-graph result without changing output.
+- Confirms an empty type-4 list is a valid, empty vector.
+- Runs the full Phase 40–49 regression chain first.
+
+Run:
+```sh
+sh tests/run_phase50.sh
+```
+
+## Limits
+This is static attachment graph materialization only. It does not execute
+Xbox attachment callbacks, activate child entities, resolve transform
+matrices, create collision objects, or wire attachment edges into the
+interactive PSP viewer. The owner attachment entry remains caller-selected;
+the original semantic mapping from attachment entries to live entity
+instances is not yet reconstructed. No new campaign playability is claimed.
+
+The weighted engineering estimate remains 34.15/100 (34%); verified complete
+original campaign playability remains 0%. PPSSPP and physical PSP execution
+remain unverified.
