@@ -1,0 +1,65 @@
+# Tork PSP 2.0 — project progress assessment (Phase 44)
+Date: 2026-11-30
+Branch: psp-2.0
+Commit assessed: b717aa16c8ecd7b65e898ea00b0a7806edbf1fd3
+
+## Overall estimate
+
+**34% overall project progress** (weighted engineering estimate, rounded from 34.15 points).
+This is a planning estimate of completed reconstruction work, not a measured
+percentage of source code and not the percentage of the campaign that is
+playable. **Verified complete original campaign: 0%.**
+
+## Weighted assessment
+
+| Workstream | Weight | Estimated workstream completion | Weighted contribution |
+|---|---:|---:|---:|
+| Source/resource research and tooling | 15% | 70% | 10.50 |
+| Scene catalogue and diagnostic integration | 20% | 67% | 13.40 |
+| Rendering, assets, animation and audio support | 15% | 45% | 6.75 |
+| Player runtime, movement and collision | 20% | 15% | 3.00 |
+| Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% | 0.00 |
+| Campaign, cinematics and complete streaming | 10% | 0% | 0.00 |
+| PSP runtime, performance and device validation | 5% | 10% | 0.50 |
+| **Total** | **100%** | | **34.15 / 100 → 34%** |
+
+These workstream values are conservative project-management estimates based on
+the checked-in implementation and verification state. They are not automated
+code-coverage figures. Workstream weights reflect the effort required for a
+complete port, not the number of files or functions.
+
+## Independently reported coverage
+
+- 44 original archives catalogued.
+- 35 bounded environment sections across 34 numbered archives.
+- 34 of 51 scene roots integrated diagnostically (66.67%, displayed as 67%).
+- Texture assignment: 98.17% across existing caches; shader equivalence is not
+  verified.
+- Animation channel evaluation: 97.82%; 196 of 352 character clip references
+  pass sampled poses.
+- Audio format coverage: 2,738 of 2,738 resources; original soundtrack event
+  triggering and audible in-game playback remain unverified.
+- PSP diagnostic EBOOT.PBP and TORK_DIAG.elf build successfully in CI.
+- PPSSPP runtime testing, physical PSP validation and a sustained 30 FPS
+  campaign-wide performance result are not yet verified.
+
+## Phase 44 milestone
+
+The transactional recovered motion-frame adapter is committed and host-tested.
+It composes the recovered velocity and position stages using an explicitly
+selected order, and rolls back state on unresolved contact, unsupported
+lifecycle and invalid input. The original Xbox scheduler order is not yet
+established, so the adapter is not represented as the original player controller.
+
+## Major remaining work
+
+Recover the original player controller and contact solver; integrate dynamic
+entities and linked motion; implement transformations, enemies, combat and
+bosses; reconstruct cinematics and scripted events; complete level streaming
+and original save behavior; test the diagnostic executable in PPSSPP; validate
+all scenes and gameplay end-to-end; and profile/optimize for the 30 FPS target.
+
+## Picture
+
+`reports/phase44_progress.svg` is a vector milestone infographic, not a
+captured gameplay screenshot. It is embedded in the PSP 2.0 README.

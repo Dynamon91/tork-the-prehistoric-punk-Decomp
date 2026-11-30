@@ -1,6 +1,33 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 42
+# Tork: Prehistoric Punk — PSP 2.0, Phase 44
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
+
+## Current project progress — Phase 44
+
+![Tork PSP 2.0 Phase 44 progress milestone](reports/phase44_progress.svg)
+
+**Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
+
+| Workstream | Weight | Estimated completion |
+|---|---:|---:|
+| Source/resource research and tooling | 15% | 70% |
+| Scene catalogue and diagnostic integration | 20% | 67% |
+| Rendering, assets, animation and audio support | 15% | 45% |
+| Player runtime, movement and collision | 20% | 15% |
+| Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% |
+| Campaign, cinematics and complete streaming | 10% | 0% |
+| PSP runtime, performance and device validation | 5% | 10% |
+
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase44.txt`.
+
+### Independently tracked coverage
+- **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
+- **98.17%** texture assignment across existing caches; shader fidelity is not verified.
+- **97.82%** animation channel evaluation; 196/352 character clip references pass sampled poses.
+- **2,738/2,738** audio resources covered by the format reader; original music event triggering is not verified.
+- **0%** verified complete original campaign.
+
+The milestone picture is a status infographic, not a captured gameplay screenshot. The PSP diagnostic EBOOT.PBP and ELF build in CI, but PPSSPP and physical PSP runtime validation are still pending.
 
 ## Phase 38: source-linked audio previews
 
@@ -179,6 +206,8 @@ See `reports/motion_frame_phase44.txt`.
 
 Run `sh tests/run_phase44.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
-## Status
+## Verification status and remaining work
 
-All 44 original archives cataloged; 35 bounded environment sections across 34 numbered archives; 34/51 scene roots integrated diagnostically. Texture assignment 98.17% across existing caches, not verified shader fidelity. Animation channel evaluation 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage 2,738/2,738 resources. Verified complete original campaign: 0%. Original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original soundtrack events, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS; not achieved across the game.
+All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
+
+See the [Phase 44 progress assessment](reports/project_progress_phase44.txt) and the [Phase 44 milestone picture](reports/phase44_progress.svg).

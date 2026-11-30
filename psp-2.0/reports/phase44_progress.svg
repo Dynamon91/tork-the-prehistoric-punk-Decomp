@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Tork: The Prehistoric Punk — PSP 2.0 Phase 44 progress milestone</title>
+<desc id="desc">A project status infographic. Overall estimated project progress is 34 percent. 34 of 51 scene roots are diagnostically integrated, or 67 percent. The complete original campaign is not yet verified.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101c2c"/><stop offset=".58" stop-color="#182b3d"/><stop offset="1" stop-color="#0b1725"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4dd6b2"/><stop offset="1" stop-color="#a8e66c"/></linearGradient>
+ <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b65d"/><stop offset="1" stop-color="#ffdc8a"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9eb4c6" stroke-opacity=".055" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".28"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<circle cx="1420" cy="90" r="220" fill="#4dd6b2" opacity=".045"/><circle cx="1470" cy="120" r="145" fill="none" stroke="#4dd6b2" stroke-opacity=".12" stroke-width="2"/>
+<path d="M0 820 Q280 740 560 840 T1120 820 T1600 790 V1000 H0Z" fill="#0b1420" opacity=".62"/>
+<g font-family="Arial, Helvetica, sans-serif">
+ <text x="88" y="82" fill="#80d9c2" font-size="21" font-weight="700" letter-spacing="5">TORK • THE PREHISTORIC PUNK</text>
+ <text x="88" y="150" fill="#f3f6f7" font-size="54" font-weight="800">PSP 2.0 — DEVELOPMENT MILESTONE</text>
+ <text x="90" y="195" fill="#9db1c1" font-size="23" letter-spacing="2">PHASE 44  /  30 NOVEMBER 2026  /  DIAGNOSTIC BUILD</text>
+ <g transform="translate(1310 72)">
+  <rect x="0" y="0" width="202" height="72" rx="14" fill="#1e3c4b" stroke="#4dd6b2" stroke-opacity=".5"/>
+  <circle cx="28" cy="36" r="7" fill="#6ee0b6"/><text x="49" y="44" fill="#d9f6ec" font-size="21" font-weight="700">CI BUILD PASS</text>
+ </g>
+ <g filter="url(#shadow)">
+  <rect x="80" y="240" width="1440" height="340" rx="28" fill="#1b2c3d" stroke="#456174" stroke-opacity=".7"/>
+ </g>
+ <text x="125" y="300" fill="#a9c1cf" font-size="22" font-weight="700" letter-spacing="3">OVERALL PROJECT PROGRESS</text>
+ <text x="118" y="465" fill="#f4f7f8" font-size="170" font-weight="800">34<tspan font-size="84" fill="#7be0bc">%</tspan></text>
+ <text x="128" y="510" fill="#a9bdca" font-size="23">Weighted engineering estimate — not campaign completion</text>
+ <rect x="690" y="350" width="760" height="34" rx="17" fill="#0b1724"/>
+ <rect x="690" y="350" width="258" height="34" rx="17" fill="url(#accent)"/>
+ <path d="M948 350V384" stroke="#d7f6e8" stroke-opacity=".7" stroke-width="2"/>
+ <text x="690" y="328" fill="#e5edf1" font-size="20" font-weight="700">0%</text><text x="1450" y="328" text-anchor="end" fill="#e5edf1" font-size="20" font-weight="700">100%</text>
+ <text x="690" y="438" fill="#f2f5f7" font-size="26" font-weight="700">What the estimate includes</text>
+ <text x="690" y="478" fill="#a9bdca" font-size="20">Source/data pipeline • scene integration • assets • runtime</text>
+ <text x="690" y="511" fill="#a9bdca" font-size="20">game systems • campaign • PSP validation</text>
+ <g transform="translate(80 620)">
+  <rect width="450" height="174" rx="22" fill="#1b3041" stroke="#547185" stroke-opacity=".55"/>
+  <text x="34" y="48" fill="#8fe0c6" font-size="19" font-weight="700" letter-spacing="2">SCENE ROOT INTEGRATION</text>
+  <text x="34" y="113" fill="#f4f7f8" font-size="58" font-weight="800">34 / 51</text>
+  <text x="360" y="110" fill="#8fe0c6" font-size="36" font-weight="700">67%</text>
+  <text x="34" y="148" fill="#9db2c0" font-size="17">Diagnostic integration only — not playable levels</text>
+ </g>
+ <g transform="translate(575 620)">
+  <rect width="450" height="174" rx="22" fill="#1b3041" stroke="#547185" stroke-opacity=".55"/>
+  <text x="34" y="48" fill="#8fe0c6" font-size="19" font-weight="700" letter-spacing="2">RESOURCE COVERAGE</text>
+  <text x="34" y="105" fill="#f4f7f8" font-size="40" font-weight="800">98.17% <tspan fill="#a9bdca" font-size="19">texture assignment*</tspan></text>
+  <text x="34" y="143" fill="#f4f7f8" font-size="27" font-weight="700">97.82% <tspan fill="#a9bdca" font-size="18">animation channels</tspan></text>
+ </g>
+ <g transform="translate(1070 620)">
+  <rect width="450" height="174" rx="22" fill="#1b3041" stroke="#547185" stroke-opacity=".55"/>
+  <text x="34" y="48" fill="#8fe0c6" font-size="19" font-weight="700" letter-spacing="2">CAMPAIGN VERIFICATION</text>
+  <text x="34" y="113" fill="#f4f7f8" font-size="58" font-weight="800">0%</text>
+  <text x="165" y="107" fill="#f2bd6d" font-size="22" font-weight="700">NOT COMPLETE</text>
+  <text x="34" y="148" fill="#9db2c0" font-size="17">No full original campaign verified end-to-end</text>
+ </g>
+ <g transform="translate(88 850)">
+  <rect x="0" y="-25" width="14" height="14" rx="3" fill="url(#accent)"/>
+  <text x="30" y="-12" fill="#e9f1f3" font-size="21" font-weight="700">PHASE 44 MILESTONE</text>
+  <text x="30" y="25" fill="#a9bdca" font-size="19">Transactional recovered motion-frame adapter • rollback tests • PSP EBOOT.PBP + ELF packaged by CI</text>
+ </g>
+ <text x="1512" y="960" text-anchor="end" fill="#71899a" font-size="15">*Across existing caches; not verified shader fidelity. Diagnostic status graphic — not a gameplay screenshot.</text>
+</g>
+</svg>
