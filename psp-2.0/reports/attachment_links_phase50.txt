@@ -33,6 +33,21 @@ Run:
 sh tests/run_phase50.sh
 ```
 
+## Validation
+GitHub Actions run 46512368901 completed successfully for final Phase 50
+commit eb3dcb87020d2edffec44ea5b370daf124948897. The SHA-256 source manifest
+passed; the full Phase 40–50 host regression chain passed, including
+"Phase 50 attachment-link graph integration tests: PASS"; the MIPS-II
+diagnostic viewer linked successfully; the 720,000-byte projected-cache
+allocation guard passed; and the diagnostic EBOOT.PBP / TORK_DIAG.elf
+artifact uploaded successfully.
+
+Artifact:
+https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46512368901/artifacts/15422353468
+Archive size: 145,173 bytes; expiry: 2027-02-28. This is a diagnostic build,
+not a complete playable game. PPSSPP and physical PSP execution remain
+unverified.
+
 ## Limits
 This is static attachment graph materialization only. It does not execute
 Xbox attachment callbacks, activate child entities, resolve transform

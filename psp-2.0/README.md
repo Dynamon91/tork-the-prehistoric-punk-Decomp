@@ -345,7 +345,7 @@ sh tests/run_phase50.sh
 This is static attachment-graph materialization only. Original callbacks,
 child activation, transform binding and viewer integration remain outstanding.
 The weighted estimate stays at 34% (34.15/100); verified complete campaign
-playability remains 0%. See `reports/attachment_links_phase50.txt`.
+playability remains 0%. GitHub Actions [run 46512368901](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46512368901) passed the Phase 40–50 host regressions, MIPS-II diagnostic build and projected-cache allocation guard. The [diagnostic EBOOT.PBP and TORK_DIAG.elf](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46512368901/artifacts/15422353468) are available; PPSSPP execution is still pending. See `reports/attachment_links_phase50.txt`.
 
 ## Build and install
 
