@@ -13,6 +13,9 @@ Results:
   damaged-newest fallback:           passed
   scene-root mismatch rejection:     passed
   generation wrap comparison:        passed
+  alternating slot writes:           5,000 passed
+  interrupted-write fallback:       passed
+  damaged-slot repair:               passed
 
 Record format:
   48-byte little-endian TCK2 v1 record; scene index/root, character form,
@@ -24,9 +27,11 @@ Storage behavior:
   Every write is read back and decoded before being counted as successful.
   Startup selects the newest valid record matching the selected scene/root.
   Missing, damaged or source-root-mismatched slots are repaired by the next successful checkpoint write.
+  Host storage simulation completed 5,000 alternating writes and recovered
+  from a deliberately truncated write to the older slot.
 
 Scope:
   This is a PSP diagnostic-session checkpoint, not the original Xbox save
-  format and not a completed campaign save system. Full viewer rebuild,
-  PPSSPP execution of this revision, and deliberate on-device corruption of
-  the newest slot remain pending.
+  format and not a completed campaign save system. The checkpoint core and scene adapter compile to MIPS-II objects with strict
+  warnings. Full viewer rebuild, PPSSPP execution of this revision, and
+  deliberate on-device corruption of the newest slot remain pending.

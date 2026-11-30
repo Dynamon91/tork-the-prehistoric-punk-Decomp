@@ -22,5 +22,58 @@ static void recovery_selection(void){uint8_t a[TORK_CHECKPOINT_BYTES],b[TORK_CHE
  assert(tork_checkpoint_target_slot(a,sizeof a,bad,sizeof bad,&gen)==1&&gen==11);
  assert(!tork_checkpoint_select(a,sizeof a,b,sizeof b,4,0xdeadbeef,&got,&slot));assert(!tork_checkpoint_select(a,12,bad,19,4,0x800005,&got,&slot));
 }
+
+static void storage_rotation(void) {
+    uint8_t a[TORK_CHECKPOINT_BYTES] = {0}, b[TORK_CHECKPOINT_BYTES] = {0};
+    size_t an = 0, bn = 0;
+    for (unsigned i = 0; i < 5000; ++i) {
+        uint32_t generation;
+        unsigned target = tork_checkpoint_target_slot(a, an, b, bn, &generation);
+        TorkCheckpoint current = sample(i + 100000);
+        current.generation = generation;
+        current.scene_index = 5;
+        current.scene_root = 0x800006;
+        assert(tork_checkpoint_encode(&current, target ? b : a));
+        if (target) bn = TORK_CHECKPOINT_BYTES; else an = TORK_CHECKPOINT_BYTES;
+        TorkCheckpoint loaded;
+        unsigned selected;
+        assert(tork_checkpoint_select(a, an, b, bn, 5, 0x800006, &loaded, &selected));
+        assert(loaded.generation == generation && selected == target);
+        if (i && i % 37 == 0) {
+            uint8_t *latest = selected ? b : a;
+            uint8_t saved = latest[31];
+            latest[31] ^= 0x01;
+            assert(tork_checkpoint_select(a, an, b, bn, 5, 0x800006, &loaded, &selected));
+            assert(loaded.generation < generation);
+            latest[31] = saved;
+        }
+    }
+    TorkCheckpoint latest;
+    unsigned latest_slot;
+    assert(tork_checkpoint_select(a, an, b, bn, 5, 0x800006, &latest, &latest_slot));
+    unsigned damaged_slot = latest_slot ^ 1u;
+    uint8_t *damaged = damaged_slot ? b : a;
+    size_t *damaged_n = damaged_slot ? &bn : &an;
+    memset(damaged, 0xa5, 17);
+    *damaged_n = 17;
+    TorkCheckpoint recovered;
+    unsigned recovered_slot;
+    assert(tork_checkpoint_select(a, an, b, bn, 5, 0x800006, &recovered, &recovered_slot));
+    assert(recovered_slot == latest_slot && recovered.generation == latest.generation);
+    uint32_t repair_generation;
+    unsigned repair_slot = tork_checkpoint_target_slot(a, an, b, bn, &repair_generation);
+    assert(repair_slot == damaged_slot && repair_generation == latest.generation + 1);
+    TorkCheckpoint repair = latest;
+    repair.generation = repair_generation;
+    repair.position[0] += 0.5f;
+    uint8_t repaired[TORK_CHECKPOINT_BYTES];
+    assert(tork_checkpoint_encode(&repair, repaired));
+    memcpy(repair_slot ? b : a, repaired, sizeof repaired);
+    if (repair_slot) bn = sizeof repaired; else an = sizeof repaired;
+    assert(tork_checkpoint_select(a, an, b, bn, 5, 0x800006, &recovered, &recovered_slot));
+    assert(recovered_slot == repair_slot && recovered.generation == repair_generation);
+    puts("storage_rotation=5000 torn_write_fallback=PASS repair=PASS");
+}
+
 static void validation_and_wrap(void){uint8_t b[TORK_CHECKPOINT_BYTES];TorkCheckpoint c={1,0,0,0,{0,0,0},0,0};c.form=4;assert(!tork_checkpoint_encode(&c,b));c.form=0;c.position[0]=NAN;assert(!tork_checkpoint_encode(&c,b));c.position[0]=INFINITY;assert(!tork_checkpoint_encode(&c,b));c.position[0]=0;c.generation=0;assert(!tork_checkpoint_encode(&c,b));assert(tork_checkpoint_is_newer(1u,0xffffffffu));assert(!tork_checkpoint_is_newer(0xffffffffu,1u));assert(!tork_checkpoint_is_newer(9u,9u));}
-int main(void){round_trip();corruption_and_truncation();recovery_selection();validation_and_wrap();puts("checkpoint tests: PASS");return 0;}
+int main(void){round_trip();corruption_and_truncation();recovery_selection();storage_rotation();validation_and_wrap();puts("checkpoint tests: PASS");return 0;}

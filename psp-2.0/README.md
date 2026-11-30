@@ -30,7 +30,8 @@ system has been reconstructed.
 
 Host tests: 10,000 round trips, 960,000 single-bit corruption rejections,
 480,000 truncation rejections, newest-slot selection, damaged-newest fallback,
-scene identity filtering and generation wrap. Run with:
+scene identity filtering, generation wrap, 5,000 alternating saves, and a
+simulated interrupted-write fallback/repair cycle. Run with:
 
 ```sh
 cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic -Isrc src/checkpoint.c tests/checkpoint_test.c -o /tmp/tork-checkpoint-test
