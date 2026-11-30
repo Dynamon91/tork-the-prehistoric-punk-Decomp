@@ -1,4 +1,5 @@
 #include "motion_frame.h"
+#include "velocity_direction.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -43,6 +44,16 @@ static void init_aux(TorkMotionAux *aux, int contact) {
 static void init_input(TorkMotionFrameInput *in,
                        const TorkLinearContext *context,
                        const float position_velocity[3]) {
+    memset(in, 0, sizeof *in);
+    in->linear_context = context;
+    in->dt = 0.5f;
+    in->position_velocity = position_velocity;
+    in->link = TORK_LINK_NONE;
+}
+
+static void init_original_input(TorkMotionFrameOriginalInput *in,
+                                const TorkLinearContext *context,
+                                const float position_velocity[3]) {
     memset(in, 0, sizeof *in);
     in->linear_context = context;
     in->dt = 0.5f;
@@ -151,6 +162,76 @@ static int test_contact_callback_failure_rolls_back(void) {
     return 0;
 }
 
+static int test_original_velocity_contact_commits(void) {
+    TorkMotionCore core_a, core_b, expected;
+    TorkMotionAux aux_a, aux_b, expected_aux;
+    float world_a[16], world_b[16], expected_world[16];
+    const float displacement[3] = {0.0f, 0.0f, 0.0f};
+    const TorkLinearContext context = {{0,0,0},{0,0,0},0};
+    TorkMotionFrameOriginalInput in;
+
+    init_core(&core_a, 0xc1u);
+    init_aux(&aux_a, 1);
+    init_world(world_a);
+    core_b = core_a;
+    aux_b = aux_a;
+    memcpy(world_b, world_a, sizeof world_a);
+    expected = core_a;
+    expected_aux = aux_a;
+    memcpy(expected_world, world_a, sizeof world_a);
+    init_original_input(&in, &context, displacement);
+
+    CHECK(tork_velocity_stage_original(&expected, &expected_aux,
+                                       expected_world, &context, 0.5f) == 1);
+    CHECK(fabsf(getf(expected.words, 0x14) - 1.0f) > 1e-4f);
+    CHECK(tork_motion_frame_original_velocity_candidate(
+          &core_a, &aux_a, world_a, &in,
+          TORK_FRAME_VELOCITY_THEN_POSITION) == 1);
+    CHECK(tork_motion_frame_original_velocity_candidate(
+          &core_b, &aux_b, world_b, &in,
+          TORK_FRAME_POSITION_THEN_VELOCITY) == 1);
+    CHECK(memcmp(core_a.words + 0x14 / 4, expected.words + 0x14 / 4, 12) == 0);
+    CHECK(memcmp(core_b.words + 0x14 / 4, expected.words + 0x14 / 4, 12) == 0);
+    CHECK(core_a.words[0] == 0x1c1u);
+    CHECK(core_b.words[0] == 0x1c1u);
+    CHECK(memcmp(world_a, expected_world, sizeof world_a) == 0);
+    CHECK(memcmp(world_b, expected_world, sizeof world_b) == 0);
+    CHECK(memcmp(&aux_a, &expected_aux, sizeof aux_a) == 0);
+    CHECK(memcmp(&aux_b, &expected_aux, sizeof aux_b) == 0);
+    return 0;
+}
+
+static int test_original_velocity_rolls_back_after_position_rejects(void) {
+    TorkMotionCore core, before, candidate;
+    TorkMotionAux aux, before_aux, candidate_aux;
+    float world[16], before_world[16], candidate_world[16];
+    const float displacement[3] = {0.0f, 0.0f, 0.0f};
+    const TorkLinearContext context = {{0,0,0},{0,0,0},0};
+    TorkMotionFrameOriginalInput in;
+
+    init_core(&core, 0xe1u); /* recovered velocity stage runs; position lifecycle is unresolved */
+    init_aux(&aux, 1);
+    init_world(world);
+    before = core;
+    before_aux = aux;
+    memcpy(before_world, world, sizeof world);
+    candidate = core;
+    candidate_aux = aux;
+    memcpy(candidate_world, world, sizeof world);
+    init_original_input(&in, &context, displacement);
+
+    CHECK(tork_velocity_stage_original(&candidate, &candidate_aux,
+                                       candidate_world, &context, 0.5f) == 1);
+    CHECK(fabsf(getf(candidate.words, 0x14) - 1.0f) > 1e-4f);
+    CHECK(tork_motion_frame_original_velocity_candidate(
+          &core, &aux, world, &in,
+          TORK_FRAME_VELOCITY_THEN_POSITION) == 0);
+    CHECK(memcmp(&core, &before, sizeof core) == 0);
+    CHECK(memcmp(&aux, &before_aux, sizeof aux) == 0);
+    CHECK(memcmp(world, before_world, sizeof world) == 0);
+    return 0;
+}
+
 static int test_invalid_inputs_roll_back(void) {
     TorkMotionCore core, before;
     float world[16], before_world[16];
@@ -180,8 +261,10 @@ int main(void) {
     CHECK(test_unsupported_position_rolls_back() == 0);
     CHECK(test_unresolved_contact_rolls_back() == 0);
     CHECK(test_contact_callback_failure_rolls_back() == 0);
+    CHECK(test_original_velocity_contact_commits() == 0);
+    CHECK(test_original_velocity_rolls_back_after_position_rejects() == 0);
     CHECK(test_invalid_inputs_roll_back() == 0);
     puts("transactional recovered motion-frame adapter: PASS");
-    puts("explicit order, commit, unresolved contact, callback rollback, lifecycle rollback and invalid input: PASS");
+    puts("custom callback path, recovered directional contact path, both explicit orders and rollback: PASS");
     return 0;
 }

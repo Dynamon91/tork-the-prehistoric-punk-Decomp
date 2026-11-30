@@ -1,0 +1,55 @@
+# Phase 45 — recovered directional contact path in the transactional frame adapter
+
+## Implementation
+
+Added `tork_motion_frame_original_velocity_candidate` as a source-specific
+companion to the Phase 44 generic callback adapter. It composes the existing
+position stage with `tork_velocity_stage_original`, which uses the recovered
+f9270 directional velocity correction after the f81f0/f9550 velocity
+preparation path.
+
+The adapter retains Phase 44's transactional semantics: core state, optional
+auxiliary state and the world matrix are copied to candidate storage and are
+published only after both selected stages succeed. A caller still selects
+velocity-then-position or position-then-velocity. The original Xbox scheduler
+order has not been established, so neither order is labelled original.
+
+The generic callback API remains available and unchanged. The new
+`TorkMotionFrameOriginalInput` deliberately has no callback member: the
+recovered directional handler is selected internally.
+
+## Regression coverage
+
+The Phase 45 tests now verify:
+
+- the recovered directional correction changes a prepared nonzero velocity
+  under a contact-normal fixture;
+- the integrated result matches the isolated recovered velocity stage for
+  both explicit frame orders;
+- a later unsupported position lifecycle rejects the frame and restores the
+  original core, auxiliary state and world matrix byte-for-byte;
+- all previous Phase 44 callback, unresolved-contact, order and invalid-input
+  rollback tests continue to run.
+
+Run the full chained suite with:
+
+```sh
+sh tests/run_phase45.sh
+```
+
+The GitHub Actions workflow runs this suite, then rebuilds and packages the
+diagnostic PSP EBOOT.PBP and ELF.
+
+## Scope and limitations
+
+This joins a recovered velocity correction to the frame composition layer; it
+does not make the diagnostic viewer use the recovered player controller.
+f9270 is a directional velocity correction, not geometric contact generation
+or a complete collision response. Dynamic bodies, exact scheduler order,
+unresolved position callbacks, linked-auxiliary allocation/release lifecycle,
+player input mapping, original animation transitions and campaign scripting
+remain open. PPSSPP and physical PSP runtime validation are still pending.
+
+This milestone does not justify a higher overall project percentage. The
+weighted estimate remains 34% (34.15/100 rounded), and the complete original
+campaign remains 0% verified playable.

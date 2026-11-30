@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 44
+# Tork: Prehistoric Punk — PSP 2.0, Phase 45
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 44
+## Current project progress — Phase 45
 
-![Tork PSP 2.0 Phase 44 progress milestone](reports/phase44_progress.svg)
+![Tork PSP 2.0 Phase 45 progress milestone](reports/phase45_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase44.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase45.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -202,6 +202,37 @@ infer scheduler order, invent physics constants, resolve geometric contacts,
 or wire the viewer's provisional movement into the recovered runtime.
 See `reports/motion_frame_phase44.txt`.
 
+## Phase 45: recovered directional contact path in the frame adapter
+
+The transactional frame adapter now has a second, source-specific entry point:
+`tork_motion_frame_original_velocity_candidate`. Unlike the generic callback
+entry point, it invokes the recovered `f9270` directional velocity correction
+through `tork_velocity_stage_original`. This joins the recovered velocity
+correction to the existing recovered position stage without requiring a
+caller-supplied contact callback.
+
+Both stage orders remain explicit caller choices. The original Xbox frame
+scheduler order is still unresolved, and the directional correction is not a
+geometric collision solver: it operates on the prepared contact normal and
+does not generate scene contacts, resolve moving bodies, or replace the
+diagnostic capsule controller.
+
+New regression cases compare the integrated velocity result with the isolated
+recovered velocity stage in both explicit orders. A further case verifies
+byte-for-byte rollback when the recovered velocity correction succeeds but
+the subsequent position lifecycle rejects the candidate. The existing generic
+callback path and all prior Phase 40–44 suites remain in the test chain.
+
+Run:
+
+```sh
+sh tests/run_phase45.sh
+```
+
+This is a verified source-integration improvement, not a playable-campaign
+milestone. The overall weighted estimate therefore remains 34%; the complete
+original campaign remains 0% verified playable.
+ 
 ## Build and install
 
 Run `sh tests/run_phase44.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
