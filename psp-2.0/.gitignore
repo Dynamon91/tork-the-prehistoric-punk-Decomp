@@ -1,0 +1,15 @@
+*.big
+*.bgl
+*.xbe
+*.str
+*.bin
+*.iso
+*.xiso
+*.PBP
+*.elf
+*.o
+*.zip
+__pycache__/
+viewer/obj/
+viewer/float_src/
+caches/

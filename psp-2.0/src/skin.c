@@ -1,0 +1,7 @@
+#include "skin.h"
+#include <math.h>
+#include <string.h>
+static uint32_t u32(const uint8_t*p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
+static float f32(const uint8_t*p){uint32_t v=u32(p);float f;memcpy(&f,&v,4);return f;}
+int tork_skin_palette(TorkBig*b,const TorkResource*r,const TorkRenderBuffer*m,unsigned group,TorkPalette*p,uint8_t out[255]){uint8_t h[5];if(!b||!r||!m||!p||!out||m->index_only||m->fvf!=0x0a201263||!(m->flags&128)||group>=m->group_count||!tork_big_read(b,r,4,h,4))return 0;uint32_t n=u32(h);if(n>(r->size-8)/4)return 0;uint32_t pos=8+4*n+13;for(unsigned i=0;i<=group;i++){if(i)pos+=4;if(!tork_big_read(b,r,pos,h,5))return 0;pos+=5;if(i==group){p->count=h[4];p->offset=pos;return p->count&&tork_big_read(b,r,pos,out,p->count);}pos+=h[4];}return 0;}
+int tork_skin_vertex(const uint8_t v[32],const uint8_t*palette,unsigned pc,const float *skin,size_t bones,float out[3]){if(!v||!palette||!skin||!out||!pc||v[16]+v[17]+v[18]!=255)return 0;float pos[3]={f32(v),f32(v+4),f32(v+8)};double o[3]={0};for(unsigned k=0;k<3;k++){if(!isfinite(pos[k]))return 0;if(!v[16+k])continue;unsigned idx=v[20+k];if(idx>=pc||palette[idx]>=bones)return 0;const float*m=skin+16*palette[idx];for(unsigned j=0;j<3;j++)o[j]+=(v[16+k]/255.0)*((double)pos[0]*m[j]+(double)pos[1]*m[4+j]+(double)pos[2]*m[8+j]+m[12+j]);}for(unsigned j=0;j<3;j++){if(!isfinite(o[j]))return 0;out[j]=(float)o[j];if(!isfinite(out[j]))return 0;}return 1;}

@@ -1,0 +1,54 @@
+#include "entity_post.h"
+#include <string.h>
+#include <math.h>
+static uint32_t u32(const uint8_t*p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
+static float f32(const uint8_t*p){uint32_t x=u32(p);float f;memcpy(&f,&x,4);return f;}
+static int post_from_init(const void*v,size_t n,const TorkEntityExtended*init,int rc,TorkEntityPost*out){
+ if(!out||!init||rc<0)return -1;
+ TorkEntityPost p={0};TorkPlacement place;
+ if(!tork_placement(v,n,&place))return -1;
+ p.init=*init;p.final_ref=TORK_NULL_ID;p.refs_used=p.init.config.refs_used;
+ if(rc==1&&(place.flags&0x10000000u)){
+  p.final_present=1;
+  if(!tork_config_ref(v,n,p.refs_used++,&p.final_ref))return -1;
+ }
+ if(p.refs_used>place.refs||p.init.config.bytes_end>n)return -1;
+ p.tail_refs=place.refs-p.refs_used;p.tail_bytes=(uint32_t)(n-p.init.config.bytes_end);*out=p;return rc;
+}
+int tork_entity_post(const void*v,size_t n,TorkEntityPost*out){
+ TorkEntityExtended init;int rc=tork_entity_extended(v,n,&init);
+ return post_from_init(v,n,&init,rc,out);
+}
+static int read_entry(const TorkAttach*a,size_t *o,uint32_t *ri,TorkAttachEntry*out){
+ if(*o>a->size||a->size-*o<44)return 0;
+ const uint8_t*d=a->data;size_t p=*o;TorkAttachEntry e={0};e.offset=(uint32_t)p;e.kind=u32(d+p);e.key=u32(d+p+4);e.ref=TORK_NULL_ID;for(unsigned i=0;i<9;i++)e.words[i]=u32(d+p+8+4*i);p+=44;
+ if(e.kind==1||e.kind==4){if(*ri>=a->refs)return 0;e.ref=u32(d+8+4*(size_t)(*ri));(*ri)++;}
+ if(e.kind==4){if(a->size-p<27)return 0;for(unsigned i=0;i<4;i++)e.extra[i]=u32(d+p+4*i);e.link_count=d[p+16];e.link_offset=(uint32_t)(p+17);size_t extra=27+4*(size_t)e.link_count;if(extra>a->size-p)return 0;size_t z=p+17+4*(size_t)e.link_count;e.extra[4]=((uint32_t)d[z]|(uint32_t)d[z+1]<<8)&~1u; /* original clears bit zero */ e.extra[5]=u32(d+z+2);e.extra[6]=u32(d+z+6);e.extra[7]=(uint32_t)d[z]|(uint32_t)d[z+1]<<8;p+=extra;}
+ else if(e.kind!=1&&e.kind!=3)return 0;
+ e.bytes=(uint32_t)(p-*o);*o=p;*out=e;return 1;
+}
+int tork_attach_open(const void*v,size_t n,TorkAttach*out){
+ if(!v||!out||n<9||n>UINT32_MAX)return 0;
+ const uint8_t*d=v;uint32_t r=u32(d+4);if(r>(n-9)/4)return 0;size_t p=8+4*(size_t)r;TorkAttach a={d,n,d[p],r,(uint32_t)(p+1)};p++;uint32_t ri=0;TorkAttachEntry e;
+ for(uint32_t j=0;j<a.count;j++)if(!read_entry(&a,&p,&ri,&e))return 0;
+ if(p!=n||ri!=r)return 0;
+ *out=a;return 1;
+}
+int tork_attach_entry(const TorkAttach*a,uint32_t i,TorkAttachEntry*out){if(!a||!out||i>=a->count)return 0;size_t o=a->start;uint32_t r=0;for(uint32_t j=0;j<=i;j++)if(!read_entry(a,&o,&r,out))return 0;return 1;}
+int tork_attach_link(const TorkAttach*a,uint32_t i,uint32_t link,uint32_t*out){TorkAttachEntry e;if(!out||!tork_attach_entry(a,i,&e)||link>=e.link_count)return 0;uint32_t k=u32(a->data+e.link_offset+4*(size_t)link);for(uint32_t j=0;j<i;j++){TorkAttachEntry x;if(!tork_attach_entry(a,j,&x))return 0;if(x.key==k){*out=j;return 1;}}return 0;}
+int tork_post_load_attach(const TorkResourceSet*s,const TorkEntityPost*p,void*buf,size_t cap,TorkAttach*out){if(!s||!p||!buf||!out)return -1;if(!p->final_present||p->final_ref==TORK_NULL_ID)return 0;TorkBig*b;TorkResource r;size_t n;if(!tork_set_resolve(s,p->final_ref,&b,&r)||r.type!=0x4cd8||!tork_set_read(s,p->final_ref,buf,cap,&n)||!tork_attach_open(buf,n,out))return -1;return 1;}
+void tork_original_bounds_union(float d[6],const float s[6]){for(unsigned i=0;i<3;i++){if(s[i]<d[i])d[i]=s[i];if(s[i+3]>d[i+3])d[i+3]=s[i+3];}}
+int tork_post_local_bounds(const void*v,size_t n,const TorkEntityPost*p,float out[6]){if(!v||!p||!out)return -1;uint32_t o=p->init.config.bounds_offset;if(!o)return 0;TorkPlacement pl;if(o>n||n-o<24||!tork_placement(v,n,&pl))return -1;float x[6];for(unsigned i=0;i<6;i++){x[i]=f32((const uint8_t*)v+o+4*i)-pl.m[12+i%3];if(!isfinite(x[i]))return -1;}for(unsigned i=0;i<3;i++)if(x[i]>x[i+3])return -1;memcpy(out,x,sizeof x);return 1;}
+
+int tork_scene_entity_post(const TorkResourceSet*s,const void*list,size_t len,uint32_t slot,uint32_t mask,void*buf,size_t cap,void*attach,size_t attach_cap,TorkSceneEntityPost*out){
+ if(!out||!attach||attach==buf)return -1;
+ TorkSceneEntityPost x={0};int rc=tork_scene_entity_extended(s,list,len,slot,mask,buf,cap,&x.entity);
+ if(rc!=1)return rc;
+ TorkBig*b;TorkResource r;
+ if(!tork_set_resolve(s,x.entity.prefix.entity,&b,&r))return -1;
+ if(post_from_init(buf,r.size,&x.entity.extended,x.entity.serialized_phase_read,&x.post)<0)return -1;
+ x.has_attachment=tork_post_load_attach(s,&x.post,attach,attach_cap,&x.attachment);
+ x.has_bounds=tork_post_local_bounds(buf,r.size,&x.post,x.local_bounds);
+ if(x.has_attachment<0||x.has_bounds<0)return -1;
+ *out=x;return 1;
+}

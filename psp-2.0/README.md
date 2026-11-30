@@ -1,0 +1,17 @@
+# Tork: Prehistoric Punk — PSP 2.0, Phase 38
+
+Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
+
+## Phase 38: source-linked audio previews
+
+35 distinct local long stereo PCM candidates in 23 numbered archives, mapped through original scene and auxiliary-root resource references. 24 of 35 diagnostic sections have candidates (TORK_33 appears twice); 36 slots overall. Candidate mapping is not an original soundtrack trigger map. For scenes without a local candidate the manual browser selection remains available. From a scene: L+Circle starts/stops selected audio; R+Circle cycles local candidates; L+R+Circle starts the manually selected resource when stopped. The original archive containing the selected resource must be present. Audio channel released on exit.
+
+Tests in reports/: native_scene_audio.json (TORK_01, both local tracks, movement and Yeti switch, cleanup); native_fallback.json (TORK_03, manual fallback, next ignored, cleanup); host_prefix.txt (three exact checksums); choice_test.txt (35 sections, 36 candidate slots, 35 distinct tracks). Host audio disabled; actual audible playback and uninterrupted timing unverified. No original soundtrack triggering or full gameplay verification claimed.
+
+## Build and install
+
+Run `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start returns. These are diagnostic controls, not original gameplay.
+
+## Status
+
+All 44 original archives cataloged; 35 bounded environment sections across 34 numbered archives; 34/51 scene roots integrated diagnostically. Texture assignment 98.17% across existing caches, not verified shader fidelity. Animation channel evaluation 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage 2,738/2,738 resources. Verified complete original campaign: 0%. Original player controller, contact response, transformations, enemies, combat, bosses, cinematics, original soundtrack events, persistent saves, full level streaming and physical PSP validation remain unfinished. Target 30 FPS; not achieved across the game.
