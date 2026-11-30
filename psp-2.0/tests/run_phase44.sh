@@ -14,6 +14,7 @@ cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic \
   "$ROOT/src/motion.c" \
   "$ROOT/src/motion_align.c" \
   "$ROOT/src/angular.c" \
+  "$ROOT/src/velocity_direction.c" \
   "$ROOT/tests/motion_frame_test.c" \
   -Wl,--gc-sections -lm -o "$TMP/tork-motion-frame-test"
 "$TMP/tork-motion-frame-test"
