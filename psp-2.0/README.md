@@ -94,11 +94,14 @@ The previous cache used Project (five floats, 20 bytes) for 60,000 vertices:
 720,000 bytes (0.69 MiB), saving 480,000 bytes (0.46 MiB) of static PSP memory.
 A compile-time size assertion prevents accidental ABI padding from invalidating
 the estimate. The host test checks the compact record layout; CI also performs
-the complete MIPS-II PSP viewer link and PBP packaging.
+the complete MIPS-II PSP viewer link and PBP packaging. The Phase 41 build
+measured .bss at 19.68 MiB and the load segment at 19.82 MiB, down from
+20.13 MiB and 20.28 MiB respectively in Phase 40. The load-segment reduction
+is 479,936 bytes (0.46 MiB). The exact symbol size is checked automatically in
+CI. See the [successful Phase 41 build](https://github.com/Dynamon91/tork-the-prehistoric-punk-Decomp/actions/runs/46436594655).
 
-This is a storage optimization only. It does not claim better frame rate until
-PPSSPP profiling is completed, and it does not reduce the 20.28 MiB Phase 40
-load-segment baseline by the full amount until the new ELF is measured.
+This is a static-memory optimization only. It does not claim a frame-rate gain
+until PPSSPP profiling is completed.
 
 ## Build and install
 
