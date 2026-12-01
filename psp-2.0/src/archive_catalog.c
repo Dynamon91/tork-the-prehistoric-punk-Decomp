@@ -1,6 +1,15 @@
 #include "archive_catalog.h"
 #include <string.h>
 static uint16_t read16(const uint8_t*p){return (uint16_t)((uint16_t)p[0]|(uint16_t)p[1]<<8);}
+static size_t archive_strlen(const char *s) {
+    size_t n = 0u;
+    while (s[n] != '\0') ++n;
+    return n;
+}
+static int archive_strcmp(const char *a, const char *b) {
+    while (*a != '\0' && *a == *b) { ++a; ++b; }
+    return (int)(unsigned char)*a - (int)(unsigned char)*b;
+}
 static int name_char(uint8_t c){return (c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_';}
 int tork_archive_catalog_parse(const void*input,size_t bytes,TorkArchiveCatalog*out){
  const uint8_t*d=input;TorkArchiveCatalog candidate;size_t pos=2u;uint16_t count;
@@ -20,7 +29,7 @@ int tork_archive_catalog_parse(const void*input,size_t bytes,TorkArchiveCatalog*
   r.flags=read16(d+pos);r.bank=read16(d+pos+2u);r.root_count=read16(d+pos+4u);pos+=6u;
   if(r.bank>=TORK_BANKS||r.root_count>(bytes-pos)/12u)return 0;
   for(uint32_t j=0;j<i;j++){
-   if(candidate.records[j].bank==r.bank||strcmp(candidate.records[j].name,r.name)==0)return 0;
+   if(candidate.records[j].bank==r.bank||archive_strcmp(candidate.records[j].name,r.name)==0)return 0;
   }
   pos+=(size_t)r.root_count*12u;candidate.records[i]=r;
  }
@@ -35,7 +44,7 @@ const TorkArchiveRecord*tork_archive_catalog_find_bank(const TorkArchiveCatalog*
 int tork_archive_set_init(TorkArchiveSet*s,const TorkArchiveCatalog*c,const char*dir){
  size_t n;
  if(!s||!c||!c->count||c->count>TORK_ARCHIVE_CATALOG_MAX||!dir)return 0;
- n=strlen(dir);if(!n||n>=TORK_ARCHIVE_DIRECTORY_MAX)return 0;
+ n=archive_strlen(dir);if(!n||n>=TORK_ARCHIVE_DIRECTORY_MAX)return 0;
  memset(s,0,sizeof *s);s->catalog=c;memcpy(s->directory,dir,n);
  if(s->directory[n-1u]!='/'){
   if(n+1u>=sizeof s->directory){memset(s,0,sizeof *s);return 0;}
@@ -57,7 +66,7 @@ int tork_archive_set_mount(TorkArchiveSet*s,uint32_t bank){
  r=tork_archive_catalog_find_bank(s->catalog,bank);if(!r)return 0;
  for(uint32_t i=0;i<TORK_ARCHIVE_MOUNT_MAX;i++){if(!s->used[i]){slot=i;break;}}
  if(slot==TORK_ARCHIVE_MOUNT_MAX)return 0;
- at=strlen(s->directory);name_n=strlen(r->name);
+ at=archive_strlen(s->directory);name_n=archive_strlen(r->name);
  if(at+name_n+5u>sizeof path)return -1;
  memcpy(path,s->directory,at);memcpy(path+at,r->name,name_n);at+=name_n;memcpy(path+at,".big",5u);
  if(!tork_big_open(&s->banks[slot],path))return 0;
