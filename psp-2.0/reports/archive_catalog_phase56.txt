@@ -1,0 +1,57 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 56: original BGL catalog and bounded BIG archive mounting
+Date: 2026-12-01
+Branch: psp-2.0
+
+Implementation
+--------------
+1. Added a bounded C parser for the original TORK.bgl archive index. It reads
+   the 16-bit archive count, NUL-terminated archive stems, flags, bank IDs and
+   root-row counts. Names follow the source tool's TORK_ ASCII stem rule;
+   duplicate names/banks, out-of-range bank IDs, truncated rows and trailing
+   bytes are rejected. Parsing is transactional.
+
+2. Added TorkArchiveSet. It maps BGL's exact bank IDs to exact archive stems
+   and opens <stem>.big. It verifies the embedded BIG bank ID before adding
+   the handle to TorkResourceSet. Twelve file slots are bounded; there is no
+   LRU eviction or guessed sequential filename scheme. A failed multi-bank
+   mount rolls back only handles opened by that batch.
+
+3. Expanded the PSP viewer's small stdio file table to twelve slots and added
+   a source-BIG scene probe to the scene picker (Square). The probe opens
+   TORK.bgl, resolves the selected campaign root's bank, follows the root's
+   first scene-list reference, parses the original 0x1dec list, counts
+   0x1c2f placement entries and mounts the exact banks containing those
+   placements. It records mounted-bank and resolved-placement counts in
+   source_scene_probe.txt.
+
+4. Added host tests for BGL parsing, malformed/truncated indexes, duplicate
+   banks, unsafe names, exact bank-to-filename mapping, embedded bank checks,
+   duplicate mount behavior and transactional batch rollback. The viewer
+   build now compiles the new archive module.
+
+Important limits
+----------------
+The repository contains no original TORK.bgl or TORK_*.big archives. The new
+viewer path is therefore compiled and host-tested against synthetic BGL/BIG
+fixtures, but has not yet been exercised against the retail archive set. Copy
+the original TORK.bgl and its matching TORK_*.big files to
+ms0:/PSP/GAME/TORK_VIEW/ to use the probe.
+
+This phase reads the original scene root and scene-list resources and resolves
+typed entity placement resources. It does not yet parse all post-load
+attachment graphs, instantiate every graph node, bind original transforms,
+render source meshes in the scene, or replace the TSC1 diagnostic terrain
+renderer. Those are the next integration steps. No original Xbox callback,
+matrix writer, contact solver, controller, campaign script or boss behavior
+is claimed as reconstructed.
+
+No PPSSPP run or physical PSP test is claimed. The CI MIPS-II link checks the
+diagnostic executable only.
+
+Progress
+--------
+Weighted engineering estimate remains 34.15/100 (34%). It is not increased
+for parser/test infrastructure alone. Verified complete original campaign:
+0%. The scene probe is source-backed when retail archives are installed, but
+no complete scene or campaign is yet verified playable.

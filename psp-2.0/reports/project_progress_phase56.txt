@@ -1,0 +1,43 @@
+Tork PSP 2.0 — Phase 56 progress
+Date: 2026-12-01
+Branch: psp-2.0
+Latest phase: original BGL catalog and bounded BIG archive mounting
+
+Overall weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+Workstream                              Weight   Completion   Weighted
+Source/resource research and tooling     15%       70%          10.50
+Scene catalogue and diagnostic integration 20%     67%          13.40
+Rendering, assets, animation and audio support 15% 45%           6.75
+Player runtime, movement and collision   20%       15%           3.00
+Gameplay systems (enemies, combat, forms, bosses) 15% 0%         0.00
+Campaign, cinematics and complete streaming 10%    0%           0.00
+PSP runtime, performance and device validation 5%  10%           0.50
+TOTAL                                    100%                    34.15
+
+Phase 56 adds the original BGL archive-index parser, exact bank/name lookup,
+a twelve-file bounded BIG mount set, rollback-safe batch mounting, and a
+viewer source-scene probe that follows a selected root to its original scene
+list and checks typed entity placement resources.
+
+This is not yet a playable source scene. Original TORK.bgl and TORK_*.big
+archives are absent from the repository, so real archive execution remains
+pending. The viewer's source probe has only synthetic host fixtures behind it.
+It does not render original geometry or run the attachment graph. The existing
+TSC1 diagnostic scene viewer remains the only scene renderer.
+
+Independent coverage retained from Phase 55:
+- 34/51 scene roots integrated diagnostically (not playable levels).
+- 98.17% texture assignment across existing caches; shader fidelity unverified.
+- 97.82% animation channel evaluation; 196/352 character clip references pass
+  sampled poses.
+- 2,738/2,738 audio resources covered by the format reader; original event
+  triggering and audible in-game playback unverified.
+- No campaign-wide 30 FPS result.
+- PPSSPP and physical PSP validation pending.
+
+The estimate is intentionally unchanged. Parser and test work do not count as
+campaign gameplay. Next: use the actual archive set to resolve per-entity
+post-load references and attachment graphs, then integrate source geometry
+without inventing transform or callback semantics.
