@@ -414,12 +414,42 @@ pool-exhaustion rollback, flag allocate/release, stale-handle rejection, and
 external-aux frame commit/rollback tests. Overall weighted progress remains
 **34% (34.15/100)** and verified complete campaign playability remains **0%**.
 
+## Phase 53: attachment graph to linked-motion snapshot integration
+
+The Phase 51 live attachment graph and Phase 52 linked-motion runtime can now
+be joined without treating attachment-table indices or serialized resource IDs
+as runtime entities. `tork_motion_linked_input_from_graph` validates the
+live-ID graph, resolves each edge target to its snapshot node index, exports
+the supplied live runtimes into a caller-owned `TorkMotionNode` array, and
+builds the matching `TorkMotionLink` array.
+
+The node flags, per-node link indices and per-edge flags remain explicit
+caller inputs. An attachment edge is not automatically assumed to be a motion
+link. The builder requires a live runtime snapshot for the owner and for every
+target traversed by an enabled edge; unresolved state returns 0, malformed
+identity or index mappings return -1, and the output views are not committed
+on those failure paths. When the owner's recovered core flags request the
+0x400 link path, the matching mapped edge index is carried into the frame
+input.
+
+This is a runtime data bridge, not the original Xbox recursive transform
+writer, matrix-binding callback or flag-dispatch routine. It does not execute
+callbacks, infer missing edge semantics, or add campaign gameplay. The
+caller must keep graph/runtime inputs stable during the snapshot call.
+
+Run `sh tests/run_phase53.sh`. Phase 40–52 regressions run first; Phase 53
+adds live-ID validation, entity-ID-to-node-index projection, runtime snapshot
+export, active-edge target requirements, displacement-chain projection and
+transactional rejection tests. Overall weighted progress remains
+**34% (34.15/100)**; verified complete original campaign playability remains
+**0%**.
+
 ## Build and install
 
-Run `sh tests/run_phase52.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase53.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 
 All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
 
-See the [Phase 52 progress assessment](reports/project_progress_phase52.txt), the [Phase 52 milestone picture](reports/phase52_progress.svg), and the [Phase 52 technical report](reports/linked_aux_lifecycle_phase52.txt).
+See the [Phase 53 progress assessment](reports/project_progress_phase53.txt), the [Phase 53 milestone picture](reports/phase53_progress.svg), and the [Phase 53 technical report](reports/linked_graph_runtime_phase53.txt). Earlier Phase 52 details remain in [its technical report](reports/linked_aux_lifecycle_phase52.txt).

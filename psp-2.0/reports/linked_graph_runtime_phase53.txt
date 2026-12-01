@@ -1,0 +1,53 @@
+# Phase 53 — attachment graph to linked-motion snapshot integration
+Date: 2026-12-01
+Base commit: 6b415d0c260d7252cd91a2d446062fe19434b6cf
+
+## Implementation
+- Added tork_motion_linked_input_from_graph to join the Phase 51 live
+  attachment graph with Phase 48/52 linked-motion runtime objects.
+- Validates entry identity, resource-reference identity, unique live entity
+  IDs, flattened edge ranges, and that each edge resolves to a prior live node.
+- Converts attachment graph edge targets from live entity IDs to the
+  snapshot-local node indices required by TorkMotionLink.
+- Exports caller-owned runtime objects into TorkMotionNode snapshots.
+- Preserves caller-supplied node flags, per-node edge indices, and per-edge
+  flags. The bridge does not assume every attachment edge is a motion link.
+- Requires a live runtime for the owner and for targets traversed by active
+  edges. Unresolved runtime state returns 0; malformed mappings return -1.
+- Carries the owner's mapped edge index into the frame input when its core
+  flags request the 0x400 linked path.
+- Uses caller-owned arrays only; no heap allocation or global mutable state.
+
+## Regression coverage
+- Live entity IDs map to snapshot-local node indices without resource-ID
+  substitution.
+- Runtime linked position, anchor and velocity are copied into snapshot nodes.
+- Active-edge targets must have a live linked runtime.
+- The mapped graph is passed through the recovered displacement-chain
+  evaluator and produces the expected anchor displacement.
+- Mismatched runtime ownership, invalid per-node edge indices, conflicting
+  owner link indices, insufficient capacity and malformed edge IDs are
+  rejected without committing output views.
+- Full Phase 40–52 regression chain remains enabled.
+
+## Semantics and limits
+The attachment format supplies resource references and prior-entry keys, not
+proof that every edge is an active motion edge. Node flags, edge flags and
+node-to-edge selection therefore remain explicit inputs from the runtime
+instantiator. The new function is a snapshot bridge; it does not recover the
+original Xbox transform/matrix writer, recursive flag handler, deferred
+post-allocation callback effects, or the original frame scheduler order.
+
+No original level assets were available to this phase, so it does not claim
+new scene extraction, enemy behaviour, player-controller fidelity, or
+campaign completion. The PSP diagnostic viewer and PPSSPP/device validation
+remain unchanged.
+
+## Validation
+Run:
+```sh
+sh tests/run_phase53.sh
+```
+
+Weighted engineering estimate remains 34.15/100 (34%). Verified complete
+original campaign playability remains 0%.

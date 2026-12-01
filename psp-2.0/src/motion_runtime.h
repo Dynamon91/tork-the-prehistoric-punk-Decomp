@@ -2,6 +2,7 @@
 #define TORK_MOTION_RUNTIME_H
 
 #include "motion_frame.h"
+#include "entity_post.h"
 
 typedef struct {
     TorkMotion entity;
@@ -69,5 +70,24 @@ int tork_motion_runtime_step_linked(
     size_t collision_scratch_bytes,
     const TorkMotionLinkedRuntimeInput *input,
     TorkMotionFrameOrder order);
+
+/* Build a linked-frame snapshot from a bound attachment graph and live
+ * runtime table. Node flags, node link indices and edge flags are explicit
+ * caller inputs: attachment edges are not assumed to be motion links.
+ * Returns 1 built, 0 unresolved/unbound runtime state, -1 malformed input.
+ * Caller-owned output arrays and out remain unchanged on 0/-1. */
+int tork_motion_linked_input_from_graph(
+    const TorkAttachLiveGraph *graph,
+    const TorkMotionRuntime *const *runtimes,
+    const uint32_t *node_flags,
+    const uint32_t *node_link_indices,
+    const uint32_t *edge_flags,
+    const TorkMotionFrameOriginalInput *frame_template,
+    uint32_t owner_node,
+    TorkMotionNode *node_storage,
+    uint32_t node_capacity,
+    TorkMotionLink *link_storage,
+    uint32_t link_capacity,
+    TorkMotionLinkedRuntimeInput *out);
 
 #endif

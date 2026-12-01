@@ -258,3 +258,204 @@ int tork_motion_runtime_set_linked_flags(
     *plan_out=plan;
     return 1;
 }
+
+
+/* Attachment edges are stored as live entity IDs. Motion-stage links use
+ * snapshot node indices, so this bridge validates the identity map before
+ * projecting any edge. It intentionally does not infer edge or node flags. */
+static int motion_live_graph_valid(const TorkAttachLiveGraph *g) {
+    uint32_t cursor = 0;
+    if (!g || g->node_count > g->node_capacity ||
+        g->link_count > g->link_capacity ||
+        (g->node_count && !g->nodes) ||
+        (g->link_count && !g->links))
+        return 0;
+    for (uint32_t i = 0; i < g->node_count; ++i) {
+        const TorkAttachLiveNode *n = &g->nodes[i];
+        if (n->entry_index != i || n->first_link != cursor ||
+            cursor > g->link_count ||
+            n->link_count > g->link_count - cursor ||
+            n->has_resource > 1u ||
+            (n->kind != 1u && n->kind != 3u && n->kind != 4u) ||
+            ((n->has_resource != 0u) !=
+             (n->resource_id != TORK_NULL_ID)) ||
+            (!n->has_resource && n->entity_id != TORK_NULL_ID) ||
+            (n->kind == 3u && (n->has_resource || n->link_count)) ||
+            (n->kind != 4u && n->link_count))
+            return 0;
+        if (n->entity_id != TORK_NULL_ID) {
+            for (uint32_t j = 0; j < i; ++j)
+                if (g->nodes[j].entity_id == n->entity_id)
+                    return 0;
+        }
+        for (uint32_t j = 0; j < n->link_count; ++j) {
+            uint32_t target_id = g->links[cursor + j];
+            int found = 0;
+            if (target_id == TORK_NULL_ID)
+                return 0;
+            for (uint32_t k = 0; k < i; ++k) {
+                if (g->nodes[k].entity_id == target_id) {
+                    found = 1;
+                    break;
+                }
+            }
+            if (!found)
+                return 0;
+        }
+        cursor += n->link_count;
+    }
+    return cursor == g->link_count;
+}
+
+static int motion_live_find_node(const TorkAttachLiveGraph *g,
+                                 uint32_t entity_id, uint32_t *index) {
+    if (!g || !index || entity_id == TORK_NULL_ID)
+        return 0;
+    for (uint32_t i = 0; i < g->node_count; ++i) {
+        if (g->nodes[i].entity_id == entity_id) {
+            *index = i;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int motion_live_node_required(const TorkAttachLiveGraph *g,
+                                     const uint32_t *node_flags,
+                                     const uint32_t *edge_flags,
+                                     uint32_t owner, uint32_t node) {
+    if (node == owner || (node_flags[node] & (0x400u | 0x80000u)))
+        return 1;
+    for (uint32_t i = 0; i < g->link_count; ++i) {
+        uint32_t target;
+        if ((edge_flags[i] & 0x80u) &&
+            motion_live_find_node(g, g->links[i], &target) &&
+            target == node)
+            return 1;
+    }
+    return 0;
+}
+
+static int motion_live_make_node(const TorkAttachLiveGraph *g,
+                                 const TorkMotionRuntime *const *runtimes,
+                                 const uint32_t *node_flags,
+                                 const uint32_t *node_link_indices,
+                                 const uint32_t *edge_flags,
+                                 uint32_t owner, uint32_t index,
+                                 TorkMotionNode *out) {
+    TorkMotionNode candidate = {0};
+    const TorkAttachLiveNode *entry = &g->nodes[index];
+    const TorkMotionRuntime *runtime = runtimes[index];
+    int required = motion_live_node_required(g, node_flags, edge_flags,
+                                             owner, index);
+    candidate.flags = node_flags[index];
+    candidate.link = node_link_indices[index];
+    if (!runtime) {
+        if (required)
+            return 0;
+        *out = candidate;
+        return 1;
+    }
+    if (entry->entity_id == TORK_NULL_ID ||
+        runtime->entity.entity != entry->entity_id)
+        return -1;
+    int status = tork_motion_runtime_linked_node(
+        runtime, node_flags[index], node_link_indices[index], &candidate);
+    if (status < 0)
+        return -1;
+    if (status == 0) {
+        if (required)
+            return 0;
+        candidate.flags = node_flags[index];
+        candidate.link = node_link_indices[index];
+    }
+    *out = candidate;
+    return 1;
+}
+
+int tork_motion_linked_input_from_graph(
+    const TorkAttachLiveGraph *graph,
+    const TorkMotionRuntime *const *runtimes,
+    const uint32_t *node_flags,
+    const uint32_t *node_link_indices,
+    const uint32_t *edge_flags,
+    const TorkMotionFrameOriginalInput *frame_template,
+    uint32_t owner_node,
+    TorkMotionNode *node_storage,
+    uint32_t node_capacity,
+    TorkMotionLink *link_storage,
+    uint32_t link_capacity,
+    TorkMotionLinkedRuntimeInput *out) {
+    TorkMotionLinkedRuntimeInput candidate;
+    if (!graph || !runtimes || !node_flags || !node_link_indices ||
+        !frame_template || !out || !motion_live_graph_valid(graph) ||
+        owner_node >= graph->node_count ||
+        graph->node_count > node_capacity ||
+        (graph->node_count && !node_storage) ||
+        graph->link_count > link_capacity ||
+        (graph->link_count && (!link_storage || !edge_flags)))
+        return -1;
+    if (frame_template->link != TORK_LINK_NONE &&
+        frame_template->link >= graph->link_count)
+        return -1;
+
+    for (uint32_t i = 0; i < graph->node_count; ++i) {
+        const TorkAttachLiveNode *entry = &graph->nodes[i];
+        uint32_t link = node_link_indices[i];
+        uint32_t first = entry->first_link;
+        uint32_t end = first + entry->link_count;
+        if (link != TORK_LINK_NONE && (link < first || link >= end))
+            return -1;
+        if ((node_flags[i] & 0x400u) && link == TORK_LINK_NONE)
+            return 0;
+        TorkMotionNode probe;
+        int status = motion_live_make_node(
+            graph, runtimes, node_flags, node_link_indices, edge_flags,
+            owner_node, i, &probe);
+        if (status != 1)
+            return status;
+    }
+    if (!runtimes[owner_node])
+        return 0;
+    if (runtimes[owner_node]->core.words[0] & 0x400u) {
+        uint32_t owner_link = node_link_indices[owner_node];
+        if (owner_link == TORK_LINK_NONE)
+            return 0;
+        if (frame_template->link != TORK_LINK_NONE &&
+            frame_template->link != owner_link)
+            return -1;
+    }
+
+    /* All failure conditions have been checked. The second pass only copies
+     * the same immutable runtime snapshot and cannot publish partial state. */
+    for (uint32_t i = 0; i < graph->node_count; ++i) {
+        TorkMotionNode node;
+        int status = motion_live_make_node(
+            graph, runtimes, node_flags, node_link_indices, edge_flags,
+            owner_node, i, &node);
+        if (status != 1)
+            return -1;
+        node_storage[i] = node;
+    }
+    for (uint32_t i = 0; i < graph->node_count; ++i) {
+        const TorkAttachLiveNode *entry = &graph->nodes[i];
+        for (uint32_t j = 0; j < entry->link_count; ++j) {
+            uint32_t edge = entry->first_link + j;
+            uint32_t target;
+            if (!motion_live_find_node(graph, graph->links[edge], &target))
+                return -1;
+            link_storage[edge].flags = edge_flags[edge];
+            link_storage[edge].target = target;
+        }
+    }
+    candidate.frame = *frame_template;
+    candidate.frame.nodes = node_storage;
+    candidate.frame.node_count = graph->node_count;
+    candidate.frame.links = link_storage;
+    candidate.frame.link_count = graph->link_count;
+    if (runtimes[owner_node]->core.words[0] & 0x400u)
+        candidate.frame.link = node_link_indices[owner_node];
+    candidate.owner_node = owner_node;
+    *out = candidate;
+    return 1;
+}
