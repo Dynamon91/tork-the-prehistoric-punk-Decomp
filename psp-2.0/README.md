@@ -428,9 +428,11 @@ caller inputs. An attachment edge is not automatically assumed to be a motion
 link. The builder requires a live runtime snapshot for the owner and for every
 target traversed by an enabled edge; unresolved state returns 0, malformed
 identity or index mappings return -1, and the output views are not committed
-on those failure paths. When the owner's recovered core flags request the
-0x400 link path, the matching mapped edge index is carried into the frame
-input.
+on those failure paths. Shared runtime IDs are valid in the Phase 51 graph,
+but this projection returns unresolved because ID-only edges cannot distinguish
+which duplicate attachment entry was intended. When the owner's recovered
+core flags request the 0x400 link path, the matching mapped edge index is
+carried into the frame input.
 
 This is a runtime data bridge, not the original Xbox recursive transform
 writer, matrix-binding callback or flag-dispatch routine. It does not execute
@@ -439,8 +441,8 @@ caller must keep graph/runtime inputs stable during the snapshot call.
 
 Run `sh tests/run_phase53.sh`. Phase 40–52 regressions run first; Phase 53
 adds live-ID validation, entity-ID-to-node-index projection, runtime snapshot
-export, active-edge target requirements, displacement-chain projection and
-transactional rejection tests. Overall weighted progress remains
+export, active-edge target requirements, shared-ID ambiguity, displacement-chain
+projection and transactional rejection tests. Overall weighted progress remains
 **34% (34.15/100)**; verified complete original campaign playability remains
 **0%**.
 

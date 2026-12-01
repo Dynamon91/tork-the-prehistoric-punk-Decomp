@@ -5,8 +5,11 @@ Base commit: 6b415d0c260d7252cd91a2d446062fe19434b6cf
 ## Implementation
 - Added tork_motion_linked_input_from_graph to join the Phase 51 live
   attachment graph with Phase 48/52 linked-motion runtime objects.
-- Validates entry identity, resource-reference identity, unique live entity
-  IDs, flattened edge ranges, and that each edge resolves to a prior live node.
+- Validates entry identity, resource-reference identity, flattened edge
+  ranges, and that each edge resolves to a prior live node.
+- Returns unresolved for shared runtime IDs: Phase 51 permits shared
+  instances, but the ID-only edge projection cannot distinguish duplicate
+  attachment entries without guessing.
 - Converts attachment graph edge targets from live entity IDs to the
   snapshot-local node indices required by TorkMotionLink.
 - Exports caller-owned runtime objects into TorkMotionNode snapshots.
@@ -28,6 +31,7 @@ Base commit: 6b415d0c260d7252cd91a2d446062fe19434b6cf
 - Mismatched runtime ownership, invalid per-node edge indices, conflicting
   owner link indices, insufficient capacity and malformed edge IDs are
   rejected without committing output views.
+- Shared live IDs return unresolved without modifying output views.
 - Full Phase 40–52 regression chain remains enabled.
 
 ## Semantics and limits

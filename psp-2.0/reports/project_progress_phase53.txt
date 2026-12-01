@@ -35,6 +35,8 @@ PHASE 53 RESULT
 - Runtime position, anchor and velocity are exported into frame nodes.
 - Node flags, node link indices and edge flags remain explicit caller inputs.
 - Active linked edges require a matching live runtime target.
+- Shared runtime IDs are left unresolved where ID-only edge mapping would be
+  ambiguous.
 - The mapped snapshot reaches the recovered linked displacement evaluator.
 - Unresolved and malformed mappings leave output views uncommitted.
 

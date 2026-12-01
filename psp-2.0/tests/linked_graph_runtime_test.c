@@ -166,11 +166,60 @@ static int test_unresolved_and_invalid_inputs_are_transactional(void) {
     return 0;
 }
 
+
+static int test_shared_runtime_ids_are_unresolved_not_guessed(void) {
+    TorkAttachLiveNode graph_nodes[3];
+    uint32_t graph_links[2];
+    TorkAttachLiveGraph graph;
+    TorkMotionRuntime anchor_runtime, owner_runtime;
+    const float position[3] = {10.0f, 0.0f, 0.0f};
+    const float anchor[3] = {8.0f, 0.0f, 0.0f};
+    const float origin[3] = {0.0f, 0.0f, 0.0f};
+    make_runtime(&anchor_runtime, 0x101u, 0x80u, position, anchor);
+    make_runtime(&owner_runtime, 0x102u, 0x480u, origin, origin);
+    const TorkMotionRuntime *runtimes[3] = {
+        0, &anchor_runtime, &owner_runtime
+    };
+    const uint32_t node_flags[3] = {0u, 0x80000u, 0x400u};
+    const uint32_t node_links[3] = {
+        TORK_LINK_NONE, TORK_LINK_NONE, 1u
+    };
+    const uint32_t edge_flags[2] = {0u, 0x80u};
+    TorkMotionFrameOriginalInput frame = {0};
+    frame.dt = 1.0f;
+    frame.position_velocity = origin;
+    frame.link = TORK_LINK_NONE;
+    TorkMotionNode nodes[3], nodes_before[3];
+    TorkMotionLink links[2], links_before[2];
+    TorkMotionLinkedRuntimeInput input, input_before;
+
+    make_graph(graph_nodes, graph_links, &graph);
+    graph_nodes[1].entity_id = graph_nodes[0].entity_id;
+    graph_links[1] = graph_nodes[0].entity_id;
+    memset(nodes, 0xa5, sizeof(nodes));
+    memset(links, 0x5a, sizeof(links));
+    memset(&input, 0x3c, sizeof(input));
+    memcpy(nodes_before, nodes, sizeof(nodes));
+    memcpy(links_before, links, sizeof(links));
+    input_before = input;
+
+    CHECK(tork_motion_linked_input_from_graph(
+        &graph, runtimes, node_flags, node_links, edge_flags, &frame, 2u,
+        nodes, 3u, links, 2u, &input) == 0);
+    CHECK(memcmp(nodes, nodes_before, sizeof(nodes)) == 0);
+    CHECK(memcmp(links, links_before, sizeof(links)) == 0);
+    CHECK(memcmp(&input, &input_before, sizeof(input)) == 0);
+    return 0;
+}
+
 int main(void) {
     int status = test_live_graph_snapshot_and_link_projection();
     if (status)
         return status;
     status = test_unresolved_and_invalid_inputs_are_transactional();
+    if (status)
+        return status;
+    status = test_shared_runtime_ids_are_unresolved_not_guessed();
     if (status)
         return status;
     puts("Phase 53 live attachment graph to motion snapshot tests: PASS");

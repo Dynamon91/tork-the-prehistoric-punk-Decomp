@@ -283,11 +283,6 @@ static int motion_live_graph_valid(const TorkAttachLiveGraph *g) {
             (n->kind == 3u && (n->has_resource || n->link_count)) ||
             (n->kind != 4u && n->link_count))
             return 0;
-        if (n->entity_id != TORK_NULL_ID) {
-            for (uint32_t j = 0; j < i; ++j)
-                if (g->nodes[j].entity_id == n->entity_id)
-                    return 0;
-        }
         for (uint32_t j = 0; j < n->link_count; ++j) {
             uint32_t target_id = g->links[cursor + j];
             int found = 0;
@@ -305,6 +300,21 @@ static int motion_live_graph_valid(const TorkAttachLiveGraph *g) {
         cursor += n->link_count;
     }
     return cursor == g->link_count;
+}
+
+/* Phase 51 permits multiple attachment entries to share one runtime ID.
+ * That graph is valid, but an ID-only edge cannot identify which duplicate
+ * entry it meant. Keep it unresolved instead of guessing a snapshot index. */
+static int motion_live_graph_ids_unique(const TorkAttachLiveGraph *g) {
+    for (uint32_t i = 0; i < g->node_count; ++i) {
+        uint32_t id = g->nodes[i].entity_id;
+        if (id == TORK_NULL_ID)
+            continue;
+        for (uint32_t j = 0; j < i; ++j)
+            if (g->nodes[j].entity_id == id)
+                return 0;
+    }
+    return 1;
 }
 
 static int motion_live_find_node(const TorkAttachLiveGraph *g,
@@ -395,6 +405,8 @@ int tork_motion_linked_input_from_graph(
         graph->link_count > link_capacity ||
         (graph->link_count && (!link_storage || !edge_flags)))
         return -1;
+    if (!motion_live_graph_ids_unique(graph))
+        return 0;
     if (frame_template->link != TORK_LINK_NONE &&
         frame_template->link >= graph->link_count)
         return -1;
