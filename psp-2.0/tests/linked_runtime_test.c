@@ -183,6 +183,41 @@ static int test_unbound_linked_entity_rejected(void) {
     CHECK(memcmp(&r,&before,sizeof r)==0);
     return 0;
 }
+
+static int test_external_aux_frame_commit_and_rollback(void) {
+    TorkMotionRuntime r,before;
+    TorkMotionAux slots[1],*aux=0,before_aux;
+    uint32_t owners[1],generations[1],zero[3]={0,0,0};
+    uint8_t used[1];
+    TorkMotionAuxPool pool;
+    TorkMotionAuxHandle handle={TORK_MOTION_AUX_INVALID_SLOT,0u};
+    TorkMotionLinkedRuntimeInput input;
+    TorkMotionNode nodes[2];
+    TorkMotionLink links[1];
+    const float velocity[3]={2.0f,0.0f,0.0f};
+    init_runtime(&r);
+    r.core.words[0]|=1u;
+    r.entity.motion_flags=r.core.words[0];
+    CHECK(tork_motion_aux_pool_init(&pool,slots,owners,generations,used,1u)==1);
+    CHECK(tork_motion_aux_pool_acquire(&pool,r.entity.entity,zero,&handle,&aux)==1);
+    r.aux=*aux;r.aux_external=aux;r.aux_present=1;
+    CHECK(init_graph(&r,nodes,links));
+    init_input(&input,nodes,links,velocity);
+    before=r;before_aux=*aux;
+    nodes[1].position[0]+=1.0f;
+    CHECK(tork_motion_runtime_step_linked(&r,0,0,0,0,&input,
+          TORK_FRAME_VELOCITY_THEN_POSITION)==-1);
+    CHECK(memcmp(&r,&before,sizeof r)==0);
+    CHECK(memcmp(aux,&before_aux,sizeof *aux)==0);
+    CHECK(init_graph(&r,nodes,links));
+    init_input(&input,nodes,links,velocity);
+    CHECK(tork_motion_runtime_step_linked(&r,0,0,0,0,&input,
+          TORK_FRAME_VELOCITY_THEN_POSITION)==1);
+    CHECK(r.aux_external==aux);
+    CHECK(memcmp(&r.aux,aux,sizeof *aux)==0);
+    return 0;
+}
+
 int main(void) {
     int rc;
     if ((rc=test_linked_graph_and_collider_commit())!=0) return rc;
@@ -190,6 +225,7 @@ int main(void) {
     if ((rc=test_missing_link_descriptor_rejected())!=0) return rc;
     if ((rc=test_collision_failure_rolls_back())!=0) return rc;
     if ((rc=test_unbound_linked_entity_rejected())!=0) return rc;
-    puts("Phase 48 linked scene-runtime tests: PASS");
+    if ((rc=test_external_aux_frame_commit_and_rollback())!=0) return rc;
+    puts("Phase 48/52 linked scene-runtime tests: PASS");
     return 0;
 }

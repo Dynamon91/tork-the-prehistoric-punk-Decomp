@@ -29,3 +29,70 @@ int tork_linked_init_plan(const TorkMotion*m,uint16_t counter,const uint32_t z[3
  if(!tork_linked_flag_plan(f,f&0xfff7fbffu,!!(f&1u),&p.cleanup))return 0;
  p.requires_aux=!!(p.cleanup.normalized&1u);W(&p.core,0)=p.cleanup.normalized;*out=p;return 1;}
 int tork_linked_rate(float rate[3],const float drive[3],float damp,float dt,float div,int*request){if(!finite3(rate)||!finite3(drive)||!isfinite(damp)||!isfinite(dt)||!isfinite(div)||div<=0||!request)return 0;float o[3];if(fabsf(damp)<1e-6f){float s=dt/div;for(unsigned i=0;i<3;i++)o[i]=rate[i]+drive[i]*s;}else{float s=1.0f/damp;float decay=(float)expl(-((long double)damp/div)*dt);for(unsigned i=0;i<3;i++){float target=drive[i]*s;float diff=target-rate[i];float delta=diff*decay;o[i]=target-delta;}}if(!finite3(o))return 0;*request=fmaxf(fabsf(o[0]),fmaxf(fabsf(o[1]),fabsf(o[2])))<=1e-6f;memcpy(rate,o,12);return 1;}
+
+
+static int aux_pool_valid(const TorkMotionAuxPool *p) {
+ if(!p||p->used_count>p->capacity)return 0;
+ if(p->capacity&&(!p->storage||!p->owners||!p->generations||!p->used))return 0;
+ return 1;
+}
+int tork_motion_aux_pool_init(TorkMotionAuxPool *p,TorkMotionAux *storage,
+                              uint32_t *owners,uint32_t *generations,
+                              uint8_t *used,uint32_t capacity) {
+ TorkMotionAuxPool candidate;
+ if(!p||(capacity&&(!storage||!owners||!generations||!used)))return -1;
+ candidate.storage=storage;candidate.owners=owners;
+ candidate.generations=generations;candidate.used=used;
+ candidate.capacity=capacity;candidate.used_count=0;
+ for(uint32_t i=0;i<capacity;i++){
+  owners[i]=TORK_NULL_ID;generations[i]=1u;used[i]=0u;
+ }
+ *p=candidate;
+ return 1;
+}
+int tork_motion_aux_pool_acquire(TorkMotionAuxPool *p,uint32_t owner,
+                                 const uint32_t zero[3],
+                                 TorkMotionAuxHandle *handle,
+                                 TorkMotionAux **out) {
+ uint32_t free_slot=UINT32_MAX;
+ if(!aux_pool_valid(p)||!zero||!handle||!out||owner==TORK_NULL_ID)return -1;
+ for(uint32_t i=0;i<p->capacity;i++){
+  if(p->used[i]>1u||!p->generations[i])return -1;
+  if(p->used[i]){
+   if(p->owners[i]==owner)return 0;
+  }else if(free_slot==UINT32_MAX)free_slot=i;
+ }
+ if(free_slot==UINT32_MAX)return 0;
+ memset(&p->storage[free_slot],0,sizeof p->storage[free_slot]);
+ tork_linked_aux_defaults(&p->storage[free_slot],owner,zero);
+ TorkMotionAuxHandle h={free_slot,p->generations[free_slot]};
+ TorkMotionAux *a=&p->storage[free_slot];
+ p->owners[free_slot]=owner;p->used[free_slot]=1u;p->used_count++;
+ *handle=h;*out=a;
+ return 1;
+}
+int tork_motion_aux_pool_resolve(const TorkMotionAuxPool *p,
+                                 TorkMotionAuxHandle handle,uint32_t owner,
+                                 TorkMotionAux **out) {
+ if(!aux_pool_valid(p)||!out||owner==TORK_NULL_ID)return -1;
+ if(handle.slot>=p->capacity||!handle.generation)return 0;
+ if(p->used[handle.slot]!=1u||
+    p->generations[handle.slot]!=handle.generation||
+    p->owners[handle.slot]!=owner)return 0;
+ *out=&p->storage[handle.slot];
+ return 1;
+}
+int tork_motion_aux_pool_release(TorkMotionAuxPool *p,
+                                 TorkMotionAuxHandle handle,uint32_t owner) {
+ if(!aux_pool_valid(p)||owner==TORK_NULL_ID)return -1;
+ if(handle.slot>=p->capacity||!handle.generation)return 0;
+ uint32_t i=handle.slot;
+ if(p->used[i]!=1u||p->generations[i]!=handle.generation||
+    p->owners[i]!=owner)return 0;
+ if(!p->used_count)return -1;
+ p->used[i]=0u;p->owners[i]=TORK_NULL_ID;
+ p->generations[i]++;
+ if(!p->generations[i])p->generations[i]=1u;
+ p->used_count--;
+ return 1;
+}

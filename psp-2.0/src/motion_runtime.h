@@ -8,7 +8,24 @@ typedef struct {
     TorkMotionCore core;
     TorkMotionAux aux;
     int aux_present;
+    /* When non-null, this pool-owned block is authoritative. The inline aux
+     * member is a transactional working copy for frame evaluation. */
+    TorkMotionAux *aux_external;
 } TorkMotionRuntime;
+
+/* Builds a linked runtime from the recovered startup field plan. Auxiliary
+ * storage is allocated from the caller's bounded pool only when required.
+ * handle must initially be {TORK_MOTION_AUX_INVALID_SLOT,0}. */
+int tork_motion_runtime_init_linked(TorkMotionRuntime*,const TorkMotion*,
+                                    uint16_t,const uint32_t[3],
+                                    TorkMotionAuxPool*,TorkMotionAuxHandle*,
+                                    TorkLinkedInit*);
+/* Applies the recovered flag normalization and its allocate/release decision
+ * using the PSP pool. post_allocation_pending is returned unchanged: Xbox
+ * callback-dependent follow-up effects are not guessed or executed. */
+int tork_motion_runtime_set_linked_flags(TorkMotionRuntime*,TorkMotionAuxPool*,
+                                         TorkMotionAuxHandle*,const uint32_t[3],
+                                         uint32_t,TorkLinkedFlagPlan*);
 
 /* Direct-placement runtime entry point. The caller chooses frame order. */
 int tork_motion_runtime_step(

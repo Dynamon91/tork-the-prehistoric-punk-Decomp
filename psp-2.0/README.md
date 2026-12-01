@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 51
+# Tork: Prehistoric Punk — PSP 2.0, Phase 52
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 51
+## Current project progress — Phase 52
 
-![Tork PSP 2.0 Phase 51 progress milestone](reports/phase51_progress.svg)
+![Tork PSP 2.0 Phase 52 progress milestone](reports/phase52_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase51.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase52.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -383,12 +383,43 @@ invalid mappings, and insufficient storage. Overall weighted progress remains
 PPSSPP execution and physical PSP testing remain pending. See
 `reports/attachment_graph_phase51.txt`.
 
+
+## Phase 52: linked auxiliary-state allocation and release
+
+A bounded PSP-side pool now owns the recovered 0x184-byte linked-motion
+auxiliary-state records. Each slot has an owner ID and generation counter;
+stale handles cannot release or resolve a slot after it has been reused.
+Allocation clears the PSP-owned block before applying the source-derived
+auxiliary defaults. Storage is supplied by the caller, so the pool performs no
+heap allocation and has an explicit capacity.
+
+The linked runtime can now be initialized from the existing source-derived
+startup plan. If that plan requires auxiliary state, initialization acquires a
+pool slot and binds it to the runtime. Linked flag transitions use the
+source-derived normalization and allocate/release decision to acquire or
+release the corresponding slot. Runtime frame evaluation uses a working copy
+of externally owned auxiliary state and writes it back only after the frame
+and optional collider update both succeed.
+
+This is a PSP-side storage policy, not a reconstruction of the original Xbox
+heap allocator or callback. The original allocator's zeroing guarantees,
+callback side effects, deferred post-allocation flag effects, recursive flag
+dispatch, and linked transform/matrix writer remain unresolved. The
+`post_allocation_pending` result is deliberately preserved for the caller;
+the implementation does not invent the missing callback behaviour.
+
+Run `sh tests/run_phase52.sh`. Phase 40–51 regressions run first; Phase 52
+adds pool ownership/generation, zeroed initialization, startup allocation,
+pool-exhaustion rollback, flag allocate/release, stale-handle rejection, and
+external-aux frame commit/rollback tests. Overall weighted progress remains
+**34% (34.15/100)** and verified complete campaign playability remains **0%**.
+
 ## Build and install
 
-Run `sh tests/run_phase51.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase52.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 
 All 44 original archives are catalogued; 35 bounded environment sections exist across 34 numbered archives; 34/51 scene roots are integrated diagnostically. Texture assignment is 98.17% across existing caches (shader fidelity not verified). Animation channel evaluation is 97.82%; 196/352 character clip references pass sampled poses. Audio format coverage is 2,738/2,738 resources, but original soundtrack event triggering remains unverified. The complete original campaign is not yet verified (0%). The original player controller/contact solver, transformations, enemies, combat, bosses, cinematics, original-format save integration, full level streaming and physical PSP validation remain unfinished. Target 30 FPS has not been achieved or verified across the game.
 
-See the [Phase 51 progress assessment](reports/project_progress_phase51.txt), the [Phase 51 milestone picture](reports/phase51_progress.svg), and the [Phase 51 technical report](reports/attachment_graph_phase51.txt).
+See the [Phase 52 progress assessment](reports/project_progress_phase52.txt), the [Phase 52 milestone picture](reports/phase52_progress.svg), and the [Phase 52 technical report](reports/linked_aux_lifecycle_phase52.txt).

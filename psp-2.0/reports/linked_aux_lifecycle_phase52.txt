@@ -1,0 +1,56 @@
+# Phase 52 — linked auxiliary-state allocation and release
+Date: 2026-12-01
+Base commit: a8c5485119d9be3a6472030748e5371e20f3424e
+
+## Source-derived inputs
+- Linked-motion auxiliary record: 0x184 bytes (97 words).
+- Linked-motion core record: 0x64 bytes (25 words).
+- Startup field projection: tork_linked_init_plan.
+- Flag normalization and allocation/release decision: tork_linked_flag_plan.
+- Auxiliary field defaults: tork_linked_aux_defaults.
+
+## PSP runtime implementation
+- Added a caller-backed fixed-capacity auxiliary pool; it never calls malloc.
+- Each slot records owner entity ID, used state and nonzero generation.
+- Handles are (slot,generation); a stale generation cannot resolve or release a
+  slot after reuse.
+- Acquire clears the PSP-owned block and applies the source-derived defaults.
+  This deterministic zero-before-default policy is a PSP pool decision, not a
+  claim about the original Xbox allocator's zeroing behaviour.
+- Linked runtime startup consumes tork_linked_init_plan and allocates an
+  auxiliary slot only when the recovered plan says requires_aux.
+- Linked flag transitions consume tork_linked_flag_plan and commit the
+  normalized core/entity flags together with pool allocate/release state.
+- post_allocation_pending remains visible to the caller. Callback-dependent
+  follow-up effects are not guessed.
+- Runtime frame updates use a local auxiliary candidate when storage is
+  external. The pool block is updated only after the candidate frame and any
+  requested collider reindex both succeed.
+
+## Regression coverage
+- Owner uniqueness, pool-full result, slot reuse and generation rollover guard.
+- Source-derived auxiliary defaults over a deterministically zeroed slot.
+- Runtime startup with scaled matrix (auxiliary state required) and unscaled
+  matrix (no auxiliary state required).
+- Pool exhaustion leaves runtime, plan and handle unchanged.
+- Flag transition allocates and releases the correct pool slot.
+- Stale handle rejected after release and slot reuse.
+- External auxiliary state is unchanged on stale-frame rollback and receives
+  committed frame state on success.
+- Full Phase 40–51 host regression chain remains enabled.
+
+## Explicitly unresolved
+The PSP pool is not the original Xbox heap allocator. Original allocator
+zeroing/ownership callbacks, post-allocation callback effects, recursive flag
+dispatch, transform/matrix binding, and the linked-transform writer are still
+unrecovered. No enemy, combat, cinematic or campaign content is added.
+
+## Validation
+Run:
+```sh
+sh tests/run_phase52.sh
+```
+
+Weighted engineering estimate remains 34.15/100 (34%). Verified complete
+original campaign playability remains 0%. PPSSPP and physical PSP execution
+remain pending.

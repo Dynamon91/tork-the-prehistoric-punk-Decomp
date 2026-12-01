@@ -16,7 +16,8 @@ int tork_motion_runtime_step(
     TorkMotionFrameOrder order) {
     if (!runtime || !input)
         return -1;
-    if (runtime->aux_present != ((runtime->core.words[0] & 1u) != 0))
+    if (runtime->aux_present != ((runtime->core.words[0] & 1u) != 0) ||
+        (runtime->aux_external && !runtime->aux_present))
         return -1;
     if ((runtime->entity.entity_flags & 0x80u) ||
         !(runtime->entity.entity_flags & 1u))
@@ -26,7 +27,12 @@ int tork_motion_runtime_step(
          collider->entity != runtime->entity.entity))
         return -1;
 
+    TorkMotionAux *external_aux = runtime->aux_external;
     TorkMotionRuntime candidate = *runtime;
+    if (external_aux) {
+        candidate.aux = *external_aux;
+        candidate.aux_external = 0;
+    }
     TorkSceneCollider candidate_collider;
     if (collider)
         candidate_collider = *collider;
@@ -49,6 +55,10 @@ int tork_motion_runtime_step(
             return status;
     }
     *runtime = candidate;
+    if (external_aux) {
+        *external_aux = runtime->aux;
+        runtime->aux_external = external_aux;
+    }
     if (collider)
         *collider = candidate_collider;
     return 1;
@@ -65,7 +75,8 @@ int tork_motion_runtime_linked_node(
         !runtime->entity.linked_ready ||
         !(runtime->core.words[0] & 0x80u))
         return 0;
-    if (runtime->aux_present != ((runtime->core.words[0] & 1u) != 0))
+    if (runtime->aux_present != ((runtime->core.words[0] & 1u) != 0) ||
+        (runtime->aux_external && !runtime->aux_present))
         return -1;
 
     float velocity[3];
@@ -127,7 +138,12 @@ int tork_motion_runtime_step_linked(
          collider->entity != runtime->entity.entity))
         return -1;
 
+    TorkMotionAux *external_aux = runtime->aux_external;
     TorkMotionRuntime candidate = *runtime;
+    if (external_aux) {
+        candidate.aux = *external_aux;
+        candidate.aux_external = 0;
+    }
     TorkSceneCollider candidate_collider;
     if (collider)
         candidate_collider = *collider;
@@ -149,7 +165,96 @@ int tork_motion_runtime_step_linked(
             return status;
     }
     *runtime = candidate;
+    if (external_aux) {
+        *external_aux = runtime->aux;
+        runtime->aux_external = external_aux;
+    }
     if (collider)
         *collider = candidate_collider;
+    return 1;
+}
+
+
+static int aux_handle_is_invalid(const TorkMotionAuxHandle *h) {
+    return h && h->slot == TORK_MOTION_AUX_INVALID_SLOT && h->generation == 0u;
+}
+
+int tork_motion_runtime_init_linked(
+    TorkMotionRuntime *runtime,const TorkMotion *entity,uint16_t counter,
+    const uint32_t zero[3],TorkMotionAuxPool *pool,
+    TorkMotionAuxHandle *handle,TorkLinkedInit *plan_out) {
+    TorkLinkedInit plan;
+    TorkMotionRuntime candidate;
+    TorkMotionAuxHandle acquired={TORK_MOTION_AUX_INVALID_SLOT,0u};
+    TorkMotionAux *aux=0;
+    int status;
+    if(!runtime||!entity||!zero||!handle||!plan_out||
+       !aux_handle_is_invalid(handle))
+        return -1;
+    status=tork_linked_init_plan(entity,counter,zero,&plan);
+    if(status!=1)return status;
+    if(plan.requires_aux!=((plan.core.words[0]&1u)!=0))return -1;
+    memset(&candidate,0,sizeof candidate);
+    candidate.entity=*entity;
+    candidate.core=plan.core;
+    if(plan.requires_aux){
+        if(!pool)return 0;
+        status=tork_motion_aux_pool_acquire(pool,entity->entity,zero,
+                                           &acquired,&aux);
+        if(status!=1)return status;
+        candidate.aux=*aux;
+        candidate.aux_external=aux;
+        candidate.aux_present=1;
+    }
+    candidate.entity.motion_flags=candidate.core.words[0];
+    *runtime=candidate;
+    *handle=acquired;
+    *plan_out=plan;
+    return 1;
+}
+
+int tork_motion_runtime_set_linked_flags(
+    TorkMotionRuntime *runtime,TorkMotionAuxPool *pool,
+    TorkMotionAuxHandle *handle,const uint32_t zero[3],
+    uint32_t requested,TorkLinkedFlagPlan *plan_out) {
+    TorkLinkedFlagPlan plan;
+    TorkMotionAux *resolved=0;
+    int has_handle,status;
+    if(!runtime||!pool||!handle||!zero||!plan_out)return -1;
+    if(!(runtime->entity.entity_flags&0x80u)||
+       !(runtime->core.words[0]&0x80u))return 0;
+    if(runtime->aux_present!=((runtime->core.words[0]&1u)!=0))return -1;
+    has_handle=!aux_handle_is_invalid(handle);
+    if(runtime->aux_present){
+        if(!runtime->aux_external||!has_handle)return -1;
+        status=tork_motion_aux_pool_resolve(pool,*handle,
+                                            runtime->entity.entity,&resolved);
+        if(status!=1||resolved!=runtime->aux_external)return -1;
+    }else if(runtime->aux_external||has_handle)return -1;
+    if(!tork_linked_flag_plan(runtime->core.words[0],requested,
+                              runtime->aux_present,&plan))return -1;
+    if(plan.allocate){
+        TorkMotionAuxHandle acquired={TORK_MOTION_AUX_INVALID_SLOT,0u};
+        TorkMotionAux *aux=0;
+        status=tork_motion_aux_pool_acquire(pool,runtime->entity.entity,zero,
+                                            &acquired,&aux);
+        if(status!=1)return status;
+        runtime->aux=*aux;
+        runtime->aux_external=aux;
+        runtime->aux_present=1;
+        *handle=acquired;
+    }
+    if(plan.release){
+        status=tork_motion_aux_pool_release(pool,*handle,
+                                            runtime->entity.entity);
+        if(status!=1)return -1;
+        runtime->aux_external=0;
+        runtime->aux_present=0;
+        handle->slot=TORK_MOTION_AUX_INVALID_SLOT;
+        handle->generation=0u;
+    }
+    runtime->core.words[0]=plan.normalized;
+    runtime->entity.motion_flags=plan.normalized;
+    *plan_out=plan;
     return 1;
 }

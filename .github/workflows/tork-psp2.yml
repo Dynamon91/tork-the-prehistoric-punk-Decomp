@@ -27,9 +27,9 @@ jobs:
       - name: Verify PSP 2.0 source manifest
         working-directory: psp-2.0
         run: sha256sum --check SHA256SUMS
-      - name: Run traversal, capsule, memory-layout, collision, recovered motion, linked runtime, entity-link storage, attachment graph and live-instance binding tests
+      - name: Run traversal, capsule, memory-layout, collision, recovered motion, linked runtime, entity-link storage, attachment graph, live-instance binding and linked auxiliary lifecycle tests
         working-directory: psp-2.0
-        run: sh tests/run_phase51.sh
+        run: sh tests/run_phase52.sh
 
       - name: Build diagnostic PSP executable
         working-directory: psp-2.0

@@ -9,6 +9,23 @@
 #define TORK_MOTION_AUX_BYTES 0x184u
 typedef struct {uint32_t words[TORK_MOTION_AUX_WORDS];} TorkMotionAux;
 typedef struct {uint32_t words[TORK_MOTION_CORE_WORDS];} TorkMotionCore;
+/* PSP-side bounded auxiliary storage. Handles carry a generation so a released
+ * slot cannot be mistaken for the next entity that reuses it. */
+typedef struct {uint32_t slot,generation;} TorkMotionAuxHandle;
+#define TORK_MOTION_AUX_INVALID_SLOT UINT32_MAX
+typedef struct {
+ TorkMotionAux *storage;
+ uint32_t *owners,*generations;
+ uint8_t *used;
+ uint32_t capacity,used_count;
+} TorkMotionAuxPool;
+int tork_motion_aux_pool_init(TorkMotionAuxPool*,TorkMotionAux*,uint32_t*,
+                              uint32_t*,uint8_t*,uint32_t);
+int tork_motion_aux_pool_acquire(TorkMotionAuxPool*,uint32_t,const uint32_t[3],
+                                 TorkMotionAuxHandle*,TorkMotionAux**);
+int tork_motion_aux_pool_resolve(const TorkMotionAuxPool*,TorkMotionAuxHandle,
+                                 uint32_t,TorkMotionAux**);
+int tork_motion_aux_pool_release(TorkMotionAuxPool*,TorkMotionAuxHandle,uint32_t);
 /* e4d00 prefix: owner token is opaque, zero-vector is caller supplied from runtime global.
  * Does not run the following recursive flag or transform calls. */
 void tork_linked_aux_defaults(TorkMotionAux*,uint32_t owner,const uint32_t zero[3]);
