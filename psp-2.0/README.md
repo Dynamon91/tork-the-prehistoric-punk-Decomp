@@ -507,7 +507,9 @@ transform binding and motion snapshot path. It is a deterministic format
 fixture, not an extracted original game level.
 
 The viewer build now compiles the resource-set, scene/entity parsing, linked
-motion and scene-runtime modules for MIPS-II. The current diagnostic viewer
+motion and scene-runtime modules for MIPS-II. Its freestanding damping path
+uses a range-reduced float expf helper; host regressions retain the original
+long-double expl expression. The current diagnostic viewer
 still does not open the complete original archive set or invoke this loader
 during campaign rendering. Original archive availability, matrix-writer
 recovery and full campaign activation remain separate tasks.

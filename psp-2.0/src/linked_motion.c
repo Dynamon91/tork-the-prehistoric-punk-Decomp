@@ -28,7 +28,40 @@ int tork_linked_flag_plan(uint32_t old,uint32_t f,int aux,TorkLinkedFlagPlan*out
 int tork_linked_init_plan(const TorkMotion*m,uint16_t counter,const uint32_t z[3],TorkLinkedInit*out){if(!m||!out||!z||!(m->entity_flags&0x80u)||!finite3(m->placement.m+12))return 0;TorkLinkedInit p={0};tork_linked_core_alloc_fields(&p.core,counter);tork_linked_core_reset_fields(&p.core,m->placement.m+12,z);uint32_t f=0x80u;p.matrix_binding=!!(m->entity_flags&2u);if(p.matrix_binding){p.scaled=tork_linked_scaled(m->placement.m);if(p.scaled<0)return 0; if(!tork_linked_flag_plan(f,f|0x1000u,0,&p.bind))return 0;f=p.bind.normalized;if(!tork_linked_flag_plan(f,p.scaled?(f|0x800u):(f&~0x800u),!!(f&1u),&p.scale))return 0;f=p.scale.normalized;}
  if(!tork_linked_flag_plan(f,f&0xfff7fbffu,!!(f&1u),&p.cleanup))return 0;
  p.requires_aux=!!(p.cleanup.normalized&1u);W(&p.core,0)=p.cleanup.normalized;*out=p;return 1;}
-int tork_linked_rate(float rate[3],const float drive[3],float damp,float dt,float div,int*request){if(!finite3(rate)||!finite3(drive)||!isfinite(damp)||!isfinite(dt)||!isfinite(div)||div<=0||!request)return 0;float o[3];if(fabsf(damp)<1e-6f){float s=dt/div;for(unsigned i=0;i<3;i++)o[i]=rate[i]+drive[i]*s;}else{float s=1.0f/damp;float decay=expf(-((damp/div)*dt));for(unsigned i=0;i<3;i++){float target=drive[i]*s;float diff=target-rate[i];float delta=diff*decay;o[i]=target-delta;}}if(!finite3(o))return 0;*request=fmaxf(fabsf(o[0]),fmaxf(fabsf(o[1]),fabsf(o[2])))<=1e-6f;memcpy(rate,o,12);return 1;}
+int tork_linked_rate(float rate[3], const float drive[3], float damp,
+                     float dt, float div, int *request) {
+    if (!finite3(rate) || !finite3(drive) || !isfinite(damp) ||
+        !isfinite(dt) || !isfinite(div) || div <= 0.0f || !request)
+        return 0;
+
+    float out[3];
+    if (fabsf(damp) < 1e-6f) {
+        float scale = dt / div;
+        for (unsigned i = 0; i < 3; ++i)
+            out[i] = rate[i] + drive[i] * scale;
+    } else {
+        float scale = 1.0f / damp;
+        float decay;
+#if defined(TORK_PSP_FREESTANDING)
+        decay = expf(-((damp / div) * dt));
+#else
+        decay = (float)expl(-((long double)damp / div) * dt);
+#endif
+        for (unsigned i = 0; i < 3; ++i) {
+            float target = drive[i] * scale;
+            float diff = target - rate[i];
+            float delta = diff * decay;
+            out[i] = target - delta;
+        }
+    }
+
+    if (!finite3(out))
+        return 0;
+    *request = fmaxf(fabsf(out[0]),
+                     fmaxf(fabsf(out[1]), fabsf(out[2]))) <= 1e-6f;
+    memcpy(rate, out, sizeof out);
+    return 1;
+}
 
 
 static int aux_pool_valid(const TorkMotionAuxPool *p) {

@@ -29,6 +29,8 @@ TESTS
 - Runs the complete Phase 40–54 regression chain first.
 - MIPS-II diagnostic build compiles resource_set, scene/entity config,
   entity_post, motion, linked_motion, motion_runtime and scene_runtime modules.
+- The freestanding MIPS damping path uses a range-reduced float expf helper;
+  host regression builds retain the original long-double expl expression.
 
 LIMITS / NOT CLAIMED
 - The in-memory BIG is a deterministic format fixture, not an original game

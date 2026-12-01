@@ -4,6 +4,7 @@
 static inline float sqrtf(float x){float r;__asm__("sqrt.s %0,%1":"=f"(r):"f"(x));return r;}
 static inline float fabsf(float x){return __builtin_fabsf(x);}
 static inline float fmaxf(float a,float b){return a>b?a:b;}
+/* Range-reduced Taylor expf for the freestanding MIPS-II target. */
 static inline float expf(float x){
     if(x>88.722839f)return 3.402823466e+38f;
     if(x< -103.972084f)return 0.0f;

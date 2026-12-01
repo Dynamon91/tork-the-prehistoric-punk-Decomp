@@ -29,6 +29,8 @@ PHASE 55 RESULT
 - Source-derived linked startup and explicit, caller-supplied transform binding.
 - Phase 53 live graph snapshot hand-off tested end-to-end.
 - MIPS-II compilation coverage extended to resource/entity/motion runtime code.
+- Freestanding damping uses a local range-reduced float expf helper; host
+  regression builds retain the long-double expl expression.
 
 REMAINING
 Open the full original archive set in the PSP viewer and invoke resource-backed
