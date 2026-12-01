@@ -1,0 +1,43 @@
+TORK PSP 2.0 — PHASE 54 PROJECT PROGRESS
+Date: 2026-12-01
+
+Overall weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+Phase 54 introduces a bounded scene-instance runtime bridge. It consumes
+accepted scene-entity parse results, preserves serialized resource identity,
+assigns distinct PSP runtime tokens, binds those instances into the live
+attachment graph, and stages linked-runtime auxiliary allocation transactionally.
+The original linked transform writer is still unresolved, so linked entities
+remain unbound until an explicit caller supplies a resolved position and anchor.
+The PSP viewer does not yet invoke this layer. The overall estimate is held
+at 34.15 rather than crediting host-only plumbing as playable campaign content.
+
+TRACKED COVERAGE (not campaign completion)
+- 34/51 scene roots integrated diagnostically (67%).
+- Texture assignment: 98.17% across existing caches; shader fidelity unverified.
+- Animation channel evaluation: 97.82%; 196/352 character clip references pass
+  sampled poses.
+- Audio format coverage: 2,738/2,738 resources; original event triggering and
+  audible in-game playback unverified.
+- Complete original campaign: 0% verified playable.
+
+PHASE 54 RESULT
+- Scene entity records are accepted only when their resource IDs match the
+  attachment entry they instantiate.
+- PSP runtime IDs are caller-supplied and distinct from serialized resource IDs.
+- Repeated references can be represented as distinct runtime instances.
+- Live attachment links are rebound to the unique runtime tokens.
+- Linked startup uses the recovered initialization plan and bounded aux pool.
+- The runtime pointer table feeds the Phase 53 linked-motion snapshot builder.
+- Pool allocation and instance activation commit together.
+- Transform position/anchor are not inferred; linked_ready remains false until
+  the explicit binding call is made.
+
+REMAINING
+Original Xbox heap allocator and callback semantics, deferred post-allocation
+flag effects, recursive flag dispatch, linked transform/matrix writer,
+viewer-side scene instantiation, player controller/contact solver,
+enemies/combat/forms/bosses, cinematic scripting, full campaign streaming,
+original save integration, PPSSPP runtime validation and physical PSP testing.
+No 30 FPS campaign-wide result is claimed.

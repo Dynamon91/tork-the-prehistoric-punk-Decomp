@@ -1,0 +1,57 @@
+TORK PSP 2.0 — PHASE 54 SCENE-ENTITY INSTANCE RUNTIME
+Date: 2026-12-01
+
+OVERALL PROGRESS
+Weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+PHASE 54 IMPLEMENTATION
+- Added src/scene_runtime.h and src/scene_runtime.c.
+- The layer consumes accepted TorkSceneEntityExtended records produced by
+  tork_scene_entity_extended(); it does not fabricate placements from keys.
+- Each instance preserves its serialized resource ID and receives a distinct
+  caller-supplied PSP runtime identity.
+- Repeated attachment references can map to separate instance tokens.
+- Prepared instances bind to the existing live attachment graph without
+  confusing resource IDs, attachment-entry indices, and runtime identities.
+- Linked entities receive the source-derived tork_linked_init_plan.
+- Linked activation stages both the bounded auxiliary pool and instance table.
+  Pool exhaustion or invalid startup state does not partially commit either.
+- tork_scene_runtime_motion_table() exports activated runtime pointers in
+  attachment-entry order for the Phase 53 snapshot builder.
+- The startup path does not invent a linked transform. linked_ready remains
+  false until a caller explicitly supplies position and anchor through
+  tork_scene_runtime_bind_linked().
+
+TESTS
+- Distinct runtime IDs for repeated resource references.
+- Resource identity checks and malformed/duplicate ID rejection.
+- Attachment link projection to the unique runtime identity.
+- Source-derived linked startup with and without auxiliary allocation.
+- Auxiliary-pool capacity failure leaves runtime instances and pool unchanged.
+- Explicit transform binding exports a live linked-motion node.
+- The Phase 54 test passes the prepared live graph and runtime table through
+  tork_motion_linked_input_from_graph() and verifies the mapped snapshot edges.
+- Phase 40–53 regressions remain in the Phase 54 runner.
+- The diagnostic MIPS-II build compiles scene_runtime.c.
+
+LIMITS / NOT CLAIMED
+- The current PSP scene viewer does not yet invoke the new instance layer.
+- Test fixtures are deterministic host fixtures, not a claim that original BIG
+  archives were available or that every original scene entity was instantiated.
+- Original Xbox matrix/linked-transform writer, recursive flag dispatch,
+  deferred callbacks, contact solver, player controller, enemies, combat,
+  transformations, bosses, cinematics and complete campaign streaming remain
+  outstanding.
+- PPSSPP and physical PSP execution remain unverified.
+- No campaign-wide 30 FPS result is claimed.
+
+WORKSTREAMS (UNCHANGED)
+Source/resource research and tooling                 15% weight × 70% = 10.50
+Scene catalogue and diagnostic integration          20% weight × 67% = 13.40
+Rendering, assets, animation and audio support      15% weight × 45% =  6.75
+Player runtime, movement and collision              20% weight × 15% =  3.00
+Gameplay systems (enemies, combat, forms, bosses)    15% weight ×  0% =  0.00
+Campaign, cinematics and complete streaming         10% weight ×  0% =  0.00
+PSP runtime, performance and device validation       5% weight × 10% =  0.50
+TOTAL                                               100%                  34.15

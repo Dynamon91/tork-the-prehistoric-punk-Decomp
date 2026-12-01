@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 52
+# Tork: Prehistoric Punk — PSP 2.0, Phase 54
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 52
+## Current project progress — Phase 54
 
-![Tork PSP 2.0 Phase 52 progress milestone](reports/phase52_progress.svg)
+![Tork PSP 2.0 Phase 54 progress milestone](reports/phase54_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase52.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase54.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -439,16 +439,52 @@ writer, matrix-binding callback or flag-dispatch routine. It does not execute
 callbacks, infer missing edge semantics, or add campaign gameplay. The
 caller must keep graph/runtime inputs stable during the snapshot call.
 
-Run `sh tests/run_phase53.sh`. Phase 40–52 regressions run first; Phase 53
+Run `sh tests/run_phase54.sh`. Phase 40–53 regressions run first; Phase 53
 adds live-ID validation, entity-ID-to-node-index projection, runtime snapshot
 export, active-edge target requirements, shared-ID ambiguity, displacement-chain
 projection and transactional rejection tests. Overall weighted progress remains
 **34% (34.15/100)**; verified complete original campaign playability remains
 **0%**.
 
+## Phase 54: scene-entity instance runtime
+
+Phase 54 adds the missing instantiation bridge between parsed scene entities and
+the live attachment/motion runtime. The caller first obtains accepted
+`TorkSceneEntityExtended` records from the existing
+`tork_scene_entity_extended()` loader. The new `scene_runtime` layer validates
+each record against its attachment resource reference, copies its source-derived
+placement/state, and assigns a caller-provided PSP runtime identity distinct
+from the serialized resource ID. Repeated references to one resource can
+therefore represent separate runtime instances without aliasing their owners.
+
+The prepared instance table is bound into the Phase 51 live attachment graph.
+Linked entities receive a Phase 52 source-derived startup plan. Activation
+stages a copy of the bounded auxiliary pool and candidate runtime table, then
+commits both together only after every linked instance initializes. A pool
+shortage leaves the original pool and instance table unchanged. Entities that
+do not require auxiliary storage can initialize without a pool.
+
+The new `tork_scene_runtime_motion_table()` exports the activated linked
+runtimes in attachment-entry order for the Phase 53 snapshot builder. The
+linked transform is intentionally **not** guessed. Startup leaves
+`linked_ready` false; a caller must supply a resolved position and anchor via
+the explicit binding seam. This is not the original Xbox matrix writer,
+recursive flag dispatcher, deferred callback path, or a full scene loader.
+The current PSP scene viewer does not yet call this instance layer; its source
+file is compiled for the MIPS-II diagnostic build, while the host tests exercise
+the instance/graph/pool integration using deterministic fixtures.
+
+Run `sh tests/run_phase54.sh`. Phase 40–53 regressions run first; Phase 54
+adds tests for distinct runtime IDs over shared resources, attachment-edge
+binding, source-derived linked startup, bounded-pool activation, pool-shortage
+rollback, explicit transform binding, Phase 53 snapshot hand-off, and the
+no-auxiliary-storage path.
+Overall weighted engineering progress remains **34% (34.15/100)**; verified
+complete original campaign playability remains **0%**.
+
 ## Build and install
 
-Run `sh tests/run_phase53.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase54.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 

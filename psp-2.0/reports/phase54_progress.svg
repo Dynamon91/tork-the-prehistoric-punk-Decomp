@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#101722"/>
+<text x="64" y="82" fill="#f3f6fa" font-family="Arial,sans-serif" font-size="38" font-weight="700">TORK — PSP 2.0</text>
+<text x="64" y="128" fill="#aebdce" font-family="Arial,sans-serif" font-size="24">Phase 54 · Scene-entity instance runtime</text>
+<rect x="64" y="174" width="1072" height="32" rx="16" fill="#293747"/>
+<rect x="64" y="174" width="364.48" height="32" rx="16" fill="#49b6a2"/>
+<text x="64" y="270" fill="#ffffff" font-family="Arial,sans-serif" font-size="76" font-weight="700">34%</text>
+<text x="250" y="266" fill="#aebdce" font-family="Arial,sans-serif" font-size="24">weighted engineering progress</text>
+<text x="64" y="330" fill="#f3f6fa" font-family="Arial,sans-serif" font-size="28" font-weight="700">Phase 54 milestone</text>
+<g font-family="Arial,sans-serif" font-size="22" fill="#d9e3ed">
+<text x="64" y="378">• Converts accepted scene-entity records into runtime instances</text>
+<text x="64" y="420">• Separates resource IDs from unique PSP instance identities</text>
+<text x="64" y="462">• Binds live links, stages auxiliary allocation and exports motion runtimes</text>
+<text x="64" y="504">• Hands live runtimes to Phase 53; transform binding stays explicit</text>
+</g>
+<rect x="64" y="550" width="1072" height="66" rx="10" fill="#392f36"/>
+<text x="88" y="592" fill="#ffd7d7" font-family="Arial,sans-serif" font-size="24" font-weight="700">0% verified complete original campaign</text>
+<text x="64" y="650" fill="#8192a5" font-family="Arial,sans-serif" font-size="16">Milestone infographic, not a gameplay screenshot · PSP viewer integration and emulator validation pending</text>
+</svg>
