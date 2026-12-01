@@ -1,6 +1,8 @@
 /* Included by main.c: diagnostic traversal of source-derived, bounded scene cache.
  * Not original contact response or original controls. */
 #include "scene_bounds.h"
+#include "archive_catalog.h"
+#include "scene.h"
 #include "campaign_catalog.h"
 #include "camera_cut.h"
 #include "capsule_collision.h"
@@ -106,3 +108,131 @@ static void scene_lab(unsigned choice){header();text(8,70,"Loading source-derive
  scene_audio_pump();
  /* Animate even when stationary. 30 Hz is simulation target, not measured rendering FPS. */
  if(ticks||change){uint32_t begin=sceKernelGetSystemTimeLow();scene_render();render_us=sceKernelGetSystemTimeLow()-begin;if(render_us>max_render_us)max_render_us=render_us;rendered++;uint32_t stamp=sceKernelGetSystemTimeLow();if(stamp-last_checkpoint>=2000000u){scene_checkpoint_save(choice);last_checkpoint=stamp;}if(k||stamp-last_log>=200000u||walk.jumps!=logged_jumps||walk.landings!=logged_landings||walk.falls!=logged_falls){scene_save();last_log=stamp;logged_jumps=walk.jumps;logged_landings=walk.landings;logged_falls=walk.falls;}}sceKernelDelayThread(5000);}}
+
+
+extern int sceIoLseek32(int, int, int);
+#define SOURCE_BGL_BYTES 65536u
+#define SOURCE_SCENE_BYTES 262144u
+static uint8_t source_bgl_bytes[SOURCE_BGL_BYTES],source_scene_bytes[SOURCE_SCENE_BYTES];
+static TorkArchiveCatalog source_catalog;
+static TorkArchiveSet source_archives;
+typedef struct {
+ unsigned catalog_count,root_bank,list_bank,list_count,entity_count;
+ unsigned unique_entity_banks,mounted_entity_banks,resolved_entities,missing_entity_banks;
+ uint32_t list_id;
+} TorkSourceProbeStats;
+static int source_probe_read_index(void) {
+ int fd=sceIoOpen(BASE "TORK.bgl",1,0);
+ if(fd<0)return 0;
+ int bytes=sceIoLseek32(fd,0,2);
+ if(bytes<=0||(unsigned)bytes>sizeof source_bgl_bytes||
+    sceIoLseek32(fd,0,0)<0||
+    !read_full(fd,source_bgl_bytes,(unsigned)bytes)) {
+  sceIoClose(fd);
+  return 0;
+ }
+ sceIoClose(fd);
+ return tork_archive_catalog_parse(source_bgl_bytes,(size_t)bytes,&source_catalog);
+}
+static int source_probe_run(unsigned choice,TorkSourceProbeStats *stats) {
+ uint32_t root,list_id,count,list_resource=0;
+ size_t list_bytes=0;
+ uint16_t entity_banks[TORK_ARCHIVE_CATALOG_MAX];
+ uint32_t bank_count=0;
+ int initialized=0;
+ if(!stats||choice>=SCENE_COUNT)return 0;
+ memset(stats,0,sizeof *stats);
+ if(!source_probe_read_index())return 0;
+ stats->catalog_count=source_catalog.count;
+ if(!tork_archive_set_init(&source_archives,&source_catalog,BASE))return 0;
+ initialized=1;
+ root=campaign[choice].root;
+ stats->root_bank=root>>23;
+ if(tork_archive_set_mount(&source_archives,stats->root_bank)!=1)goto fail;
+ if(!tork_set_ref(&source_archives.resources,root,0,&list_id)||list_id==TORK_NULL_ID)goto fail;
+ stats->list_id=list_id;
+ stats->list_bank=list_id>>23;
+ if(tork_archive_set_mount(&source_archives,stats->list_bank)!=1)goto fail;
+ if(!tork_scene_load(&source_archives.resources,root,source_scene_bytes,
+                     sizeof source_scene_bytes,&list_resource,&list_bytes,&count))goto fail;
+ stats->list_count=count;
+ for(uint32_t i=0;i<count;i++) {
+  uint32_t id,tag,bank;
+  if(!tork_scene_list_entry(source_scene_bytes,list_bytes,i,&id,&tag))goto fail;
+  if((tag&0xffffu)!=0x1c2fu)continue;
+  stats->entity_count++;
+  bank=id>>23;
+  uint32_t j=0;
+  while(j<bank_count&&entity_banks[j]!=bank)j++;
+  if(j==bank_count) {
+   if(bank_count>=TORK_ARCHIVE_CATALOG_MAX)goto fail;
+   entity_banks[bank_count++]=(uint16_t)bank;
+  }
+ }
+ stats->unique_entity_banks=bank_count;
+ for(uint32_t i=0;i<bank_count;i++) {
+  if(tork_archive_set_mount(&source_archives,entity_banks[i])==1)
+   stats->mounted_entity_banks++;
+  else
+   stats->missing_entity_banks++;
+ }
+ for(uint32_t i=0;i<count;i++) {
+  uint32_t id,tag;
+  TorkBig *bank;
+  TorkResource resource;
+  if(!tork_scene_list_entry(source_scene_bytes,list_bytes,i,&id,&tag))goto fail;
+  if((tag&0xffffu)!=0x1c2fu)continue;
+  if(tork_set_resolve(&source_archives.resources,id,&bank,&resource)==1&&
+     resource.type==0x1c2fu)stats->resolved_entities++;
+ }
+ tork_archive_set_close(&source_archives);
+ return 1;
+fail:
+ if(initialized)tork_archive_set_close(&source_archives);
+ return 0;
+}
+static void scene_source_probe(unsigned choice) {
+ TorkSourceProbeStats s;
+ int ok=source_probe_run(choice,&s);
+ header();
+ text(8,42,"SOURCE BIG / ORIGINAL SCENE ROOT PROBE",WHITE);
+ text(8,61,campaign[choice].label,ACCENT);
+ if(!ok) {
+  text(8,94,"Source archive probe could not complete.",WHITE);
+  text(8,118,"Check TORK.bgl and the matching TORK_*.big files.",MUTED);
+  text(8,140,"Required files: ms0:/PSP/GAME/TORK_VIEW/",MUTED);
+ } else {
+  label(8,91,"BGL archives",s.catalog_count);
+  label(8,111,"Root bank",s.root_bank);
+  label(8,131,"Scene list ID",s.list_id);
+  label(8,151,"List entries",s.list_count);
+  label(8,171,"Entity placements",s.entity_count);
+  label(8,191,"Unique entity banks",s.unique_entity_banks);
+  label(248,91,"Mounted entity banks",s.mounted_entity_banks);
+  label(248,111,"Missing entity banks",s.missing_entity_banks);
+  label(248,131,"Resolved placements",s.resolved_entities);
+  label(248,151,"Unresolved placements",s.entity_count-s.resolved_entities);
+  text(8,220,"Source root/list data only; source geometry is not rendered yet.",MUTED);
+  logn=0;
+  append("phase=56\nscene=");append(campaign[choice].label);append("\n");
+  append("catalog_archives=");value(s.catalog_count);append("\n");
+  append("root_bank=");value(s.root_bank);append("\n");
+  append("scene_list_id=");value(s.list_id);append("\n");
+  append("scene_list_entries=");value(s.list_count);append("\n");
+  append("entity_placements=");value(s.entity_count);append("\n");
+  append("unique_entity_banks=");value(s.unique_entity_banks);append("\n");
+  append("mounted_entity_banks=");value(s.mounted_entity_banks);append("\n");
+  append("missing_entity_banks=");value(s.missing_entity_banks);append("\n");
+  append("resolved_entity_placements=");value(s.resolved_entities);append("\n");
+  int out=sceIoOpen(BASE "source_scene_probe.txt",0x602,0666);
+  if(out>=0){sceIoWrite(out,logbuf,logn);sceIoClose(out);}
+ }
+ text(8,251,"Start: return to scene list",WHITE);
+ flush();
+ for(;;) {
+  Pad p={0};
+  sceCtrlPeekBufferPositive(&p,1);
+  if(p.buttons&8)return;
+  sceKernelDelayThread(50000);
+ }
+}

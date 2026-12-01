@@ -4,7 +4,7 @@
 typedef uint32_t aliasword __attribute__((__may_alias__));
 extern int sceIoOpen(const char*,int,int),sceIoClose(int),sceIoRead(int,void*,unsigned),sceIoLseek32(int,int,int);
 /* Two independent archive streams: character assets and scene audio. */
-static FILE files[2]={{-1},{-1}};
+static FILE files[12]={{-1},{-1},{-1},{-1},{-1},{-1},{-1},{-1},{-1},{-1},{-1},{-1}};
 FILE *fopen(const char*p,const char*m){(void)m;for(unsigned i=0;i<2;i++)if(files[i].fd<0){int fd=sceIoOpen(p,1,0);if(fd<0)return 0;files[i].fd=fd;return &files[i];}return 0;}
 int fclose(FILE*f){if(!f||f->fd<0)return -1;int r=sceIoClose(f->fd);f->fd=-1;return r;}
 int fseek(FILE*f,long x,int w){return sceIoLseek32(f->fd,x,w)<0?-1:0;}

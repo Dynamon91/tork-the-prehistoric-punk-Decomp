@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 55
+# Tork: Prehistoric Punk — PSP 2.0, Phase 56
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 55
+## Current project progress — Phase 56
 
-![Tork PSP 2.0 Phase 55 progress milestone](reports/phase55_progress.svg)
+![Tork PSP 2.0 Phase 55 progress milestone](reports/phase56_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase55.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase56.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -481,6 +481,28 @@ rollback, explicit transform binding, Phase 53 snapshot hand-off, and the
 no-auxiliary-storage path.
 Overall weighted engineering progress remains **34% (34.15/100)**; verified
 complete original campaign playability remains **0%**.
+
+## Phase 56: original BGL catalog and bounded BIG archive mounting
+
+The PSP viewer now has a source-archive probe, separate from the existing TSC1
+diagnostic terrain path. It reads the original `TORK.bgl` index, resolves the
+selected scene root and its first scene-list reference, parses the original
+scene-list resource, and checks the typed `0x1c2f` placement resources. Archive
+stems and bank IDs come from BGL itself; no sequential archive naming is
+assumed. The mount manager is bounded to twelve open BIG files and rolls back
+failed multi-bank mounts.
+
+To use the probe, copy the matching original `TORK.bgl` and `TORK_*.big`
+archives into `ms0:/PSP/GAME/TORK_VIEW/`, then open the scene selector and
+press Square. The report is written to `source_scene_probe.txt`.
+
+Host tests use synthetic BGL/BIG fixtures. The retail BGL and original BIG
+archives are not present in this repository, so real-archive execution remains
+unverified. This probe does not yet render source geometry, build all
+post-load attachment graphs, activate every runtime instance, or reconstruct
+the original matrix writer/callbacks. The verified complete campaign remains
+0%; the weighted engineering estimate remains 34.15/100 (34%). The Phase 56
+progress graphic is a status infographic, not a gameplay screenshot.
 
 ## Phase 55: resource-backed placement instantiation
 
