@@ -1,0 +1,158 @@
+#include "scene_runtime.h"
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+#define CHECK(x) do { if (!(x)) { \
+    fprintf(stderr, "scene-resource runtime test failed at line %d: %s\n", \
+            __LINE__, #x); \
+    return __LINE__; \
+} } while (0)
+
+static void put32(uint8_t *p, uint32_t value) {
+    p[0] = (uint8_t)value;
+    p[1] = (uint8_t)(value >> 8);
+    p[2] = (uint8_t)(value >> 16);
+    p[3] = (uint8_t)(value >> 24);
+}
+
+static void put16(uint8_t *p, uint16_t value) {
+    p[0] = (uint8_t)value;
+    p[1] = (uint8_t)(value >> 8);
+}
+
+/* One small in-memory BIG bank containing a source-format 0x1c2f placement.
+ * It exercises the real BIG reader/resource resolver, not a parser mock. */
+static int make_archive(TorkBig *bank) {
+    uint8_t bytes[164] = {0};
+    FILE *file;
+
+    put32(bytes + 128, 0u);       /* first resource payload offset */
+    put32(bytes + 132, 0x1c2fu); /* placement resource type */
+    put32(bytes + 136, 0u);
+    put32(bytes + 140, 0u);
+
+    uint8_t *entity = bytes + 144;
+    put32(entity + 4, 0u);        /* no serialized references */
+    put32(entity + 8, 0u);        /* active mask */
+    put32(entity + 12, 0x80u);    /* linked entity flag */
+    put16(entity + 16, 0u);       /* kind */
+    entity[18] = 0u;              /* variant */
+    entity[19] = 0x33u;            /* serialized phase */
+
+    file = tmpfile();
+    if (!file)
+        return 0;
+    if (fwrite(bytes, 1u, sizeof bytes, file) != sizeof bytes ||
+        fflush(file) != 0) {
+        fclose(file);
+        return 0;
+    }
+
+    bank->fp = file;
+    bank->size = (uint32_t)sizeof bytes;
+    bank->base = 144u;
+    bank->capacity = 1u;
+    bank->bank = 0u;
+    return 1;
+}
+
+static int test_resource_backed_duplicate_placements(void) {
+    TorkBig bank = {0};
+    TorkResourceSet resources;
+    TorkAttachGraphNode graph_nodes[2] = {
+        {0u, 0x10u, 0u, 0u, 0u, 4u, 1u},
+        {1u, 0x20u, 0u, 0u, 1u, 4u, 1u}
+    };
+    uint32_t graph_links[1] = {0u};
+    TorkAttachGraph graph = {
+        graph_nodes, graph_links, 2u, 2u, 1u, 1u
+    };
+    const uint32_t requested_ids[2] = {0x9101u, 0x9102u};
+    const uint16_t counters[2] = {1u, 2u};
+    const uint32_t zero[3] = {0u, 0u, 0u};
+    uint8_t entity_scratch[64];
+    TorkSceneEntityExtended source_storage[2];
+    const TorkSceneEntityExtended *source_views[2] = {0, 0};
+    TorkSceneRuntimeResourceWorkspace resource_workspace = {
+        entity_scratch, sizeof entity_scratch,
+        source_storage, 2u, source_views, 2u
+    };
+    TorkSceneRuntimeInstance instances[2], candidate[2];
+    uint32_t entity_ids[2];
+    TorkAttachLiveNode live_nodes[2];
+    uint32_t live_links[1];
+    TorkSceneRuntimeWorkspace workspace = {
+        candidate, 2u, entity_ids, 2u, live_nodes, 2u, live_links, 1u,
+        0, 0, 0, 0, 0u
+    };
+    TorkSceneRuntimeSet set;
+
+    CHECK(make_archive(&bank));
+    tork_set_init(&resources);
+    CHECK(tork_set_add(&resources, &bank) == 1);
+
+    CHECK(tork_scene_runtime_prepare_resources(
+        &resources, &graph, 1u, requested_ids, counters, zero,
+        &resource_workspace, instances, 2u, &workspace, &set) == 1);
+    CHECK(set.instance_count == 2u);
+    CHECK(instances[0].resource_id == 0u &&
+          instances[1].resource_id == 0u);
+    CHECK(instances[0].instance_id == 0x9101u &&
+          instances[1].instance_id == 0x9102u);
+    CHECK(instances[0].instance_id != instances[1].instance_id);
+    CHECK(instances[0].source.prefix.entity == 0u &&
+          instances[1].source.prefix.entity == 0u);
+    CHECK(instances[0].source.serialized_accepted &&
+          instances[1].source.serialized_accepted);
+    CHECK(instances[0].linked && instances[1].linked);
+    CHECK(set.attachment.links[0] == 0x9101u);
+    CHECK(set.attachment.nodes[0].resource_id ==
+          set.attachment.nodes[1].resource_id);
+
+    CHECK(tork_scene_runtime_activate_linked(&set, 0, &workspace) == 1);
+    CHECK(instances[0].linked_initialized &&
+          instances[1].linked_initialized);
+    CHECK(!instances[0].linked_runtime.aux_present &&
+          !instances[1].linked_runtime.aux_present);
+
+    CHECK(tork_scene_runtime_bind_linked(
+        &instances[0], 0x80u, (float[3]){2.0f, 3.0f, 4.0f},
+        (float[3]){1.0f, 1.0f, 1.0f}) == 1);
+    CHECK(tork_scene_runtime_bind_linked(
+        &instances[1], 0x80u, (float[3]){8.0f, 9.0f, 10.0f},
+        (float[3]){7.0f, 7.0f, 7.0f}) == 1);
+
+    const TorkMotionRuntime *runtime_table[2] = {0, 0};
+    CHECK(tork_scene_runtime_motion_table(&set, runtime_table, 2u) == 1);
+    CHECK(runtime_table[0] == &instances[0].linked_runtime);
+    CHECK(runtime_table[1] == &instances[1].linked_runtime);
+
+    const float origin[3] = {0.0f, 0.0f, 0.0f};
+    const uint32_t node_flags[2] = {0u, 0u};
+    const uint32_t node_links[2] = {TORK_LINK_NONE, TORK_LINK_NONE};
+    const uint32_t edge_flags[1] = {0x80u};
+    TorkMotionFrameOriginalInput frame = {0};
+    frame.dt = 1.0f;
+    frame.position_velocity = origin;
+    frame.link = TORK_LINK_NONE;
+    TorkMotionNode motion_nodes[2];
+    TorkMotionLink motion_links[1];
+    TorkMotionLinkedRuntimeInput motion_input;
+    CHECK(tork_motion_linked_input_from_graph(
+        &set.attachment, runtime_table, node_flags, node_links, edge_flags,
+        &frame, 1u, motion_nodes, 2u, motion_links, 1u,
+        &motion_input) == 1);
+    CHECK(motion_input.owner_node == 1u);
+    CHECK(motion_links[0].target == 0u && motion_links[0].flags == 0x80u);
+    CHECK(motion_nodes[0].position[0] == 2.0f);
+    CHECK(motion_nodes[1].position[0] == 8.0f);
+
+    tork_big_close(&bank);
+    puts("Phase 55 resource-backed scene-instance tests: PASS");
+    return 0;
+}
+
+int main(void) {
+    return test_resource_backed_duplicate_placements();
+}

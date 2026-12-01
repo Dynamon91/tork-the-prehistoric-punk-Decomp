@@ -139,6 +139,82 @@ int tork_scene_runtime_prepare(
     return 1;
 }
 
+
+int tork_scene_runtime_prepare_resources(
+    const TorkResourceSet *resources,
+    const TorkAttachGraph *attachment,
+    uint32_t active_mask,
+    const uint32_t *requested_instance_ids,
+    const uint16_t *counters,
+    const uint32_t zero[3],
+    TorkSceneRuntimeResourceWorkspace *resource_workspace,
+    TorkSceneRuntimeInstance *instances,
+    uint32_t instance_capacity,
+    TorkSceneRuntimeWorkspace *workspace,
+    TorkSceneRuntimeSet *out) {
+    if (!resources || !attachment || !resource_workspace ||
+        !workspace || !out ||
+        attachment->node_count > attachment->node_capacity ||
+        attachment->link_count > attachment->link_capacity ||
+        (attachment->node_count &&
+         (!attachment->nodes || !requested_instance_ids ||
+          !resource_workspace->entity_scratch ||
+          !resource_workspace->entity_scratch_bytes ||
+          !resource_workspace->source_storage ||
+          !resource_workspace->source_views ||
+          !workspace->entity_ids)) ||
+        attachment->node_count > resource_workspace->source_capacity ||
+        attachment->node_count > resource_workspace->source_view_capacity ||
+        attachment->node_count > workspace->entity_id_capacity)
+        return -1;
+
+    for (uint32_t i = 0; i < attachment->node_count; ++i) {
+        const TorkAttachGraphNode *node = &attachment->nodes[i];
+        uint32_t requested_id = requested_instance_ids[i];
+        resource_workspace->source_views[i] = 0;
+        workspace->entity_ids[i] = TORK_NULL_ID;
+
+        if (!node->has_resource) {
+            if (requested_id != TORK_NULL_ID)
+                return -1;
+            continue;
+        }
+        if (node->resource_id == TORK_NULL_ID)
+            return -1;
+
+        int status = tork_entity_resource_extended(
+            resources, node->resource_id, active_mask,
+            resource_workspace->entity_scratch,
+            resource_workspace->entity_scratch_bytes,
+            &resource_workspace->source_storage[i]);
+        if (status < 0)
+            return status;
+        if (status == 0) {
+            if (requested_id != TORK_NULL_ID)
+                return 0;
+            continue;
+        }
+
+        const TorkSceneEntityExtended *source =
+            &resource_workspace->source_storage[i];
+        if (source->prefix.accepted != 1 ||
+            source->serialized_accepted != 1) {
+            if (requested_id != TORK_NULL_ID)
+                return 0;
+            continue;
+        }
+        if (requested_id != TORK_NULL_ID) {
+            resource_workspace->source_views[i] = source;
+            workspace->entity_ids[i] = requested_id;
+        }
+    }
+
+    return tork_scene_runtime_prepare(
+        attachment, resource_workspace->source_views,
+        workspace->entity_ids, counters, zero, instances,
+        instance_capacity, workspace, out);
+}
+
 int tork_scene_runtime_activate_linked(
     TorkSceneRuntimeSet *set,
     TorkMotionAuxPool *pool,

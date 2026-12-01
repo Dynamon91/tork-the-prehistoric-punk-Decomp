@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 54
+# Tork: Prehistoric Punk — PSP 2.0, Phase 55
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 54
+## Current project progress — Phase 55
 
-![Tork PSP 2.0 Phase 54 progress milestone](reports/phase54_progress.svg)
+![Tork PSP 2.0 Phase 55 progress milestone](reports/phase55_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -18,7 +18,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase54.txt`.
+Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase55.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
@@ -474,7 +474,7 @@ The current PSP scene viewer does not yet call this instance layer; its source
 file is compiled for the MIPS-II diagnostic build, while the host tests exercise
 the instance/graph/pool integration using deterministic fixtures.
 
-Run `sh tests/run_phase54.sh`. Phase 40–53 regressions run first; Phase 54
+Run `sh tests/run_phase55.sh`. Phase 40–54 regressions run first; Phase 55
 adds tests for distinct runtime IDs over shared resources, attachment-edge
 binding, source-derived linked startup, bounded-pool activation, pool-shortage
 rollback, explicit transform binding, Phase 53 snapshot hand-off, and the
@@ -482,9 +482,44 @@ no-auxiliary-storage path.
 Overall weighted engineering progress remains **34% (34.15/100)**; verified
 complete original campaign playability remains **0%**.
 
+## Phase 55: resource-backed placement instantiation
+
+Phase 55 removes the requirement that callers manually supply every parsed
+entity record. The new `tork_entity_resource_extended()` resolves a resource
+ID through the bounded BIG resource set, verifies that it is an entity
+placement resource (`0x1c2f`), and runs the existing placement, prefix-state,
+physics-config and extended serialized-state readers. Missing or non-entity
+resources are not misclassified as live entities; malformed payloads are
+rejected.
+
+`tork_scene_runtime_prepare_resources()` now walks the attachment graph in
+entry order, resolves each entity resource, keeps a separate parsed record for
+each placement entry, assigns the caller's unique PSP instance token, and
+hands the result to the Phase 54 runtime builder. This means two attachment
+entries that point to the same serialized entity resource can still become two
+distinct runtime instances. The resulting runtime pointer table is passed into
+the Phase 53 graph snapshot builder in the Phase 55 end-to-end test.
+
+The test constructs a small in-memory BIG bank with a valid source-format
+placement record and exercises the real BIG reader, resource-set resolver,
+entity parser, attachment graph, instance builder, linked startup, explicit
+transform binding and motion snapshot path. It is a deterministic format
+fixture, not an extracted original game level.
+
+The viewer build now compiles the resource-set, scene/entity parsing, linked
+motion and scene-runtime modules for MIPS-II. The current diagnostic viewer
+still does not open the complete original archive set or invoke this loader
+during campaign rendering. Original archive availability, matrix-writer
+recovery and full campaign activation remain separate tasks.
+
+Run `sh tests/run_phase55.sh`. Phase 40–54 regressions run first; Phase 55
+adds the resource-backed BIG fixture and the end-to-end placement-to-live-motion
+snapshot test. Weighted engineering progress remains **34% (34.15/100)**;
+verified complete original campaign playability remains **0%**.
+
 ## Build and install
 
-Run `sh tests/run_phase54.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
+Run `sh tests/run_phase55.sh` for host regression tests, then `sh viewer/build.sh` with Clang, LLD and Python 3. Freestanding MIPS executable with SDK-derived import IDs. The native test build is viewer/EBOOT.PBP. Extract prior phases for scene cache generation and install instructions. For testing with the user's own original files, copy EBOOT.PBP, locally generated scene caches and relevant original BIG archives to PSP/GAME/TORK_VIEW/. Square opens scene selector, Triangle enters scene; D-pad moves, Square jumps, Cross switches forms, L/R orbit, Start saves and returns. These are diagnostic controls, not original gameplay.
 
 ## Verification status and remaining work
 

@@ -118,3 +118,40 @@ int tork_scene_entity_extended(const TorkResourceSet*s,const void*list,size_t le
  if(x.serialized_accepted&&x.serialized_phase_read)x.state.phase=(uint8_t)x.extended.config.phase;
  *out=x;return 1;
 }
+
+int tork_entity_resource_extended(const TorkResourceSet*s,uint32_t id,
+                                  uint32_t mask,void*buf,size_t cap,
+                                  TorkSceneEntityExtended*out){
+ if(!s||!buf||!out)return -1;
+ TorkBig*b;TorkResource r;size_t n;
+ if(!tork_set_resolve(s,id,&b,&r)||r.type!=0x1c2f)return 0;
+ (void)b;
+ if(!tork_set_read(s,id,buf,cap,&n))return -1;
+ TorkSceneEntityExtended x={0};
+ x.prefix.entity=id;
+ if(!tork_placement(buf,n,&x.prefix.placement))return -1;
+ x.prefix.has_physics=tork_physics_config(buf,n,&x.prefix.physics);
+ x.prefix.phase_read=tork_entity_config(buf,n,&x.prefix.config);
+ if(x.prefix.has_physics<0||x.prefix.phase_read<0)return -1;
+ unsigned events=0;
+ x.prefix.accepted=tork_entity_init_prefix(&x.prefix.placement,mask,
+                                           &x.prefix.state,&events);
+ x.prefix.events=events;
+ if(x.prefix.accepted<0)return -1;
+ if(x.prefix.accepted&&x.prefix.phase_read)
+  x.prefix.state.phase=(uint8_t)x.prefix.config.phase;
+ if(x.prefix.has_physics&&
+    (x.prefix.physics.model==TORK_NULL_ID||
+     !check(s,x.prefix.physics.model,0x1df4)||
+     !check(s,x.prefix.physics.secondary,0x50e1)))return -1;
+ int rc=tork_entity_extended(buf,n,&x.extended);
+ if(rc<0)return -1;
+ x.serialized_phase_read=rc;
+ x.serialized_accepted=x.prefix.accepted&&rc==1&&
+                       x.extended.gate_decision!=2u;
+ x.state=x.prefix.state;
+ if(x.serialized_accepted)
+  x.state.phase=(uint8_t)x.extended.config.phase;
+ *out=x;
+ return 1;
+}

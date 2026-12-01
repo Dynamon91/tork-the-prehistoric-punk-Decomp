@@ -32,6 +32,15 @@ typedef struct {
  * view and must remain alive while the set is in use. Auxiliary arrays are
  * used to stage a complete pool update before it is committed. */
 typedef struct {
+    void *entity_scratch;
+    size_t entity_scratch_bytes;
+    TorkSceneEntityExtended *source_storage;
+    uint32_t source_capacity;
+    const TorkSceneEntityExtended **source_views;
+    uint32_t source_view_capacity;
+} TorkSceneRuntimeResourceWorkspace;
+
+typedef struct {
     TorkSceneRuntimeInstance *candidate_instances;
     uint32_t candidate_capacity;
     uint32_t *entity_ids;
@@ -65,6 +74,24 @@ int tork_scene_runtime_prepare(
     const uint32_t *instance_ids,
     const uint16_t *counters,
     const uint32_t zero[3],
+    TorkSceneRuntimeInstance *instances,
+    uint32_t instance_capacity,
+    TorkSceneRuntimeWorkspace *workspace,
+    TorkSceneRuntimeSet *out);
+
+/* Resolve attachment resource IDs as entity placements and build the source
+ * records automatically. Non-entity resources stay uninstantiated; if the
+ * caller requested an instance token for a non-entity/rejected resource the
+ * result is unresolved. A linked target that cannot be instantiated also
+ * makes prepare return 0. Output instances and set remain transactional. */
+int tork_scene_runtime_prepare_resources(
+    const TorkResourceSet *resources,
+    const TorkAttachGraph *attachment,
+    uint32_t active_mask,
+    const uint32_t *requested_instance_ids,
+    const uint16_t *counters,
+    const uint32_t zero[3],
+    TorkSceneRuntimeResourceWorkspace *resource_workspace,
     TorkSceneRuntimeInstance *instances,
     uint32_t instance_capacity,
     TorkSceneRuntimeWorkspace *workspace,

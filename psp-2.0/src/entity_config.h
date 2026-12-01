@@ -58,4 +58,9 @@ typedef struct {
  int serialized_phase_read,serialized_accepted;
 } TorkSceneEntityExtended;
 int tork_scene_entity_extended(const TorkResourceSet*,const void*,size_t,uint32_t,uint32_t,void*,size_t,TorkSceneEntityExtended*);
+/* Parse one attachment/resource-backed placement directly, without assuming
+ * that it is also present in the top-level scene list. Returns 1 parsed,
+ * 0 missing or wrong resource type, -1 malformed. Output is transactional. */
+int tork_entity_resource_extended(const TorkResourceSet*,uint32_t,uint32_t,
+                                  void*,size_t,TorkSceneEntityExtended*);
 #endif

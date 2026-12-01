@@ -1,0 +1,39 @@
+TORK PSP 2.0 — PHASE 55 PROJECT PROGRESS
+Date: 2026-12-01
+
+Overall weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+Phase 55 adds a direct, resource-backed entity placement reader and connects
+attachment graph resource references to the Phase 54 scene-instance runtime.
+The end-to-end host fixture uses the actual BIG reader and resource-set resolver
+to instantiate two entries referencing one placement resource as distinct PSP
+runtime entities, then hands their linked runtimes into the Phase 53 snapshot
+builder. The viewer compiles these modules for MIPS-II but still does not load
+the full original archive set or invoke the new loader during campaign rendering.
+The overall estimate is held at 34.15; this milestone is not campaign gameplay.
+
+TRACKED COVERAGE (not campaign completion)
+- 34/51 scene roots integrated diagnostically (67%).
+- Texture assignment: 98.17% across existing caches; shader fidelity unverified.
+- Animation channel evaluation: 97.82%; 196/352 character clip references pass
+  sampled poses.
+- Audio format coverage: 2,738/2,738 resources; original event triggering and
+  audible in-game playback unverified.
+- Complete original campaign: 0% verified playable.
+
+PHASE 55 RESULT
+- Resource-backed 0x1c2f placement parsing from a BIG resource set.
+- Separate parsed source records for repeated attachment references.
+- Distinct PSP runtime identity per instantiated attachment entry.
+- Source-derived linked startup and explicit, caller-supplied transform binding.
+- Phase 53 live graph snapshot hand-off tested end-to-end.
+- MIPS-II compilation coverage extended to resource/entity/motion runtime code.
+
+REMAINING
+Open the full original archive set in the PSP viewer and invoke resource-backed
+instantiation from real scene roots; recover the original linked matrix writer,
+deferred callbacks and recursive flags; integrate the original contact solver,
+player controller, enemies, combat, transformations, bosses, cinematic scripts,
+full campaign streaming and saves; verify on PPSSPP and physical PSP. No
+campaign-wide 30 FPS result is claimed.

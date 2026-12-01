@@ -1,0 +1,53 @@
+TORK PSP 2.0 — PHASE 55 RESOURCE-BACKED PLACEMENT INSTANTIATION
+Date: 2026-12-01
+
+OVERALL PROGRESS
+Weighted engineering estimate: 34.15 / 100 = 34%
+Verified complete original campaign: 0%
+
+PHASE 55 IMPLEMENTATION
+- Added tork_entity_resource_extended(): resolves a resource ID in the BIG
+  resource set, requires resource type 0x1c2f, and uses the existing placement,
+  entity-config, prefix-state, physics-config and extended-state readers.
+- The direct resource parser preserves the serialized resource ID and reports
+  acceptance separately from parse success.
+- Added tork_scene_runtime_prepare_resources(): resolves each attachment
+  entry's resource, creates one parsed source record per entry, assigns the
+  caller's distinct PSP runtime token, and delegates to the Phase 54 builder.
+- Repeated attachment entries may reference one resource while retaining
+  separate runtime identities.
+- The Phase 55 end-to-end fixture uses the real BIG reader and resource-set
+  resolver, not mocked parser callbacks.
+- The resulting runtime table feeds tork_motion_linked_input_from_graph().
+
+TESTS
+- Builds an in-memory BIG bank with a valid source-format 0x1c2f placement.
+- Parses the same resource for two attachment entries and verifies distinct
+  PSP runtime IDs with the same serialized resource ID.
+- Exercises accepted state, linked startup, explicit caller transform binding,
+  live runtime table generation and Phase 53 snapshot edge projection.
+- Runs the complete Phase 40–54 regression chain first.
+- MIPS-II diagnostic build compiles resource_set, scene/entity config,
+  entity_post, motion, linked_motion, motion_runtime and scene_runtime modules.
+
+LIMITS / NOT CLAIMED
+- The in-memory BIG is a deterministic format fixture, not an original game
+  level or extracted retail archive.
+- The PSP viewer does not yet open the complete original BIG archive set or
+  invoke resource-backed instantiation during campaign rendering.
+- Original Xbox matrix/linked-transform writer, recursive flag dispatch,
+  deferred callbacks, contact solver, player controller, enemies, combat,
+  transformations, bosses, cinematics and full campaign streaming remain
+  outstanding.
+- PPSSPP and physical PSP execution remain unverified.
+- No campaign-wide 30 FPS result is claimed.
+
+WORKSTREAMS (UNCHANGED)
+Source/resource research and tooling                 15% weight × 70% = 10.50
+Scene catalogue and diagnostic integration          20% weight × 67% = 13.40
+Rendering, assets, animation and audio support      15% weight × 45% =  6.75
+Player runtime, movement and collision              20% weight × 15% =  3.00
+Gameplay systems (enemies, combat, forms, bosses)    15% weight ×  0% =  0.00
+Campaign, cinematics and complete streaming         10% weight ×  0% =  0.00
+PSP runtime, performance and device validation       5% weight × 10% =  0.50
+TOTAL                                               100%                  34.15
