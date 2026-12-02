@@ -107,6 +107,13 @@ int tork_archive_set_mount(TorkArchiveSet*s,uint32_t bank){
  if(!tork_set_add(&s->resources,&s->banks[slot])){tork_big_close(&s->banks[slot]);return -1;}
  s->bank_ids[slot]=(uint16_t)bank;s->used[slot]=1u;return 1;
 }
+int tork_archive_set_resolve(TorkArchiveSet*s,uint32_t id,TorkBig**bank,TorkResource*r){
+ int mounted;
+ if(!s||!bank||!r||id==TORK_NULL_ID)return -1;
+ mounted=tork_archive_set_mount(s,id>>23);
+ if(mounted!=1)return mounted;
+ return tork_set_resolve(&s->resources,id,bank,r)?1:-1;
+}
 int tork_archive_set_mount_many(TorkArchiveSet*s,const uint16_t*banks,uint32_t count){
  uint8_t old[TORK_ARCHIVE_MOUNT_MAX];
  if(!s||(count&&!banks)||count>TORK_ARCHIVE_CATALOG_MAX)return -1;

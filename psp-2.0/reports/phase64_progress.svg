@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" fill="#171a20"/><rect x="36" y="34" width="888" height="472" rx="18" fill="#222832" stroke="#586273" stroke-width="2"/>
+<text x="72" y="92" fill="#f3f5f7" font-family="Arial,sans-serif" font-size="32" font-weight="700">TORK PSP 2.0 - PHASE 64</text>
+<text x="72" y="132" fill="#c6ced8" font-family="Arial,sans-serif" font-size="21">Cross-bank character materials and textures</text>
+<rect x="72" y="178" width="816" height="18" rx="9" fill="#424b59"/><rect x="72" y="178" width="282.3" height="18" rx="9" fill="#c6a86a"/>
+<text x="72" y="238" fill="#f3f5f7" font-family="Arial,sans-serif" font-size="42" font-weight="700">34.60%</text><text x="250" y="236" fill="#c6ced8" font-family="Arial,sans-serif" font-size="20">weighted engineering estimate / 34.60 of 100</text>
+<text x="72" y="292" fill="#f3f5f7" font-family="Arial,sans-serif" font-size="22" font-weight="700">Archive-backed material resolution</text>
+<g fill="#c6ced8" font-family="Arial,sans-serif" font-size="18"><text x="90" y="334">- Mount resources from the exact TORK.bgl bank mapping</text><text x="90" y="372">- Resolve cross-bank model, mesh, material, and texture IDs</text><text x="90" y="410">- Keep the existing 12-open-archive diagnostic bound</text><text x="90" y="448">- Retail archive binding and PSP execution still unverified</text></g>
+<text x="72" y="482" fill="#e2b9a2" font-family="Arial,sans-serif" font-size="17">Original campaign verified playable: 0% / Retail archive and PPSSPP validation pending</text></svg>

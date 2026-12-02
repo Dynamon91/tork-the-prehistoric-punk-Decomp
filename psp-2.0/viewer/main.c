@@ -2,6 +2,7 @@
 #include <string.h>
 #include <math.h>
 #include "big_reader.h"
+#include "archive_catalog.h"
 #include "render_buffer.h"
 #include "entity_model.h"
 #include "model_table.h"
@@ -12,7 +13,7 @@
 #include "anim_clock.h"
 #include "traversal.h"
 #include "font.h"
-extern int sceDisplaySetMode(int,int,int),sceDisplaySetFrameBuf(void*,int,int,int),sceDisplayWaitVblankStart(void),sceKernelDelayThread(int),sceIoOpen(const char*,int,int),sceIoClose(int),sceIoWrite(int,const void*,unsigned),sceIoRead(int,void*,unsigned);
+extern int sceDisplaySetMode(int,int,int),sceDisplaySetFrameBuf(void*,int,int,int),sceDisplayWaitVblankStart(void),sceKernelDelayThread(int),sceIoOpen(const char*,int,int),sceIoClose(int),sceIoWrite(int,const void*,unsigned),sceIoRead(int,void*,unsigned),sceIoLseek32(int,int,int);
 typedef struct {uint32_t stamp,buttons;uint8_t lx,ly,reserved[6];} Pad;
 extern int sceCtrlPeekBufferPositive(Pad*,int);
 extern uint32_t sceKernelGetSystemTimeLow(void);
@@ -41,6 +42,9 @@ static const struct {const char *name;uint32_t rig,clip;} forms[]={
 #define FORM_COUNT (sizeof(forms)/sizeof(forms[0]))
 static TorkEntityAssets form_assets[FORM_COUNT];
 static uint8_t form_assets_ready[FORM_COUNT];
+#define GALLERY_BGL_MAX 65536u
+static uint8_t gallery_bgl[GALLERY_BGL_MAX];
+static TorkArchiveCatalog gallery_catalog;
 static uint16_t u16(const uint8_t*p){return p[0]|p[1]<<8;}
 static uint32_t u32(const uint8_t*p){return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24;}
 static void rect(int x,int y,int w,int h,uint32_t c){for(int j=y;j<y+h;j++)for(int i=x;i<x+w;i++)if(i>=0&&i<480&&j>=0&&j<272)screen[j*512+i]=c;}
@@ -54,31 +58,61 @@ static void flush(void){sceDisplayWaitVblankStart();for(unsigned i=0;i<512*272;i
 static uint32_t rgb(unsigned r,unsigned g,unsigned b){return 0xff000000u|r|(g<<8)|(b<<16);}
 static uint32_t c565(unsigned v){unsigned r=(v>>11)&31,g=(v>>5)&63,b=v&31;return rgb((r<<3)|(r>>2),(g<<2)|(g>>4),(b<<3)|(b>>2));}
 static uint32_t mix(uint32_t a,uint32_t b,unsigned wa,unsigned wb,unsigned d){return rgb(((a&255)*wa+(b&255)*wb)/d,(((a>>8)&255)*wa+((b>>8)&255)*wb)/d,(((a>>16)&255)*wa+((b>>16)&255)*wb)/d);}
+static int gallery_read_catalog(void){
+ int fd=sceIoOpen(BASE "TORK.bgl",1,0);
+ if(fd<0)return 0;
+ int bytes=sceIoLseek32(fd,0,2);
+ if(bytes<=0||(unsigned)bytes>sizeof gallery_bgl||sceIoLseek32(fd,0,0)<0){sceIoClose(fd);return 0;}
+ unsigned done=0;
+ while(done<(unsigned)bytes){int got=sceIoRead(fd,gallery_bgl+done,(unsigned)bytes-done);if(got<=0){sceIoClose(fd);return 0;}done+=(unsigned)got;}
+ int closed=sceIoClose(fd);
+ return closed>=0&&tork_archive_catalog_parse(gallery_bgl,done,&gallery_catalog);
+}
 /* For two layered materials, select the visually identified original color atlas.
  * This is a diagnostic choice, not a recovered material/shader binding rule. */
-static int load_texture(TorkBig*b,unsigned mat){TorkResource r,t;uint8_t h[16],id[4];if(tork_big_get(b,mat,&r)!=1||r.type!=0x3434||!tork_big_read(b,&r,0,h,8))return -1;unsigned n=u32(h+4),tid=0,count=0;if(n>(r.size-8)/4)return -1;for(unsigned i=0;i<n;i++){if(!tork_big_read(b,&r,8+4*i,id,4))return -1;unsigned q=u32(id);if(q==0xffffffffu||q>>23)continue;if(tork_big_get(b,q,&t)==1&&t.type==0x50e1){tid=q;count++;}}if(count!=1){if(mat==0x630)tid=0x1652;else if(mat==0x173e)tid=0x1aff;else return -1;}for(unsigned i=0;i<nt;i++)if(tex[i].id==tid)return i;if(nt==NT||tork_big_get(b,tid,&t)!=1||t.type!=0x50e1||!tork_big_read(b,&t,0,h,16)||(h[13]!=7&&h[13]!=9))return -1;unsigned mode=h[13],w=u16(h+8),hh=u16(h+10);if(!w||!hh||w>512||hh>512||(w%4)||(hh%4)||!tork_big_read(b,&t,16,bc,mode==7?w*hh/2:w*hh))return -1;unsigned p=0;for(unsigned y=0;y<hh;y+=4)for(unsigned x=0;x<w;x+=4){unsigned cpos=p+(mode==9?8:0),a=u16(bc+cpos),z=u16(bc+cpos+2),bits=u32(bc+cpos+4);uint32_t c[4]={c565(a),c565(z),0,0};if(a>z||mode==9){c[2]=mix(c[0],c[1],2,1,3);c[3]=mix(c[0],c[1],1,2,3);}else{c[2]=mix(c[0],c[1],1,1,2);c[3]=0;}unsigned alpha[8]={0};if(mode==9){alpha[0]=bc[p];alpha[1]=bc[p+1];if(alpha[0]>alpha[1])for(unsigned i=1;i<=6;i++)alpha[i+1]=((7-i)*alpha[0]+i*alpha[1])/7;else{for(unsigned i=1;i<=4;i++)alpha[i+1]=((5-i)*alpha[0]+i*alpha[1])/5;alpha[6]=0;alpha[7]=255;}}for(unsigned j=0;j<16;j++){uint32_t col=c[(bits>>(2*j))&3];if(mode==9){unsigned ai=j*3,byte=ai/8,v=bc[p+2+byte];if(byte<5)v|=(unsigned)bc[p+3+byte]<<8;col=(col&0xffffffu)|(alpha[(v>>(ai%8))&7]<<24);}if(mat==0x630||mat==0x173e)col|=0xff000000u;tex[nt].pix[(y+j/4)*w+x+j%4]=col;}p+=mode==9?16:8;}tex[nt].id=tid;tex[nt].w=w;tex[nt].h=hh;return nt++;}
-static int record(TorkBig*b,unsigned id,unsigned type,void*out,unsigned max,unsigned*size){TorkResource r;if(tork_big_get(b,id,&r)!=1||r.type!=type||r.size>max||!tork_big_read(b,&r,0,out,r.size))return 0;*size=r.size;return 1;}
+static int load_texture(TorkArchiveSet*archives,uint32_t mat){
+ TorkBig *material_bank,*texture_bank;TorkResource r,t;uint8_t h[16],id[4];
+ if(tork_archive_set_resolve(archives,mat,&material_bank,&r)!=1||r.type!=0x3434||r.size<8||!tork_big_read(material_bank,&r,0,h,8))return -1;
+ unsigned n=u32(h+4),tid=0,count=0;if(n>(r.size-8)/4)return -1;
+ for(unsigned i=0;i<n;i++){
+  if(!tork_big_read(material_bank,&r,8+4*i,id,4))return -1;
+  uint32_t q=u32(id);if(q==TORK_NULL_ID)continue;
+  TorkBig *candidate_bank;TorkResource candidate;
+  if(tork_archive_set_resolve(archives,q,&candidate_bank,&candidate)!=1)continue;
+  if(candidate.type==0x50e1){if(!count)tid=q;else if(tid!=q)count=2;if(count<2)count=1;}
+ }
+ if(count!=1){if(mat==0x630)tid=0x1652;else if(mat==0x173e)tid=0x1aff;else return -1;}
+ for(unsigned i=0;i<nt;i++)if(tex[i].id==tid)return i;
+ if(nt==NT||tork_archive_set_resolve(archives,tid,&texture_bank,&t)!=1||t.type!=0x50e1||t.size<16||!tork_big_read(texture_bank,&t,0,h,16)||(h[13]!=7&&h[13]!=9))return -1;
+ unsigned mode=h[13],w=u16(h+8),hh=u16(h+10);if(!w||!hh||w>512||hh>512||(w%4)||(hh%4)||!tork_big_read(texture_bank,&t,16,bc,mode==7?w*hh/2:w*hh))return -1;
+ unsigned p=0;for(unsigned y=0;y<hh;y+=4)for(unsigned x=0;x<w;x+=4){unsigned cpos=p+(mode==9?8:0),a=u16(bc+cpos),z=u16(bc+cpos+2),bits=u32(bc+cpos+4);uint32_t c[4]={c565(a),c565(z),0,0};if(a>z||mode==9){c[2]=mix(c[0],c[1],2,1,3);c[3]=mix(c[0],c[1],1,2,3);}else{c[2]=mix(c[0],c[1],1,1,2);c[3]=0;}unsigned alpha[8]={0};if(mode==9){alpha[0]=bc[p];alpha[1]=bc[p+1];if(alpha[0]>alpha[1])for(unsigned i=1;i<=6;i++)alpha[i+1]=((7-i)*alpha[0]+i*alpha[1])/7;else{for(unsigned i=1;i<=4;i++)alpha[i+1]=((5-i)*alpha[0]+i*alpha[1])/5;alpha[6]=0;alpha[7]=255;}}for(unsigned j=0;j<16;j++){uint32_t col=c[(bits>>(2*j))&3];if(mode==9){unsigned ai=j*3,byte=ai/8,v=bc[p+2+byte];if(byte<5)v|=(unsigned)bc[p+3+byte]<<8;col=(col&0xffffffu)|(alpha[(v>>(ai%8))&7]<<24);}if(mat==0x630||mat==0x173e)col|=0xff000000u;tex[nt].pix[(y+j/4)*w+x+j%4]=col;}p+=mode==9?16:8;}
+ tex[nt].id=tid;tex[nt].w=w;tex[nt].h=hh;return nt++;
+}
+static int record(TorkArchiveSet*archives,uint32_t id,unsigned type,void*out,unsigned max,unsigned*size){TorkBig*b;TorkResource r;if(tork_archive_set_resolve(archives,id,&b,&r)!=1||r.type!=type||r.size>max||!tork_big_read(b,&r,0,out,r.size))return 0;*size=r.size;return 1;}
 static int load(unsigned f){
- TorkBig b;TorkResource r,model_resource;TorkResourceSet resources;TorkEntityAssets assets;TorkBig *model_bank;TorkModelTable table;unsigned n,m,mesh_count=0;nv=ni=nt=textris=0;
- if(f>=FORM_COUNT||!tork_big_open(&b,BASE "TORK_00_C.big"))return 0;
- tork_set_init(&resources);
- if(!tork_set_add(&resources,&b)||b.bank!=0||!record(&b,forms[f].rig,0x4d65,bonebuf,sizeof bonebuf,&n)||!record(&b,forms[f].clip,0x5c9,clipbuf,sizeof clipbuf,&m)||!tork_rig_open(&rig,bonebuf,n)||!tork_clip_open(&clip,clipbuf,m))goto fail;
+ TorkArchiveSet archives;TorkResource model_resource;TorkEntityAssets assets;TorkBig *model_bank;TorkModelTable table;unsigned n,m,mesh_count=0;int archive_ready=0;nv=ni=nt=textris=0;
+ if(f>=FORM_COUNT||!gallery_read_catalog()||!tork_archive_set_init(&archives,&gallery_catalog,BASE))return 0;
+ archive_ready=1;
+ if(tork_archive_set_mount(&archives,0)!=1||!record(&archives,forms[f].rig,0x4d65,bonebuf,sizeof bonebuf,&n)||!record(&archives,forms[f].clip,0x5c9,clipbuf,sizeof clipbuf,&m)||!tork_rig_open(&rig,bonebuf,n)||!tork_clip_open(&clip,clipbuf,m))goto fail;
  if(!form_assets_ready[f]){
-  if(tork_entity_find_by_rig(&resources,forms[f].rig,&assets)!=1)goto fail;
+  if(tork_entity_find_by_rig(&archives.resources,forms[f].rig,&assets)!=1)goto fail;
   form_assets[f]=assets;form_assets_ready[f]=1;
  }
  assets=form_assets[f];
- if(!tork_set_resolve(&resources,assets.model,&model_bank,&model_resource)||model_resource.type!=0x1df4||!tork_model_open(model_bank,&model_resource,&table)||!table.slots||!table.variants)goto fail;
+ if(tork_archive_set_resolve(&archives,assets.model,&model_bank,&model_resource)!=1||model_resource.type!=0x1df4||!tork_model_open(model_bank,&model_resource,&table)||!table.slots||!table.variants)goto fail;
  for(unsigned slot=0;slot<table.slots;slot++){
   TorkBig *mesh_bank;TorkResource mesh_resource;uint32_t mesh_id;uint8_t hdr[8],v[4];
-  int resolved=tork_entity_mesh_resource(&resources,&assets,0,slot,&mesh_bank,&mesh_resource,&mesh_id);
+  if(!tork_model_mesh(model_bank,&model_resource,&table,0,slot,&mesh_id))goto fail;
+  if(mesh_id==TORK_NULL_ID)continue;
+  if(tork_archive_set_resolve(&archives,mesh_id,&mesh_bank,&mesh_resource)!=1)goto fail;
+  int resolved=tork_entity_mesh_resource(&archives.resources,&assets,0,slot,&mesh_bank,&mesh_resource,0);
   if(resolved==0)continue;
   if(resolved<0||!tork_render_open(mesh_bank,&mesh_resource,&mesh)||mesh.fvf!=0x0a201263||mesh.index_only||mesh.primitive!=0||mesh.used_index_count%3||nv+mesh.vertex_count>NV||ni+mesh.used_index_count>NI||!tork_render_vertices(mesh_bank,&mesh_resource,&mesh,0,mesh.vertex_count,raw+nv)||!tork_render_indices(mesh_bank,&mesh_resource,&mesh,0,mesh.used_index_count,idx+ni)||!tork_big_read(mesh_bank,&mesh_resource,0,hdr,8)||u32(hdr+4)!=mesh.group_count)goto fail;
   mesh_count++;
   for(unsigned g=0;g<mesh.group_count;g++){
    TorkRenderGroup *p=&mesh.groups[g];TorkPalette pal;uint8_t palette[255];
    if(p->index_count%3||!tork_skin_palette(mesh_bank,&mesh_resource,&mesh,g,&pal,palette)||!tork_big_read(mesh_bank,&mesh_resource,8+4*g,v,4))goto fail;
-   int tx=load_texture(mesh_bank,u32(v));
+   int tx=load_texture(&archives,u32(v));
    for(unsigned i=p->first_vertex;i<p->first_vertex+p->vertex_count;i++){
     uint8_t *s=raw[nv+i];if(s[16]+s[17]+s[18]!=255)goto fail;
     for(unsigned k=0;k<3;k++){if(s[16+k]&&(s[20+k]>=pal.count||palette[s[20+k]]>=rig.count))goto fail;joint[nv+i][k]=s[16+k]?palette[s[20+k]]:0;}
@@ -90,10 +124,10 @@ static int load(unsigned f){
   }
   nv+=mesh.vertex_count;ni+=mesh.used_index_count;
  }
- tork_big_close(&b);for(unsigned k=0;k<3;k++){lo[k]=1e20f;hi[k]=-1e20f;}for(unsigned i=0;i<nv;i++)for(unsigned k=0;k<3;k++){if(bind[i][k]<lo[k])lo[k]=bind[i][k];if(bind[i][k]>hi[k])hi[k]=bind[i][k];}
+ tork_archive_set_close(&archives);archive_ready=0;for(unsigned k=0;k<3;k++){lo[k]=1e20f;hi[k]=-1e20f;}for(unsigned i=0;i<nv;i++)for(unsigned k=0;k<3;k++){if(bind[i][k]<lo[k])lo[k]=bind[i][k];if(bind[i][k]>hi[k])hi[k]=bind[i][k];}
  if(!nv||!ni||!mesh_count)return 0;
  return 1;
- fail:tork_big_close(&b);return 0;
+ fail:if(archive_ready)tork_archive_set_close(&archives);return 0;
 }
 static int pose(float tick,TorkPoseStats *s){if(!tork_diagnostic_pose(&rig,&clip,tick,local,world,skin,255,s)||s->failed||s->unmatched||s->unknown_channels)return 0;for(unsigned i=0;i<nv;i++){float *p=pos[i];p[0]=p[1]=p[2]=0;for(unsigned j=0;j<3;j++){float w=raw[i][16+j]/255.f;const float*m=skin+16*joint[i][j];for(unsigned k=0;k<3;k++)p[k]+=w*(bind[i][0]*m[k]+bind[i][1]*m[4+k]+bind[i][2]*m[8+k]+m[12+k]);}for(unsigned k=0;k<3;k++)if(!isfinite(p[k])||p[k]>1e6f||p[k]<-1e6f)return 0;}return 1;}
 typedef struct {float x,y,z,u,v;} Project;static Project pr[NV];
