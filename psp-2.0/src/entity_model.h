@@ -3,6 +3,14 @@
 
 #include "resource_set.h"
 
+/* Search mounted entity resources for a unique model table using this rig.
+ * Duplicate entities that share one model are accepted. Different matching
+ * model tables are ambiguous and return -1. Returns 0 when no match is found. */
+int tork_entity_find_by_rig(
+    const TorkResourceSet *resources,
+    uint32_t rig,
+    TorkEntityAssets *assets);
+
 /* Resolve one entity model-table slot to its original BIG mesh resource.
  * The returned archive handle is borrowed from the resource set. The caller
  * may pass the resource to tork_render_open() and stream its vertex/index data.

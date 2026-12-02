@@ -1,43 +1,43 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 62
+# Tork: Prehistoric Punk — PSP 2.0, Phase 63
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 62
+## Current project progress — Phase 63
 
-![Tork PSP 2.0 Phase 61 engineering progress](reports/phase62_progress.svg)
+![Tork PSP 2.0 Phase 63 engineering progress](reports/phase63_progress.svg)
 
-**Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.20%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
+**Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.45%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
 | Workstream | Weight | Estimated completion |
 |---|---:|---:|
 | Source/resource research and tooling | 15% | 70% |
 | Scene catalogue and diagnostic integration | 20% | 67.25% |
-| Rendering, assets, animation and audio support | 15% | 45% |
+| Rendering, assets, animation and audio support | 15% | 46% |
 | Player runtime, movement and collision | 20% | 15% |
 | Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% |
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.20 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/malformed_placement_rollback_phase61.txt`.
+Weighted result: **34.45 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/entity_model_viewer_phase63.txt`.
 
-### Latest milestone — Phase 62: entity model-to-mesh bridge
+### Latest milestone — Phase 63: entity-driven character mesh loading
 
-Added `tork_entity_mesh_resource()`: it follows an entity's resolved model
-resource through the serialized `0x1df4` model table, selects a variant/slot,
-resolves the resulting resource ID through the mounted BIG set, and requires
-the target to be a `0x1e4f` render buffer. It returns a borrowed BIG handle
-and bounded resource descriptor so the renderer can stream vertices and
-indices without loading a whole mesh. Missing slots are distinct from malformed
-tables or wrong resource types.
+Added `tork_entity_find_by_rig()` to find entity resources whose model table
+references a selected rig. Repeated entities that share one model table are
+handled deterministically; different model tables for the same rig are rejected
+as ambiguous. The viewer no longer carries per-character mesh ID lists. It
+opens the resolved model table, walks its first variant's slots, and sends each
+resolved `0x1e4f` mesh through the existing skin-palette and material-group
+loading path used by the character gallery and scene lab.
 
-A host fixture exercises the actual BIG directory reader, resource-set lookup,
-model-table parser and new resolver. The MIPS-II diagnostic build now compiles
-the bridge. This is the first reusable entity-model-to-render-buffer seam; the
-viewer still uses hard-coded character mesh lists, so replacing those lists and
-validating the mapping against retail archives remain next steps.
+A host fixture exercises the BIG directory reader, resource-set lookup,
+entity-to-model links, model-table slots, missing rigs, and ambiguous model
+matches. The gallery currently mounts `TORK_00_C.big` only and previews variant
+0; cross-bank character assets and retail mapping still need the original
+archive set.
 
-Run `sh tests/run_phase62.sh`. The complete original campaign remains **0%**
-verified playable; PPSSPP and physical PSP testing remain pending.
+Run `sh tests/run_phase63.sh`. The complete original campaign remains **0%**
+verified playable; retail archive, PPSSPP, and physical PSP checks remain pending.
 
 ### Previous milestone — Phase 61
 

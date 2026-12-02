@@ -2,6 +2,56 @@
 #include "model_table.h"
 #include <string.h>
 
+int tork_entity_find_by_rig(
+    const TorkResourceSet *resources,
+    uint32_t rig,
+    TorkEntityAssets *assets) {
+    TorkEntityAssets match;
+    unsigned found = 0;
+
+    if (!resources || !assets || rig == TORK_NULL_ID)
+        return -1;
+
+    for (unsigned bank_id = 0; bank_id < TORK_BANKS; ++bank_id) {
+        TorkBig *bank = resources->bank[bank_id];
+        if (!bank)
+            continue;
+        if (!bank->fp || bank->bank != bank_id ||
+            bank->capacity > UINT32_C(0x800000))
+            return -1;
+
+        for (uint32_t index = 0; index < bank->capacity; ++index) {
+            TorkResource resource;
+            int rc = tork_big_get(bank, index, &resource);
+            if (rc < 0)
+                return -1;
+            if (rc != 1 || resource.type != 0x1c2f)
+                continue;
+
+            uint32_t id = (bank_id << 23) | index;
+            TorkEntityAssets candidate;
+            if (!tork_entity_assets(resources, id, &candidate) ||
+                candidate.rig != rig)
+                continue;
+
+            if (!found) {
+                match = candidate;
+                found = 1;
+                continue;
+            }
+            if (candidate.model != match.model)
+                return -1;
+            if (candidate.entity < match.entity)
+                match = candidate;
+        }
+    }
+
+    if (!found)
+        return 0;
+    *assets = match;
+    return 1;
+}
+
 int tork_entity_mesh_resource(
     const TorkResourceSet *resources,
     const TorkEntityAssets *assets,
