@@ -243,7 +243,7 @@ static int test_resource_backed_duplicate_placements(void) {
           set.attachment.links == committed_set.attachment.links);
 
     tork_big_close(&bank);
-    puts("Phase 58 resource-backed scene-instance transaction tests: PASS");
+    puts("Phase 60 resource-backed scene-instance rollback tests: PASS");
     return 0;
 }
 
