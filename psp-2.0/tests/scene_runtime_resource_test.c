@@ -57,17 +57,58 @@ static int make_archive(TorkBig *bank) {
     return 1;
 }
 
+
+static size_t append_type4(uint8_t *bytes, size_t offset, uint32_t key,
+                           uint32_t target_key, int has_link) {
+    put32(bytes + offset, 4u);
+    put32(bytes + offset + 4u, key);
+    for (unsigned i = 0; i < 9u; ++i)
+        put32(bytes + offset + 8u + 4u * i, 0u);
+    offset += 44u;
+    for (unsigned i = 0; i < 4u; ++i)
+        put32(bytes + offset + 4u * i, 0u);
+    bytes[offset + 16u] = (uint8_t)(has_link ? 1u : 0u);
+    offset += 17u;
+    if (has_link) {
+        put32(bytes + offset, target_key);
+        offset += 4u;
+    }
+    memset(bytes + offset, 0, 10u);
+    return offset + 10u;
+}
+
+/* Two serialized type-4 entries intentionally reference the same BIG entity.
+ * The second entry links to the first by attachment key. */
+static int make_attachment_graph(uint8_t *bytes, size_t capacity,
+                                 TorkAttach *attachment,
+                                 TorkAttachGraphNode *nodes,
+                                 uint32_t node_capacity,
+                                 uint32_t *links, uint32_t link_capacity,
+                                 TorkAttachGraph *graph) {
+    size_t offset = 0u;
+    if (!bytes || capacity < 160u || !attachment || !graph)
+        return 0;
+    memset(bytes, 0, capacity);
+    put32(bytes + 4u, 2u);       /* two resource-reference slots */
+    put32(bytes + 8u, 0u);       /* both entries share resource ID zero */
+    put32(bytes + 12u, 0u);
+    bytes[16u] = 2u;             /* two attachment entries */
+    offset = append_type4(bytes, 17u, 0x10u, 0u, 0);
+    offset = append_type4(bytes, offset, 0x20u, 0x10u, 1);
+    if (!tork_attach_open(bytes, offset, attachment))
+        return 0;
+    return tork_attach_graph_build(attachment, nodes, node_capacity,
+                                   links, link_capacity, graph) == 1;
+}
+
 static int test_resource_backed_duplicate_placements(void) {
     TorkBig bank = {0};
     TorkResourceSet resources;
-    TorkAttachGraphNode graph_nodes[2] = {
-        {0u, 0x10u, 0u, 0u, 0u, 4u, 1u},
-        {1u, 0x20u, 0u, 0u, 1u, 4u, 1u}
-    };
-    uint32_t graph_links[1] = {0u};
-    TorkAttachGraph graph = {
-        graph_nodes, graph_links, 2u, 2u, 1u, 1u
-    };
+    uint8_t attachment_bytes[256];
+    TorkAttach parsed_attachment;
+    TorkAttachGraphNode graph_nodes[2];
+    uint32_t graph_links[1];
+    TorkAttachGraph graph;
     const uint32_t requested_ids[2] = {0x9101u, 0x9102u};
     const uint16_t counters[2] = {1u, 2u};
     const uint32_t zero[3] = {0u, 0u, 0u};
@@ -88,6 +129,12 @@ static int test_resource_backed_duplicate_placements(void) {
     };
     TorkSceneRuntimeSet set;
 
+    CHECK(make_attachment_graph(attachment_bytes, sizeof attachment_bytes,
+                                  &parsed_attachment, graph_nodes, 2u,
+                                  graph_links, 1u, &graph));
+    CHECK(graph.node_count == 2u && graph.link_count == 1u);
+    CHECK(graph.nodes[0].resource_id == graph.nodes[1].resource_id);
+    CHECK(graph.links[0] == 0u);
     CHECK(make_archive(&bank));
     tork_set_init(&resources);
     CHECK(tork_set_add(&resources, &bank) == 1);
