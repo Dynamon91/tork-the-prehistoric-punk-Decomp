@@ -11,7 +11,7 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Workstream | Weight | Estimated completion |
 |---|---:|---:|
 | Source/resource research and tooling | 15% | 70% |
-| Scene catalogue and diagnostic integration | 20% | 67% |
+| Scene catalogue and diagnostic integration | 20% | 67.25% |
 | Rendering, assets, animation and audio support | 15% | 45% |
 | Player runtime, movement and collision | 20% | 15% |
 | Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% |
