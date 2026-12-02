@@ -27,9 +27,9 @@ jobs:
       - name: Verify PSP 2.0 source manifest
         working-directory: psp-2.0
         run: sha256sum --check SHA256SUMS
-      - name: Run Phase 40-59 traversal, collision, motion, serialized attachment/runtime integration and archive catalog tests
+      - name: Run Phase 40-60 traversal, collision, motion, attachment/runtime and unresolved-resource rollback tests
         working-directory: psp-2.0
-        run: sh tests/run_phase59.sh
+        run: sh tests/run_phase60.sh
 
       - name: Build diagnostic PSP executable
         working-directory: psp-2.0
