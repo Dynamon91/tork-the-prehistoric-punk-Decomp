@@ -1,0 +1,44 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 61: malformed placement rollback
+Date: 2026-12-02
+Branch: psp-2.0
+
+FIX
+- Extended the resource-backed scene-runtime regression to corrupt the serialized
+  reference count in a mounted BIG placement after a valid scene is committed.
+- Preparation must return a hard parse error (-1), not silently classify corrupt
+  source data as an absent optional entity.
+- The regression verifies the committed runtime instance bytes and returned
+  scene-set pointers/counts remain unchanged after the malformed source fails.
+- Existing Phase 60 tests still cover missing-bank unresolved status, active-mask
+  rejection, and duplicate runtime identity rejection.
+
+VALIDATION
+Run:
+  sh tests/run_phase61.sh
+
+CI runs the Phase 61 entry point, then builds the diagnostic PSP executable and
+checks the compact projected-cache allocation. The change is test coverage and
+transactional error handling; it does not demonstrate retail archive parsing.
+PPSSPP/physical PSP execution remains pending.
+
+ENGINEERING PROGRESS
+Weighted engineering estimate: 34.20 / 100 = 34% (rounded).
+This is a 0.05-point increase from 34.15, reflecting a small improvement in
+scene/resource integration robustness. It is not a campaign-content increase.
+Verified complete original campaign: 0%.
+
+Workstream calculation:
+- Source/resource research and tooling: 15% × 70% = 10.50
+- Scene catalogue and diagnostic integration: 20% × 67.25% = 13.45
+- Rendering, assets, animation and audio support: 15% × 45% = 6.75
+- Player runtime, movement and collision: 20% × 15% = 3.00
+- Gameplay systems (enemies, combat, forms, bosses): 15% × 0% = 0.00
+- Campaign, cinematics and complete streaming: 10% × 0% = 0.00
+- PSP runtime, performance and device validation: 5% × 10% = 0.50
+TOTAL: 34.20 / 100
+
+NEXT
+Use retail TORK.bgl and BIG archives to resolve real per-entity post-load
+references and attachment graphs, then connect source models/collision data
+to renderer instances. No original campaign assets are bundled in this repo.
