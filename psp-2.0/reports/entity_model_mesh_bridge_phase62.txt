@@ -1,0 +1,27 @@
+Tork PSP 2.0 — Phase 62: entity model-table to BIG mesh bridge
+
+Engineering change
+- Added tork_entity_mesh_resource(), which follows the model resource ID already
+  discovered for an entity through its 0x1df4 model table.
+- Resolves the selected variant/slot to its serialized resource ID, then resolves
+  that ID through the mounted BIG resource set.
+- Requires the final resource to be the recognized 0x1e4f render-buffer type.
+- Returns the borrowed archive handle and bounded resource descriptor so the
+  renderer can stream source vertex/index data without allocating a whole mesh.
+- Distinguishes an absent/out-of-range slot (0) from malformed metadata or a
+  wrong resource type (-1); outputs are written only after successful resolution.
+
+Validation
+- Synthetic BIG fixture exercises the actual directory reader, resource-set
+  lookup, model-table parser, and entity-to-mesh resolver.
+- Checks correct bank/resource identity and descriptor offsets, plus absent
+  variant/slot behavior.
+- The existing Phase 40–61 regression chain remains part of CI.
+- This is a source-format integration seam, not proof that all retail entity
+  model references have been mapped or that campaign geometry is playable.
+
+Next major target
+- Replace the diagnostic viewer's hard-coded character mesh ID lists with
+  model-table-driven entity resolution, then connect resolved meshes to the
+  existing skinning/material path. Retail BIG archives are required to validate
+  the mapping against original game content.
