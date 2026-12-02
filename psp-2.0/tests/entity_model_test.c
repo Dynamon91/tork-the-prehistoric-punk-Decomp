@@ -1,4 +1,5 @@
 #include "entity_model.h"
+#include "model_table.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -15,7 +16,7 @@ int main(void) {
     /* Two BIG directory rows: model table at resource 0, mesh at resource 1. */
     p32(bytes+4,2u); p32(bytes+12,0u);
     p32(bytes+128,0u); p32(bytes+132,0x1df4u);
-    p32(bytes+144,28u); p32(bytes+148,0x1e4fu);
+    p32(bytes+144,27u); p32(bytes+148,0x1e4fu);
 
     /* Model table: one slot, one variant, mesh resource ID 1, null aux. */
     p32(bytes+160+4,2u);
@@ -23,7 +24,7 @@ int main(void) {
     p32(bytes+160+12,TORK_NULL_ID);
     bytes[160+16]=1u; bytes[160+17]=1u; bytes[160+18]=0u;
     pf(bytes+160+19,-1.0f); pf(bytes+160+23,1.0f);
-    bytes[188]=0x5au; /* opaque mesh payload; only its directory/type is read */
+    bytes[187]=0x5au; /* opaque mesh payload; only its directory/type is read */
 
     CHECK(fwrite(bytes,1,sizeof bytes,fp)==sizeof bytes);
     CHECK(fflush(fp)==0);
@@ -36,7 +37,7 @@ int main(void) {
     CHECK(tork_entity_mesh_resource(&set,&assets,0u,0u,
                                     &mesh_bank,&mesh,&mesh_id)==1);
     CHECK(mesh_bank==&bank && mesh_id==1u);
-    CHECK(mesh.type==0x1e4fu && mesh.offset==188u && mesh.size==4u);
+    CHECK(mesh.type==0x1e4fu && mesh.offset==187u && mesh.size==4u);
     CHECK(tork_entity_mesh_resource(&set,&assets,1u,0u,
                                     &mesh_bank,&mesh,0)==0);
     CHECK(tork_entity_mesh_resource(&set,&assets,0u,1u,
