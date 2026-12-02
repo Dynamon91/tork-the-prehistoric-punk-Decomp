@@ -37,7 +37,7 @@ int main(void) {
     CHECK(tork_entity_mesh_resource(&set,&assets,0u,0u,
                                     &mesh_bank,&mesh,&mesh_id)==1);
     CHECK(mesh_bank==&bank && mesh_id==1u);
-    CHECK(mesh.type==0x1e4fu && mesh.offset==187u && mesh.size==4u);
+    CHECK(mesh.type==0x1e4fu && mesh.offset==187u && mesh.size==5u);
     CHECK(tork_entity_mesh_resource(&set,&assets,1u,0u,
                                     &mesh_bank,&mesh,0)==0);
     CHECK(tork_entity_mesh_resource(&set,&assets,0u,1u,
@@ -49,7 +49,7 @@ int main(void) {
     CHECK(tork_model_open(&bank,&model,&table)==1);
     uint32_t range[2]={0u,0u};
     CHECK(tork_model_range(&bank,&model,&table,0u,range)==1);
-    CHECK(range[0] != range[1]);
+    float lower=0.0f, upper=0.0f;\n    memcpy(&lower,&range[0],sizeof lower);\n    memcpy(&upper,&range[1],sizeof upper);\n    CHECK(lower==-1.0f && upper==1.0f);
 
     fclose(fp);
     puts("Entity model-table to BIG mesh resolution: PASS");
