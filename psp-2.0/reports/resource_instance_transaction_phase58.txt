@@ -1,0 +1,37 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 58: resource-instance transaction regression
+Date: 2026-12-02
+Branch: psp-2.0
+
+IMPLEMENTATION
+- Extended the archive-backed placement integration regression with a failure
+  case in which two attachment entries request the same PSP runtime identity.
+- Both entries intentionally reference the same serialized entity resource;
+  this remains valid only when their live runtime tokens are distinct.
+- The malformed duplicate-token request must return -1.
+- The already committed instance table is checked byte-for-byte after failure.
+- The returned runtime-set views and counts are checked to remain unchanged.
+- The test exercises the real BIG reader, resource resolver, entity parser,
+  attachment graph and resource-backed runtime preparation path.
+
+VALIDATION
+Run:
+  sh tests/run_phase58.sh
+
+The runner chains the existing Phase 56 suite, including the Phase 55
+resource-backed end-to-end fixture and Phase 57 archive-catalog trust-boundary
+regressions. This checkpoint has been committed; automated CI status must be
+checked separately. No local execution, PPSSPP run, or physical PSP run is
+claimed for this checkpoint.
+
+PROJECT STATUS
+Weighted engineering estimate: 34.15 / 100 = 34% (unchanged).
+Verified complete original campaign: 0%.
+This regression strengthens failure isolation; it does not add verified
+campaign content or claim playable levels.
+
+NEXT ENGINEERING TARGET
+Connect the archive-backed scene probe to the post-load attachment parser,
+then instantiate and render the resulting source-backed scene graph. Validate
+with the retail TORK.bgl and BIG archives when available. Do not treat synthetic
+fixtures as original-game verification.
