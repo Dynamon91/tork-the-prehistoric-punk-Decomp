@@ -49,7 +49,9 @@ int main(void) {
     CHECK(tork_model_open(&bank,&model,&table)==1);
     uint32_t range[2]={0u,0u};
     CHECK(tork_model_range(&bank,&model,&table,0u,range)==1);
-    float lower=0.0f, upper=0.0f;\n    memcpy(&lower,&range[0],sizeof lower);\n    memcpy(&upper,&range[1],sizeof upper);\n    CHECK(lower==-1.0f && upper==1.0f);
+    float lower=0.0f, upper=0.0f;
+    memcpy(&lower,&range[0],sizeof lower);
+    memcpy(&upper,&range[1],sizeof upper);\n    CHECK(lower==-1.0f && upper==1.0f);
 
     fclose(fp);
     puts("Entity model-table to BIG mesh resolution: PASS");
