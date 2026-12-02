@@ -1,0 +1,35 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 60: unresolved scene-resource rollback
+Date: 2026-12-02
+Branch: psp-2.0
+
+IMPLEMENTATION
+- Extended the resource-backed attachment/runtime regression with two failure-path
+  cases after a valid scene has already been prepared and activated.
+- An absent source bank now has an explicit regression assertion: preparation
+  returns unresolved (0) and leaves the committed runtime instances and returned
+  scene set unchanged.
+- The original active-mask gate is also exercised as an unresolved source path.
+  It must not replace the last valid scene with an empty/partial candidate.
+- The duplicate PSP runtime-token malformed-input case remains covered and
+  continues to require a byte-for-byte unchanged committed instance table.
+
+VALIDATION
+Run:
+  sh tests/run_phase60.sh
+
+The Phase 60 runner chains Phase 59 and all earlier Phase 40-59 regressions.
+GitHub Actions is configured to run this Phase 60 entry point, then build the
+diagnostic PSP executable and verify the compact projected-cache allocation.
+Retail TORK.bgl/BIG data and PPSSPP/physical PSP execution remain unverified.
+
+PROJECT STATUS
+Weighted engineering estimate: 34.15 / 100 = 34% (unchanged).
+Verified complete original campaign: 0%.
+This milestone strengthens failure handling; it does not add verified campaign
+content or claim original gameplay.
+
+NEXT ENGINEERING TARGET
+Move from synthetic attachment fixtures to the retail post-load resource path:
+resolve each entity's post-load attachment resource, parse its graph, then bind
+its runtime instances to source model/collision resources for scene rendering.
