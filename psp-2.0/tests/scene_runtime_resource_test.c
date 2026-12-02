@@ -148,8 +148,27 @@ static int test_resource_backed_duplicate_placements(void) {
     CHECK(motion_nodes[0].position[0] == 2.0f);
     CHECK(motion_nodes[1].position[0] == 8.0f);
 
+    /* A duplicate PSP runtime token is malformed even when two attachment
+     * entries legitimately share one serialized resource. The resource
+     * loader may use scratch storage, but the committed instance table and
+     * returned set must remain byte-for-byte/logically unchanged. */
+    TorkSceneRuntimeInstance committed[2];
+    memcpy(committed, instances, sizeof committed);
+    TorkSceneRuntimeSet committed_set = set;
+    const uint32_t duplicate_ids[2] = {0x9201u, 0x9201u};
+    CHECK(tork_scene_runtime_prepare_resources(
+        &resources, &graph, 1u, duplicate_ids, counters, zero,
+        &resource_workspace, instances, 2u, &workspace, &set) == -1);
+    CHECK(memcmp(committed, instances, sizeof committed) == 0);
+    CHECK(set.instances == committed_set.instances &&
+          set.instance_count == committed_set.instance_count &&
+          set.attachment.nodes == committed_set.attachment.nodes &&
+          set.attachment.links == committed_set.attachment.links &&
+          set.attachment.node_count == committed_set.attachment.node_count &&
+          set.attachment.link_count == committed_set.attachment.link_count);
+
     tork_big_close(&bank);
-    puts("Phase 55 resource-backed scene-instance tests: PASS");
+    puts("Phase 58 resource-backed scene-instance transaction tests: PASS");
     return 0;
 }
 
