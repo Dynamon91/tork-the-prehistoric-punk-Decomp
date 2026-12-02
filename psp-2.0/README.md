@@ -1,12 +1,12 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 60
+# Tork: Prehistoric Punk — PSP 2.0, Phase 61
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
 ## Current project progress — Phase 60
 
-![Tork PSP 2.0 Phase 59 progress milestone](reports/phase60_progress.svg)
+![Tork PSP 2.0 Phase 61 engineering progress](reports/phase60_progress.svg)
 
-**Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
+**Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.20%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
 | Workstream | Weight | Estimated completion |
 |---|---:|---:|
@@ -18,17 +18,17 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase56.txt`.
+Weighted result: **34.20 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/malformed_placement_rollback_phase61.txt`.
 
-### Latest milestone — Phase 60
+### Latest milestone — Phase 61
 
-The Phase 59 serialized attachment-to-runtime path now has explicit rollback
-coverage for missing source banks and active-mask rejection. Both cases must
-return unresolved without replacing the last valid runtime instances or scene
-set. Duplicate PSP runtime identities remain malformed and transactional.
-Run `sh tests/run_phase60.sh`. GitHub Actions now invokes this Phase 60 runner
-before the diagnostic PSP build. See
-`reports/scene_resource_rollback_phase60.txt`.
+The resource-backed scene preparation test now corrupts a mounted placement's
+serialized reference count and verifies that the loader returns a hard parse
+error without replacing the last committed runtime instances or scene set.
+Phase 60 missing-bank, active-mask rejection and duplicate runtime-ID cases
+remain covered. Run `sh tests/run_phase61.sh`. CI invokes this runner before
+the diagnostic PSP build. See
+`reports/malformed_placement_rollback_phase61.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
