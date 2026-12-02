@@ -8,14 +8,15 @@ ENGINEERING
   global resource ID on demand, validate it through the mounted resource set,
   and reuse an already mounted bank.
 - The character gallery now reads TORK.bgl and mounts archives by the exact
-  catalog name and bank ID. Resolved model and mesh resources can be in
-  different archives from the character rig.
+  catalog name and bank ID. Mesh, material, and texture references can resolve
+  from archives different from the mesh's bank.
 - Material IDs from mesh groups and texture IDs from material references now
   resolve through the same archive set, including cross-bank IDs. Texture
   decoding continues to cache by global resource ID.
-- The archive set retains its 12-open-file limit. The gallery still finds
-  entities only in mounted banks and previews variant 0. Two layered-material
-  choices remain diagnostic overrides pending shader-binding research.
+- The archive set retains its 12-open-file limit. Entity discovery still scans
+  only mounted banks (the gallery initially mounts bank 0), and the gallery
+  previews variant 0. Two layered-material choices remain diagnostic overrides
+  pending shader-binding research.
 
 VALIDATION
 - Updated the PSP source manifest for the changed viewer, archive resolver,

@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 5191)
+Total output lines: 453
+
 aef5622cebacea29d564ad2b8fed79648b1f59b07ba2a1e0266ae0ec9f16c81e  ../.github/workflows/tork-psp2.yml
 
 d88a18ea61b0548e3dca46801e94b474ff17cd6e9893011c2952bb59a645a64d  .gitignore
@@ -20,7 +23,7 @@ a78e348a519bb47bce957247211426b9c280957cd429b2bcadf5a971ff32f6f9  reports/attach
 
 654cd0672d82f033601e66b9a72f8da1f974ef209e2c6a33f70d4fcce91981f1  reports/collision_spatial_phase42.txt
 
-616212adb92d31d8572c9d03a111357e1846ecf3fe528f72ffa8c526f60bbfd9  reports/cross_bank_character_materials_phase64.txt
+7529a040bc1457967d588e5cd7aad362f8eb80d6367c3f56b8d8edab6bea1c85  reports/cross_bank_character_materials_phase64.txt
 
 afbb5891d9048c081cf039a7346119c282588126efe0970912e399e16fc3804e  reports/entity_links_phase49.txt
 
@@ -94,7 +97,7 @@ af93106bdd8574c45e50f49f9a16cf501023f745628fcb2a1187ae19c9034f3b  reports/phase6
 
 5d7d398085d43c5254b74e043528dd1209b094bcf1ec79d26bb7c3293a88ead8  reports/phase63_progress.svg
 
-b0f21482627d4e4c80e288e86c1b0914ac01fe199423b1cec645f0c2755c03d4  reports/phase64_progress.svg
+85c4a3c70c50443dfe947b5c00ce9ddee593b0b70635798660c57831cfa83d83  reports/phase64_progress.svg
 
 86ee9582b5d005f21311bc0c6d23c282e8ff6ee77000fb866c7d7d747b6d4891  reports/project_progress_phase44.txt
 
@@ -206,25 +209,7 @@ fb71a080e947865499ce7fffb2326633e3e2d99b9bd18cc57c13916afe39bb15  src/entity_sta
 
 c912ff0d77cb28244b9cce890af21a3bd32bbb830eac8ca95bd194d29c191202  src/linked_motion.c
 
-20f65812e516c0065b9f42f5629eb7d0bf73d9f7ee4fa485eca3d26be899e725  src/linked_motion.h
-
-bc09fd5f61c1eefd5ad1bcdfeac1da8d775f6c31f3fb0714e5bf79739422f18e  src/model_table.c
-
-5fd189a8682f67d3eecac74a00c5f47dbb566df4d528706a1a947a9e9ae6e617  src/model_table.h
-
-e4cf844101d83c867323bc60cedcc982a188a2e6ea285d0240e76fcd9e59cbd3  src/motion.c
-
-b6665276e545065c2cd96d23535cfe1a03bc99bc37784e0972fcf8920bf49285  src/motion.h
-
-5015f7be1aa0697249b305a2243ba26bc813e8c77b64aeeadd754e9cd14a9ce9  src/motion_align.c
-
-60ce540c389756bbe7028c3c544a7ffdf8b456b485eebb0a1e537d228e2f4a5b  src/motion_align.h
-
-c5860b0b50fb75cd91233b046d219421ffc039d0df21c2251949338391faa8ff  src/motion_basis.c
-
-293195881a7836767029babe256825429977ea9ed458e16e57eac216c034b68d  src/motion_basis.h
-
-47b005f5d0c13597ccca9346f5e9a0685c99c0ddcf8619ad7b92c67522d8eec9  src/motion_frame.c
+20f65812e516c0065b9f42f5629eb7d0bf73d9f7ee4fa485eca3d26be899e…191 tokens truncated…ec9  src/motion_frame.c
 
 534ffabf53fc348638267a74370f6490a54ede795c6685db177e1b55ffebdc84  src/motion_frame.h
 
