@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 61
+# Tork: Prehistoric Punk — PSP 2.0, Phase 62
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 60
+## Current project progress — Phase 62
 
-![Tork PSP 2.0 Phase 61 engineering progress](reports/phase60_progress.svg)
+![Tork PSP 2.0 Phase 61 engineering progress](reports/phase62_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.20%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -20,7 +20,26 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 
 Weighted result: **34.20 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/malformed_placement_rollback_phase61.txt`.
 
-### Latest milestone — Phase 61
+### Latest milestone — Phase 62: entity model-to-mesh bridge
+
+Added `tork_entity_mesh_resource()`: it follows an entity's resolved model
+resource through the serialized `0x1df4` model table, selects a variant/slot,
+resolves the resulting resource ID through the mounted BIG set, and requires
+the target to be a `0x1e4f` render buffer. It returns a borrowed BIG handle
+and bounded resource descriptor so the renderer can stream vertices and
+indices without loading a whole mesh. Missing slots are distinct from malformed
+tables or wrong resource types.
+
+A host fixture exercises the actual BIG directory reader, resource-set lookup,
+model-table parser and new resolver. The MIPS-II diagnostic build now compiles
+the bridge. This is the first reusable entity-model-to-render-buffer seam; the
+viewer still uses hard-coded character mesh lists, so replacing those lists and
+validating the mapping against retail archives remain next steps.
+
+Run `sh tests/run_phase62.sh`. The complete original campaign remains **0%**
+verified playable; PPSSPP and physical PSP testing remain pending.
+
+### Previous milestone — Phase 61
 
 The resource-backed scene preparation test now corrupts a mounted placement's
 serialized reference count and verifies that the loader returns a hard parse
