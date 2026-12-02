@@ -1,0 +1,39 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 59: serialized attachment-to-runtime integration
+Date: 2026-12-02
+Branch: psp-2.0
+
+IMPLEMENTATION
+- Replaced the hand-authored attachment graph in the resource-backed runtime
+  regression with a serialized attachment-table fixture.
+- The fixture passes through tork_attach_open() and tork_attach_graph_build()
+  before it reaches tork_scene_runtime_prepare_resources().
+- Both attachment entries reference the same BIG entity resource while
+  retaining distinct attachment-entry identities and distinct PSP runtime IDs.
+- The second entry's serialized key link is resolved to the first entry index,
+  then rebound to the first live PSP runtime identity.
+- Existing runtime checks continue to cover linked initialization, explicit
+  transform binding, motion-table export, and linked-motion graph input.
+- The fixture remains synthetic and validates parser/runtime integration only;
+  it is not evidence that retail attachment records have been exhaustively
+  mapped.
+
+VALIDATION
+Run:
+  sh tests/run_phase59.sh
+
+The runner chains the Phase 58 suite, which in turn chains the existing
+resource-runtime and archive-catalog regressions. This commit has not been
+locally compiled in this environment. CI status and PPSSPP/physical PSP
+execution must be checked separately.
+
+PROJECT STATUS
+Weighted engineering estimate: 34.15 / 100 = 34% (unchanged).
+Verified complete original campaign: 0%.
+The integration test adds no verified original level or campaign coverage.
+
+NEXT ENGINEERING TARGET
+Use the combined scene post-load path to parse attachment data from real
+placement resources, build the graph, and feed the resulting live instances
+into the renderer. Retail TORK.bgl and BIG archives remain necessary for
+source-data verification.
