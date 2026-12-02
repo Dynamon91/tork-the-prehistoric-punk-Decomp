@@ -1,0 +1,39 @@
+Tork: Prehistoric Punk — PSP 2.0
+Phase 57: archive catalog trust-boundary hardening
+Date: 2026-12-02
+Branch: psp-2.0
+
+IMPLEMENTATION
+- Added a bounded archive-stem validator for caller-supplied catalog records.
+- Archive names must be NUL-terminated within TORK_ARCHIVE_NAME_MAX, start
+  with "TORK_", and contain only ASCII letters, digits, or underscore.
+- Catalog initialization now rejects empty/oversized catalogs, invalid bank
+  IDs, duplicate bank IDs, duplicate archive names, malformed names, and
+  unterminated fixed-size names before retaining the catalog pointer.
+- Mount-time validation repeats the archive-name and bank checks. This
+  protects the path construction if a caller mutates the catalog after
+  initialization; invalid names never reach BIG file opening.
+- Existing BGL parsing, exact bank-to-name mapping, 12-slot mount capacity,
+  and transactional batch rollback remain unchanged.
+
+REGRESSION COVERAGE
+- Existing BGL parsing and BIG mount fixtures retained.
+- Added rejection cases for path traversal characters, missing NUL
+  termination, duplicate bank IDs, duplicate archive names, and mutation
+  of a catalog record after archive-set initialization.
+- Strict host build: cc -std=c99 -O2 -Wall -Wextra -Werror -pedantic with
+  function/data sections and linker garbage collection.
+- Local isolated archive-catalog regression executable: PASS.
+- GitHub Actions / MIPS-II diagnostic build for this exact checkpoint:
+  pending CI result. PPSSPP and physical PSP execution remain unverified.
+
+PROJECT STATUS
+Weighted engineering estimate: 34.15 / 100 = 34% (unchanged).
+Verified complete original campaign: 0%.
+The validation hardening does not count as new campaign or gameplay coverage.
+
+NEXT ENGINEERING TARGET
+Continue connecting original archive-backed scene-list placements to
+post-load attachment graph parsing and resource-backed runtime instantiation.
+Use retail TORK.bgl/BIG files to validate real data when supplied; do not
+substitute synthetic fixtures for original-game verification.
