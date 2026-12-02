@@ -1,10 +1,10 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 56
+# Tork: Prehistoric Punk — PSP 2.0, Phase 59
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 56
+## Current project progress — Phase 59
 
-![Tork PSP 2.0 Phase 55 progress milestone](reports/phase56_progress.svg)
+![Tork PSP 2.0 Phase 59 progress milestone](reports/phase59_progress.svg)
 
 **Overall project progress: approximately 34%** (weighted engineering estimate, rounded from 34.15%). This measures completed reconstruction work; it does **not** mean 34% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
@@ -19,6 +19,19 @@ Second, source-driven Xbox-to-PSP recompilation attempt. Experimental developmen
 | PSP runtime, performance and device validation | 5% | 10% |
 
 Weighted result: **34.15 / 100 → 34%**. This is a conservative planning estimate, not automated code coverage. The detailed calculation and caveats are in `reports/project_progress_phase56.txt`.
+
+### Latest milestone — Phase 59
+
+The resource-backed runtime regression now begins with a serialized attachment
+table. The fixture is parsed by `tork_attach_open()`, materialized by
+`tork_attach_graph_build()`, then passed to
+`tork_scene_runtime_prepare_resources()`. Two distinct attachment entries
+share one serialized entity resource but receive separate PSP runtime IDs;
+the second entry's key-based link is rebound to the first live instance.
+This verifies the parser-to-runtime seam with synthetic data only. Run
+`sh tests/run_phase59.sh`. Local compilation, CI completion and PPSSPP/PSP
+execution remain pending. See
+`reports/serialized_attachment_runtime_phase59.txt`.
 
 ### Independently tracked coverage
 - **34/51 scene roots (67%)** integrated diagnostically — not equivalent to 67% playable levels.
