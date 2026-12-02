@@ -242,6 +242,24 @@ static int test_resource_backed_duplicate_placements(void) {
           set.attachment.nodes == committed_set.attachment.nodes &&
           set.attachment.links == committed_set.attachment.links);
 
+    /* A corrupt serialized placement must be a hard parse error, not an
+     * unresolved optional entity, and must preserve the live scene. */
+    const uint8_t malformed_ref_count[4] = {0xffu, 0xffu, 0xffu, 0xffu};
+    CHECK(fseek(bank.fp, (long)bank.base + 4L, SEEK_SET) == 0);
+    CHECK(fwrite(malformed_ref_count, 1u, sizeof malformed_ref_count,
+                 bank.fp) == sizeof malformed_ref_count);
+    CHECK(fflush(bank.fp) == 0);
+    memcpy(committed, instances, sizeof committed);
+    committed_set = set;
+    CHECK(tork_scene_runtime_prepare_resources(
+        &resources, &graph, 1u, requested_ids, counters, zero,
+        &resource_workspace, instances, 2u, &workspace, &set) == -1);
+    CHECK(memcmp(committed, instances, sizeof committed) == 0);
+    CHECK(set.instances == committed_set.instances &&
+          set.instance_count == committed_set.instance_count &&
+          set.attachment.nodes == committed_set.attachment.nodes &&
+          set.attachment.links == committed_set.attachment.links);
+
     tork_big_close(&bank);
     puts("Phase 60 resource-backed scene-instance rollback tests: PASS");
     return 0;
