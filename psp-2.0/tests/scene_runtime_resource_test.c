@@ -214,6 +214,34 @@ static int test_resource_backed_duplicate_placements(void) {
           set.attachment.node_count == committed_set.attachment.node_count &&
           set.attachment.link_count == committed_set.attachment.link_count);
 
+    /* A missing source bank must report unresolved, not commit an empty or
+     * partially prepared instance table over the last valid scene. */
+    TorkResourceSet empty_resources;
+    tork_set_init(&empty_resources);
+    memcpy(committed, instances, sizeof committed);
+    committed_set = set;
+    CHECK(tork_scene_runtime_prepare_resources(
+        &empty_resources, &graph, 1u, requested_ids, counters, zero,
+        &resource_workspace, instances, 2u, &workspace, &set) == 0);
+    CHECK(memcmp(committed, instances, sizeof committed) == 0);
+    CHECK(set.instances == committed_set.instances &&
+          set.instance_count == committed_set.instance_count &&
+          set.attachment.nodes == committed_set.attachment.nodes &&
+          set.attachment.links == committed_set.attachment.links);
+
+    /* The original active-mask gate is also an unresolved source, and must
+     * preserve the previously committed scene exactly. */
+    memcpy(committed, instances, sizeof committed);
+    committed_set = set;
+    CHECK(tork_scene_runtime_prepare_resources(
+        &resources, &graph, 0u, requested_ids, counters, zero,
+        &resource_workspace, instances, 2u, &workspace, &set) == 0);
+    CHECK(memcmp(committed, instances, sizeof committed) == 0);
+    CHECK(set.instances == committed_set.instances &&
+          set.instance_count == committed_set.instance_count &&
+          set.attachment.nodes == committed_set.attachment.nodes &&
+          set.attachment.links == committed_set.attachment.links);
+
     tork_big_close(&bank);
     puts("Phase 58 resource-backed scene-instance transaction tests: PASS");
     return 0;
