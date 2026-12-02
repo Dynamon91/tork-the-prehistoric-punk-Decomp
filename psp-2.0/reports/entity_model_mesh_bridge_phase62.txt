@@ -1,27 +1,50 @@
-Tork PSP 2.0 — Phase 62: entity model-table to BIG mesh bridge
+Tork: Prehistoric Punk — PSP 2.0
+Phase 62: entity model-table to BIG mesh bridge
+Date: 2026-12-02
+Branch: psp-2.0
 
-Engineering change
-- Added tork_entity_mesh_resource(), which follows the model resource ID already
-  discovered for an entity through its 0x1df4 model table.
-- Resolves the selected variant/slot to its serialized resource ID, then resolves
-  that ID through the mounted BIG resource set.
-- Requires the final resource to be the recognized 0x1e4f render-buffer type.
-- Returns the borrowed archive handle and bounded resource descriptor so the
-  renderer can stream source vertex/index data without allocating a whole mesh.
-- Distinguishes an absent/out-of-range slot (0) from malformed metadata or a
-  wrong resource type (-1); outputs are written only after successful resolution.
+ENGINEERING
+- Added tork_entity_mesh_resource() to follow an entity's model resource through
+  the serialized 0x1df4 model table and resolve a selected variant/slot.
+- The resulting resource ID is resolved through the mounted BIG resource set
+  and must identify a 0x1e4f render-buffer resource.
+- The API returns a borrowed archive handle and bounded resource descriptor;
+  vertex/index streaming remains the responsibility of the existing renderer.
+- Absent/out-of-range slots return 0. Malformed model metadata, unresolved
+  references and wrong resource types return -1. Outputs are committed only
+  after successful resolution.
+- Added a synthetic BIG integration fixture and compiled the new bridge in
+  the MIPS-II diagnostic viewer build.
 
-Validation
-- Synthetic BIG fixture exercises the actual directory reader, resource-set
-  lookup, model-table parser, and entity-to-mesh resolver.
-- Checks correct bank/resource identity and descriptor offsets, plus absent
-  variant/slot behavior.
-- The existing Phase 40–61 regression chain remains part of CI.
-- This is a source-format integration seam, not proof that all retail entity
-  model references have been mapped or that campaign geometry is playable.
+VALIDATION
+Run:
+  sh tests/run_phase62.sh
 
-Next major target
-- Replace the diagnostic viewer's hard-coded character mesh ID lists with
-  model-table-driven entity resolution, then connect resolved meshes to the
-  existing skinning/material path. Retail BIG archives are required to validate
-  the mapping against original game content.
+The fixture exercises the actual BIG directory reader, resource-set resolver,
+model-table parser and entity-to-mesh bridge. CI also runs all Phase 40–61
+regressions, builds the diagnostic PSP executable and verifies the projected
+cache allocation. The fixture does not establish that retail model-table
+references have been fully mapped.
+
+ENGINEERING PROGRESS
+Weighted engineering estimate: 34.30 / 100 = 34% (rounded).
+This small increase reflects a new reusable bridge from entity model tables
+to source render-buffer resources. It is not a campaign-content increase.
+Verified complete original campaign: 0%.
+
+Workstream calculation:
+- Source/resource research and tooling: 15% × 70.67% = 10.60
+- Scene catalogue and diagnostic integration: 20% × 67.25% = 13.45
+- Rendering, assets, animation and audio support: 15% × 45% = 6.75
+- Player runtime, movement and collision: 20% × 15% = 3.00
+- Gameplay systems (enemies, combat, forms, bosses): 15% × 0% = 0.00
+- Campaign, cinematics and complete streaming: 10% × 0% = 0.00
+- PSP runtime, performance and device validation: 5% × 10% = 0.50
+TOTAL: 34.30 / 100
+
+LIMITATIONS / NEXT MAJOR TARGET
+The diagnostic viewer still uses hard-coded character mesh lists. Replace those
+lists with the new model-table resolver, then connect resolved model resources
+to skinning/material groups and scene runtime instances. Retail TORK.bgl and
+TORK_*.big archives are required to validate the full mapping. PPSSPP and
+physical PSP runtime checks remain pending.
