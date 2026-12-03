@@ -28,13 +28,11 @@ model, rig, and animation-bank links across archive boundaries, and releases
 temporary bank handles as it scans. The character gallery now uses this
 catalog-wide lookup instead of searching only bank 0.
 
-![Character lab preview mockup](reports/phase65_viewer_preview.png)
-
-This is an illustrative UI mockup with placeholder geometry, not an emulator
-screenshot. Retail assets and a PSP emulator capture are unavailable here. The
-viewer still previews model variant 0 and uses at most 12 open archives while
-resolving a selected character. Two layered-material choices remain diagnostic
-overrides because the original shader binding rule has not been recovered.
+No in-game preview screenshot is included yet. This checkout has no original
+`TORK.bgl` or `TORK_*.big` archives and no PSP emulator capture. The viewer still
+previews model variant 0 and uses at most 12 open archives while resolving a
+selected character. Two layered-material choices remain diagnostic overrides
+because the original shader binding rule has not been recovered.
 
 The Phase 65 PSP build and regression chain have not run in this workspace: it
 lacks a POSIX shell and MIPS compiler. Retail archive mapping and emulator

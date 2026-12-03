@@ -15,17 +15,14 @@ ENGINEERING
   tables associated with one rig remain an ambiguity error. The existing
   mounted-set-only lookup is retained for callers that already own a resource
   set.
-- Added a 960x544 illustrative character-lab UI mockup. It uses placeholder
-  geometry, clearly labels itself as a mockup, and does not imply a runtime
-  capture or retail assets.
+- No in-game preview screenshot is included: the original TORK.bgl/BIG archives
+  and a PSP emulator capture are unavailable in this checkout.
 
 VALIDATION
 - Updated the source manifest for the catalog scanner, archive unmount API,
-  gallery integration, report, image-generation helper, preview image, and
-  Phase 65 CI entry point. The character fixture runner now links the archive
-  catalog implementation used by the new scanner.
-- The UI mockup can be regenerated with `python ../tools/render_phase65_preview.py`
-  from the `psp-2.0` directory when Pillow is installed.
+  gallery integration, report, and Phase 65 CI entry point. The character
+  fixture runner now links the archive catalog implementation used by the new
+  scanner. Removed the placeholder preview image and its generator.
 - Build and regression runners were not run in this workspace because the
   POSIX shell and MIPS compiler are unavailable. The repository has no retail
   TORK.bgl or TORK_*.big assets for confirming the real entity mapping, and
