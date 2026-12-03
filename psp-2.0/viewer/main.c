@@ -95,7 +95,7 @@ static int load(unsigned f){
  archive_ready=1;
  if(tork_archive_set_mount(&archives,0)!=1||!record(&archives,forms[f].rig,0x4d65,bonebuf,sizeof bonebuf,&n)||!record(&archives,forms[f].clip,0x5c9,clipbuf,sizeof clipbuf,&m)||!tork_rig_open(&rig,bonebuf,n)||!tork_clip_open(&clip,clipbuf,m))goto fail;
  if(!form_assets_ready[f]){
-  if(tork_entity_find_by_rig(&archives.resources,forms[f].rig,&assets)!=1)goto fail;
+  if(tork_entity_find_by_rig_catalog(&archives,forms[f].rig,&assets)!=1)goto fail;
   form_assets[f]=assets;form_assets_ready[f]=1;
  }
  assets=form_assets[f];

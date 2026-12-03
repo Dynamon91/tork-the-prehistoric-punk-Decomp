@@ -1,11 +1,10 @@
-Warning: truncated output (original token count: 5191)
-Total output lines: 453
+c0fc0ff8f8c9eb36663b64312037b0f3a176f574666fe46c0318e15c2d027b3d  ../.github/workflows/tork-psp2.yml
 
-aef5622cebacea29d564ad2b8fed79648b1f59b07ba2a1e0266ae0ec9f16c81e  ../.github/workflows/tork-psp2.yml
+75a774fd3a2e2b2716e6e0cafab797497e6153bf04818f4729279f964069de1b  ../tools/render_phase65_preview.py
 
 d88a18ea61b0548e3dca46801e94b474ff17cd6e9893011c2952bb59a645a64d  .gitignore
 
-1229e2189c41c65685f9dbbab07dc584381ba387d573242e0d15c41ed5529c2b  README.md
+62ac382fe24d0c0d8aee557c39e58eeb7fbc97dfaaed8a15123e76cf1d27c369  README.md
 
 f499a0986e5736951480785206ba34176454a4a126ad155e0289b644670ff5d4  reports/archive_catalog_phase56.txt
 
@@ -24,6 +23,8 @@ a78e348a519bb47bce957247211426b9c280957cd429b2bcadf5a971ff32f6f9  reports/attach
 654cd0672d82f033601e66b9a72f8da1f974ef209e2c6a33f70d4fcce91981f1  reports/collision_spatial_phase42.txt
 
 7529a040bc1457967d588e5cd7aad362f8eb80d6367c3f56b8d8edab6bea1c85  reports/cross_bank_character_materials_phase64.txt
+
+0b43bc5f0afc897e8555a45bb53b50d4b830b3e8e9d758f36e0ce1360c61ef59  reports/entity_discovery_phase65.txt
 
 afbb5891d9048c081cf039a7346119c282588126efe0970912e399e16fc3804e  reports/entity_links_phase49.txt
 
@@ -99,6 +100,10 @@ af93106bdd8574c45e50f49f9a16cf501023f745628fcb2a1187ae19c9034f3b  reports/phase6
 
 85c4a3c70c50443dfe947b5c00ce9ddee593b0b70635798660c57831cfa83d83  reports/phase64_progress.svg
 
+f9334f8b97d33ac3d6e3e9720756416ad7a7a6eb1b7443e7a485b235d9dcbc14  reports/phase65_progress.svg
+
+9dc822d15f73c937d34861b7c7262b1072077588a6dc2e89dae6e285ba7c31e8  reports/phase65_viewer_preview.png
+
 86ee9582b5d005f21311bc0c6d23c282e8ff6ee77000fb866c7d7d747b6d4891  reports/project_progress_phase44.txt
 
 5fa8f3f4380901a8ee1d08c0f21b4d4f155036465657bc0ddbc9ee02c33ca140  reports/project_progress_phase45.txt
@@ -159,9 +164,9 @@ ee6699634e0853073afc52796a0c6f46219cf8a188a3a7af78773d35ea765ac1  src/anim_sampl
 
 02ec7a8b815c8a9f14153fd6454369af8382bb31a4e87fed935d646e7c6f89cd  src/anim_sample.h
 
-b6493088b465dd38cbe16d6e8ab9ab12a0b8ecdaa03223fa9538322504546c6d  src/archive_catalog.c
+748be3daf7213a81188601d587f702216cfa9fee80a49ad2c32e5d967898ba15  src/archive_catalog.c
 
-1278586be9d04da0f51a003d473cf7fab46104c733068b77847adec54a1a3f41  src/archive_catalog.h
+c6ff3011f74c89151df00d9f7474cea16f9d1dbc1e5ce8034478a9f09eda80a3  src/archive_catalog.h
 
 d2d526d275477033bc51201088b3dfa1ad898a6808189774f87777baec8f1cd6  src/audio_stream.c
 
@@ -191,9 +196,9 @@ ae2fea414c9aa4502a6fad3893d8ba0609544f056c10eec762522a5a7a1817e9  src/entity_con
 
 8461326c2842cd805e469e1e5a7f1434a2dfe37251de2284753cf73e11d26827  src/entity_config.h
 
-97f1bc0c71123c81ac3f0f0a9d99c6fdf63b4160830977fc7c87cc09cb5e7bca  src/entity_model.c
+3e5dfc022da2acede0d01bb8f23f13b25e8c9c9f6d4c1ba517ee9bdb596ea9b9  src/entity_model.c
 
-6fe02cfc15602f6b2bdeff4ae69b427f5d49053fbfa534c1c922e4813f4c8ae2  src/entity_model.h
+a8a38adf71cc926ca2c8012a85b402c0152b28fc27d8d445f056c7c2cfc18536  src/entity_model.h
 
 16d09c64c78319a514eb9b445c65c115505d3bf7178e7fa07a807832742fdd99  src/entity_post.c
 
@@ -209,7 +214,25 @@ fb71a080e947865499ce7fffb2326633e3e2d99b9bd18cc57c13916afe39bb15  src/entity_sta
 
 c912ff0d77cb28244b9cce890af21a3bd32bbb830eac8ca95bd194d29c191202  src/linked_motion.c
 
-20f65812e516c0065b9f42f5629eb7d0bf73d9f7ee4fa485eca3d26be899e…191 tokens truncated…ec9  src/motion_frame.c
+20f65812e516c0065b9f42f5629eb7d0bf73d9f7ee4fa485eca3d26be899e725  src/linked_motion.h
+
+bc09fd5f61c1eefd5ad1bcdfeac1da8d775f6c31f3fb0714e5bf79739422f18e  src/model_table.c
+
+5fd189a8682f67d3eecac74a00c5f47dbb566df4d528706a1a947a9e9ae6e617  src/model_table.h
+
+e4cf844101d83c867323bc60cedcc982a188a2e6ea285d0240e76fcd9e59cbd3  src/motion.c
+
+b6665276e545065c2cd96d23535cfe1a03bc99bc37784e0972fcf8920bf49285  src/motion.h
+
+5015f7be1aa0697249b305a2243ba26bc813e8c77b64aeeadd754e9cd14a9ce9  src/motion_align.c
+
+60ce540c389756bbe7028c3c544a7ffdf8b456b485eebb0a1e537d228e2f4a5b  src/motion_align.h
+
+c5860b0b50fb75cd91233b046d219421ffc039d0df21c2251949338391faa8ff  src/motion_basis.c
+
+293195881a7836767029babe256825429977ea9ed458e16e57eac216c034b68d  src/motion_basis.h
+
+47b005f5d0c13597ccca9346f5e9a0685c99c0ddcf8619ad7b92c67522d8eec9  src/motion_frame.c
 
 534ffabf53fc348638267a74370f6490a54ede795c6685db177e1b55ffebdc84  src/motion_frame.h
 
@@ -311,7 +334,7 @@ af6a851c2c48324da304df44474ebe6cc0f42d405345fd1de42e88fa875c22bc  tests/native_s
 
 e3914343e4a63b77f9545d363ea3d948aec473c2f2ddbc0e58f7e16333cbc5ab  tests/prefix.c
 
-7267e977dda7a61d2c315f68afdb53e7162ca1f909567f8caba8897b38ca199a  tests/run_entity_model.sh
+b4eaa13c596bacc8c2cfc39dcdc727d402181cac881feb483fdde4878c1c2ac0  tests/run_entity_model.sh
 
 dc1ef78bc6d1bced822b4bc6e8168d82c6759eaf035cb45f8124f7561e1178b4  tests/run_phase40.sh
 
@@ -358,6 +381,8 @@ d4e1860d8c7294d67d4e2df249a4bb5fa634adc7f5bf81308945a1bdac2254fd  tests/run_phas
 dfe370f7a6cd426630dfe869b15bb191331a0c75c440fa4df45ced29a05b0285  tests/run_phase62.sh
 
 81949634239529e99630a0ed52ae13ab31d81f4b7466eea53c6b100c5da6acce  tests/run_phase63.sh
+
+1917a109256df337c90f4b368a64cd926774257639e8a6a3483b812ce59f4e57  tests/run_phase65.sh
 
 3d2180aa4259ed32371053dc92b029b5993f6da06a9186d7fd4a9a7f290bb65f  tests/scene_bounds_spatial_test.c
 
@@ -411,7 +436,7 @@ e8e64b71cb39716719919abe9a83137e22c9b184e6595e3c18755abc95b2976c  viewer/include
 
 a977f79a5a169c4d1911c3dc60b475e3f7b851f1868ee13ad2a7a8ff43fc4075  viewer/link.ld
 
-3de79c89af7ea3db31c5bce16a2b93748b6fd989f51436a764d9509ef1e1918e  viewer/main.c
+9e2af44a83d900113dce0cd4c2c082bb10924058e30080df2f44ca454a339fde  viewer/main.c
 
 fa6e5c8253b38dc72bfed4765b42abde84ab7bfe60cbcf42d985fdc9c79d74c8  viewer/main_phase28.c
 

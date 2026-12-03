@@ -19,6 +19,8 @@ typedef struct {
 } TorkArchiveSet;
 int tork_archive_set_init(TorkArchiveSet *,const TorkArchiveCatalog *,const char *);
 int tork_archive_set_mount(TorkArchiveSet *,uint32_t);
+/* Close one mounted bank. Returns 1 closed, 0 already absent, -1 invalid. */
+int tork_archive_set_unmount(TorkArchiveSet *,uint32_t);
 /* Mount the resource's catalog bank on demand, then resolve the global ID.
  * Returns 1 when resolved, 0 when the bank/archive cannot be mounted, and -1
  * for an invalid ID or malformed resource directory entry. */

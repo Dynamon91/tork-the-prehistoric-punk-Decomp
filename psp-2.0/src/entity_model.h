@@ -1,13 +1,23 @@
 #ifndef TORK_ENTITY_MODEL_H
 #define TORK_ENTITY_MODEL_H
 
-#include "resource_set.h"
+#include "archive_catalog.h"
 
 /* Search mounted entity resources for a unique model table using this rig.
  * Duplicate entities that share one model are accepted. Different matching
  * model tables are ambiguous and return -1. Returns 0 when no match is found. */
 int tork_entity_find_by_rig(
     const TorkResourceSet *resources,
+    uint32_t rig,
+    TorkEntityAssets *assets);
+
+/* Search every archive record in the BGL-backed set, loading entity,
+ * model, rig, and animation-bank resources on demand. Temporary banks are
+ * unmounted during the scan; the set is left with no banks mounted. Duplicate
+ * entities sharing one model are accepted; conflicting models return -1.
+ * Returns 0 when no match is found. */
+int tork_entity_find_by_rig_catalog(
+    TorkArchiveSet *archives,
     uint32_t rig,
     TorkEntityAssets *assets);
 

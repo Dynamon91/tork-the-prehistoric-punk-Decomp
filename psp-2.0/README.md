@@ -1,43 +1,51 @@
-# Tork: Prehistoric Punk — PSP 2.0, Phase 64
+# Tork: Prehistoric Punk — PSP 2.0, Phase 65
 
 Second, source-driven Xbox-to-PSP recompilation attempt. Experimental development; not a complete game. Phase 37 is retained as the baseline. Original Xbox executable and BIG archives are not distributed.
 
-## Current project progress — Phase 64
+## Current project progress — Phase 65
 
-![Tork PSP 2.0 Phase 64 engineering progress](reports/phase64_progress.svg)
+![Tork PSP 2.0 Phase 65 engineering progress](reports/phase65_progress.svg)
 
-**Overall project progress: approximately 35%** (weighted engineering estimate, rounded from 34.60%). This measures completed reconstruction work; it does **not** mean 35% of the original campaign is playable. The verified complete original campaign remains **0%**.
+**Overall project progress: approximately 35%** (weighted engineering estimate, rounded from 34.75%). This measures completed reconstruction work; it does **not** mean 35% of the original campaign is playable. The verified complete original campaign remains **0%**.
 
 | Workstream | Weight | Estimated completion |
 |---|---:|---:|
 | Source/resource research and tooling | 15% | 70% |
 | Scene catalogue and diagnostic integration | 20% | 67.25% |
-| Rendering, assets, animation and audio support | 15% | 47% |
+| Rendering, assets, animation and audio support | 15% | 48% |
 | Player runtime, movement and collision | 20% | 15% |
 | Gameplay systems (enemies, combat, forms, bosses) | 15% | 0% |
 | Campaign, cinematics and complete streaming | 10% | 0% |
 | PSP runtime, performance and device validation | 5% | 10% |
 
-Weighted result: **34.60 / 100 → 35%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/cross_bank_character_materials_phase64.txt`.
+Weighted result: **34.75 / 100 → 35%**. This is a conservative planning estimate, not automated code coverage. The current calculation and caveats are in `reports/entity_discovery_phase65.txt`.
 
-### Latest milestone — Phase 64: cross-bank character materials and textures
+### Latest milestone — Phase 65: catalog-wide entity discovery
 
-Added `tork_archive_set_resolve()` to mount a resource's bank from the `TORK.bgl`
-catalog on demand and resolve its global ID. The character gallery now reads
-that catalog, follows its exact bank-to-archive mapping, and uses the resolver
-for model, mesh, material, and texture resources. This allows mesh materials
-and textures to live in different BIG archives without guessing filenames.
+Added `tork_entity_find_by_rig_catalog()` to search entity placements across
+every archive named by `TORK.bgl`. It opens one entity bank at a time, follows
+model, rig, and animation-bank links across archive boundaries, and releases
+temporary bank handles as it scans. The character gallery now uses this
+catalog-wide lookup instead of searching only bank 0.
 
-The gallery still discovers character entities from currently mounted banks,
-previews model variant 0, and is bounded by the existing 12-open-archive limit.
-Two layered-material choices remain diagnostic overrides because the original
-shader binding rule has not been recovered.
+![Character lab preview mockup](reports/phase65_viewer_preview.png)
 
-The Phase 63 regression chain remains available as `sh tests/run_phase63.sh`;
-the Phase 64 PSP build and regression chain have not run for this commit. This
-workspace lacks the POSIX shell and MIPS compiler, and the retail archives are
-not present for live mapping checks. The complete original campaign remains
-**0%** verified playable.
+This is an illustrative UI mockup with placeholder geometry, not an emulator
+screenshot. Retail assets and a PSP emulator capture are unavailable here. The
+viewer still previews model variant 0 and uses at most 12 open archives while
+resolving a selected character. Two layered-material choices remain diagnostic
+overrides because the original shader binding rule has not been recovered.
+
+The Phase 65 PSP build and regression chain have not run in this workspace: it
+lacks a POSIX shell and MIPS compiler. Retail archive mapping and emulator
+execution remain unverified. The complete original campaign remains **0%**
+verified playable.
+
+### Previous milestone — Phase 64: cross-bank character materials and textures
+
+The gallery now follows the exact `TORK.bgl` bank-to-archive mapping to resolve
+mesh, material, and texture references across BIG archives. See
+`reports/cross_bank_character_materials_phase64.txt`.
 
 ### Previous milestone — Phase 63: entity-driven character mesh loading
 
