@@ -2,6 +2,7 @@
 
 This project keeps the Original Xbox reverse-engineering work, the generated x86 recompilation, and the patched Xbox compatibility runtime together. The work is experimental. The known campaign has reached the thorn section, and the current script-loop fix has passed offline comparisons. Full campaign completion and stable 60 FPS remain unverified.
 
+full backuck here: https://archive.org/details/tork-recomp
 ## Set up the original game data
 
 The retail XBE and game archives remain outside this public repository. Use a copy you own. Before building, check its 48 expected USA disc files against [the SHA-256 manifest](game-files.json), then install them into the build folder:
