@@ -1,0 +1,3512 @@
+[
+  {
+    "address": "0x002062C4",
+    "string": "\\Device\\Cdrom0",
+    "length": 14,
+    "referenced_from": [
+      "0x0012A086"
+    ]
+  },
+  {
+    "address": "0x002062D8",
+    "string": "\\??\\D:",
+    "length": 6
+  },
+  {
+    "address": "0x002062E0",
+    "string": "\\??\\Y:",
+    "length": 6
+  },
+  {
+    "address": "0x002062E8",
+    "string": "t:\\$u\\%s",
+    "length": 8,
+    "referenced_from": [
+      "0x0012AB14"
+    ]
+  },
+  {
+    "address": "0x002062F4",
+    "string": "\\Device\\Cdrom0",
+    "length": 14,
+    "referenced_from": [
+      "0x0012AD22",
+      "0x0012AE3F"
+    ]
+  },
+  {
+    "address": "0x00206304",
+    "string": "contentmeta.xbx",
+    "length": 15,
+    "referenced_from": [
+      "0x0012AEE9"
+    ]
+  },
+  {
+    "address": "0x00206314",
+    "string": "y:\\XODash\\xonlinedash.xbe",
+    "length": 25,
+    "referenced_from": [
+      "0x0012B0A9"
+    ]
+  },
+  {
+    "address": "0x00206330",
+    "string": "y:\\xboxdash.xbe",
+    "length": 15,
+    "referenced_from": [
+      "0x0012B08C"
+    ]
+  },
+  {
+    "address": "0x00206340",
+    "string": "d:\\dashupdate.xbe",
+    "length": 17,
+    "referenced_from": [
+      "0x0012B06F"
+    ]
+  },
+  {
+    "address": "0x00206354",
+    "string": "t:\\$u\\",
+    "length": 6,
+    "referenced_from": [
+      "0x0012B333"
+    ]
+  },
+  {
+    "address": "0x0020639C",
+    "string": "\\Device\\Harddisk0\\partition1\\UDATA",
+    "length": 34
+  },
+  {
+    "address": "0x002063C0",
+    "string": "\\??\\U:",
+    "length": 6
+  },
+  {
+    "address": "0x002063C8",
+    "string": "\\Device\\Harddisk0\\partition1\\TDATA",
+    "length": 34
+  },
+  {
+    "address": "0x002063EC",
+    "string": "\\??\\T:",
+    "length": 6
+  },
+  {
+    "address": "0x002063F4",
+    "string": "\\Device\\Harddisk0\\partition1\\",
+    "length": 29
+  },
+  {
+    "address": "0x00206414",
+    "string": "\\Device\\CdRom0",
+    "length": 14
+  },
+  {
+    "address": "0x00206424",
+    "string": "\\SaveMeta.xbx",
+    "length": 13
+  },
+  {
+    "address": "0x00206438",
+    "string": "\\TitleMeta.xbx",
+    "length": 14,
+    "referenced_from": [
+      "0x0012BAFF"
+    ]
+  },
+  {
+    "address": "0x0020644C",
+    "string": "\\TitleImage.xbx",
+    "length": 15,
+    "referenced_from": [
+      "0x0012BC31"
+    ]
+  },
+  {
+    "address": "0x00206460",
+    "string": "\\SaveImage.xbx",
+    "length": 14,
+    "referenced_from": [
+      "0x0012BC54"
+    ]
+  },
+  {
+    "address": "0x00206474",
+    "string": "\\ContentMeta.xbx",
+    "length": 16
+  },
+  {
+    "address": "0x002064B4",
+    "string": "$C\\*",
+    "length": 4
+  },
+  {
+    "address": "0x00206524",
+    "string": "$$XSIMAGE",
+    "length": 9,
+    "referenced_from": [
+      "0x0012BABD"
+    ]
+  },
+  {
+    "address": "0x00206530",
+    "string": "$$XTIMAGE",
+    "length": 9,
+    "referenced_from": [
+      "0x0012BAB0"
+    ]
+  },
+  {
+    "address": "0x0020653C",
+    "string": "$$XTINFO",
+    "length": 8,
+    "referenced_from": [
+      "0x0012BAA6"
+    ]
+  },
+  {
+    "address": "0x00206548",
+    "string": "%08lx",
+    "length": 5,
+    "referenced_from": [
+      "0x0012BCA0",
+      "0x0012FAC5"
+    ]
+  },
+  {
+    "address": "0x00206574",
+    "string": "\\??\\W:",
+    "length": 6
+  },
+  {
+    "address": "0x0020657C",
+    "string": "\\SaveMeta.xbx",
+    "length": 13
+  },
+  {
+    "address": "0x00206590",
+    "string": "\\TitleMeta.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x002065A4",
+    "string": "\\TitleImage.xbx",
+    "length": 15
+  },
+  {
+    "address": "0x002065B8",
+    "string": "\\SaveImage.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x002065CC",
+    "string": "\\ContentMeta.xbx",
+    "length": 16,
+    "referenced_from": [
+      "0x0012D776"
+    ]
+  },
+  {
+    "address": "0x0020660C",
+    "string": "$C\\*",
+    "length": 4
+  },
+  {
+    "address": "0x0020665C",
+    "string": "T:\\$C\\%08X%08X",
+    "length": 14,
+    "referenced_from": [
+      "0x0012DB3C"
+    ]
+  },
+  {
+    "address": "0x0020666C",
+    "string": "\\SaveMeta.xbx",
+    "length": 13
+  },
+  {
+    "address": "0x00206680",
+    "string": "\\TitleMeta.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x00206694",
+    "string": "\\TitleImage.xbx",
+    "length": 15
+  },
+  {
+    "address": "0x002066A8",
+    "string": "\\SaveImage.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x002066BC",
+    "string": "\\ContentMeta.xbx",
+    "length": 16
+  },
+  {
+    "address": "0x002066FC",
+    "string": "$C\\*",
+    "length": 4
+  },
+  {
+    "address": "0x0020675C",
+    "string": "\\Device\\Harddisk0\\Partition%d\\",
+    "length": 30,
+    "referenced_from": [
+      "0x0012F300",
+      "0x0012F601",
+      "0x0012F82C",
+      "0x0012F872"
+    ]
+  },
+  {
+    "address": "0x00206784",
+    "string": "\\Device\\Harddisk0\\partition0",
+    "length": 28
+  },
+  {
+    "address": "0x002067A4",
+    "string": "\\??\\X:",
+    "length": 6
+  },
+  {
+    "address": "0x002067AC",
+    "string": "\\??\\N:",
+    "length": 6
+  },
+  {
+    "address": "0x002067B4",
+    "string": "\\??\\Z:",
+    "length": 6
+  },
+  {
+    "address": "0x002067D8",
+    "string": "\\??\\%c:",
+    "length": 7,
+    "referenced_from": [
+      "0x0012FA10",
+      "0x0012FB35",
+      "0x0012FCDC"
+    ]
+  },
+  {
+    "address": "0x0020697C",
+    "string": "HH:mm:ss",
+    "length": 8
+  },
+  {
+    "address": "0x00206988",
+    "string": "dddd, MMMM dd, yyyy",
+    "length": 19
+  },
+  {
+    "address": "0x0020699C",
+    "string": "MM/dd/yy",
+    "length": 8
+  },
+  {
+    "address": "0x002069B0",
+    "string": "December",
+    "length": 8
+  },
+  {
+    "address": "0x002069BC",
+    "string": "November",
+    "length": 8
+  },
+  {
+    "address": "0x002069C8",
+    "string": "October",
+    "length": 7
+  },
+  {
+    "address": "0x002069D0",
+    "string": "September",
+    "length": 9
+  },
+  {
+    "address": "0x002069DC",
+    "string": "August",
+    "length": 6
+  },
+  {
+    "address": "0x002069E4",
+    "string": "July",
+    "length": 4
+  },
+  {
+    "address": "0x002069EC",
+    "string": "June",
+    "length": 4
+  },
+  {
+    "address": "0x002069F4",
+    "string": "April",
+    "length": 5
+  },
+  {
+    "address": "0x002069FC",
+    "string": "March",
+    "length": 5
+  },
+  {
+    "address": "0x00206A04",
+    "string": "February",
+    "length": 8
+  },
+  {
+    "address": "0x00206A10",
+    "string": "January",
+    "length": 7
+  },
+  {
+    "address": "0x00206A48",
+    "string": "Saturday",
+    "length": 8
+  },
+  {
+    "address": "0x00206A54",
+    "string": "Friday",
+    "length": 6
+  },
+  {
+    "address": "0x00206A5C",
+    "string": "Thursday",
+    "length": 8
+  },
+  {
+    "address": "0x00206A68",
+    "string": "Wednesday",
+    "length": 9
+  },
+  {
+    "address": "0x00206A74",
+    "string": "Tuesday",
+    "length": 7
+  },
+  {
+    "address": "0x00206A7C",
+    "string": "Monday",
+    "length": 6
+  },
+  {
+    "address": "0x00206A84",
+    "string": "Sunday",
+    "length": 6
+  },
+  {
+    "address": "0x00206AAC",
+    "string": "am/pm",
+    "length": 5,
+    "referenced_from": [
+      "0x0013742B"
+    ]
+  },
+  {
+    "address": "0x00206B41",
+    "string": "`h````",
+    "length": 6
+  },
+  {
+    "address": "0x00206B64",
+    "string": "(null)",
+    "length": 6,
+    "referenced_from": [
+      "0x00138D03",
+      "0x00138E31",
+      "0x0013A0F9",
+      "0x0013A244"
+    ]
+  },
+  {
+    "address": "0x00207184",
+    "string": "SunMonTueWedThuFriSat",
+    "length": 21
+  },
+  {
+    "address": "0x0020719C",
+    "string": "JanFebMarAprMayJunJulAugSepOctNovDec",
+    "length": 36
+  },
+  {
+    "address": "0x00207204",
+    "string": "_nextafter",
+    "length": 10
+  },
+  {
+    "address": "0x00207210",
+    "string": "_logb",
+    "length": 5
+  },
+  {
+    "address": "0x00207224",
+    "string": "frexp",
+    "length": 5
+  },
+  {
+    "address": "0x0020722C",
+    "string": "fmod",
+    "length": 4
+  },
+  {
+    "address": "0x00207234",
+    "string": "_hypot",
+    "length": 6
+  },
+  {
+    "address": "0x0020723C",
+    "string": "_cabs",
+    "length": 5
+  },
+  {
+    "address": "0x00207244",
+    "string": "ldexp",
+    "length": 5
+  },
+  {
+    "address": "0x0020724C",
+    "string": "modf",
+    "length": 4
+  },
+  {
+    "address": "0x00207254",
+    "string": "fabs",
+    "length": 4
+  },
+  {
+    "address": "0x0020725C",
+    "string": "floor",
+    "length": 5
+  },
+  {
+    "address": "0x00207264",
+    "string": "ceil",
+    "length": 4
+  },
+  {
+    "address": "0x00207278",
+    "string": "sqrt",
+    "length": 4
+  },
+  {
+    "address": "0x00207280",
+    "string": "atan2",
+    "length": 5
+  },
+  {
+    "address": "0x00207288",
+    "string": "atan",
+    "length": 4
+  },
+  {
+    "address": "0x00207290",
+    "string": "acos",
+    "length": 4
+  },
+  {
+    "address": "0x00207298",
+    "string": "asin",
+    "length": 4
+  },
+  {
+    "address": "0x002072A0",
+    "string": "tanh",
+    "length": 4
+  },
+  {
+    "address": "0x002072A8",
+    "string": "cosh",
+    "length": 4
+  },
+  {
+    "address": "0x002072B0",
+    "string": "sinh",
+    "length": 4
+  },
+  {
+    "address": "0x002072B8",
+    "string": "log10",
+    "length": 5
+  },
+  {
+    "address": "0x00207334",
+    "string": "e+000",
+    "length": 5,
+    "referenced_from": [
+      "0x0013E766"
+    ]
+  },
+  {
+    "address": "0x0020733C",
+    "string": "runtime error ",
+    "length": 14
+  },
+  {
+    "address": "0x0020734C",
+    "string": "TLOSS error\n",
+    "length": 12
+  },
+  {
+    "address": "0x0020735C",
+    "string": "SING error\n",
+    "length": 11
+  },
+  {
+    "address": "0x00207368",
+    "string": "DOMAIN error\n",
+    "length": 13
+  },
+  {
+    "address": "0x00207378",
+    "string": "R6029\n- This application cannot run using the active version of the Microsoft .NET Runtime\nPlease contact the application's support team for more information.\n",
+    "length": 159
+  },
+  {
+    "address": "0x00207418",
+    "string": "R6028\n- unable to initialize heap\n",
+    "length": 34
+  },
+  {
+    "address": "0x0020743C",
+    "string": "R6027\n- not enough space for lowio initialization\n",
+    "length": 50
+  },
+  {
+    "address": "0x00207470",
+    "string": "R6026\n- not enough space for stdio initialization\n",
+    "length": 50
+  },
+  {
+    "address": "0x002074A4",
+    "string": "R6025\n- pure virtual function call\n",
+    "length": 35
+  },
+  {
+    "address": "0x002074C8",
+    "string": "R6024\n- not enough space for _onexit/atexit table\n",
+    "length": 50
+  },
+  {
+    "address": "0x002074FC",
+    "string": "R6019\n- unable to open console device\n",
+    "length": 38
+  },
+  {
+    "address": "0x00207524",
+    "string": "R6018\n- unexpected heap error\n",
+    "length": 30
+  },
+  {
+    "address": "0x00207544",
+    "string": "R6017\n- unexpected multithread lock error\n",
+    "length": 42
+  },
+  {
+    "address": "0x00207570",
+    "string": "R6016\n- not enough space for thread data\n",
+    "length": 41
+  },
+  {
+    "address": "0x002075A0",
+    "string": "\nThis application has requested the Runtime to terminate it in an unusual way.\nPlease contact the application's support team for more information.\n",
+    "length": 147
+  },
+  {
+    "address": "0x00207634",
+    "string": "R6009\n- not enough space for environment\n",
+    "length": 41
+  },
+  {
+    "address": "0x00207660",
+    "string": "R6008\n- not enough space for arguments\n",
+    "length": 39
+  },
+  {
+    "address": "0x00207688",
+    "string": "R6002\n- floating point not loaded\n",
+    "length": 34
+  },
+  {
+    "address": "0x002076BC",
+    "string": "1#QNAN",
+    "length": 6,
+    "referenced_from": [
+      "0x0013EC62"
+    ]
+  },
+  {
+    "address": "0x002076C4",
+    "string": "1#INF",
+    "length": 5,
+    "referenced_from": [
+      "0x0013EC4A"
+    ]
+  },
+  {
+    "address": "0x002076CC",
+    "string": "1#IND",
+    "length": 5,
+    "referenced_from": [
+      "0x0013EC39"
+    ]
+  },
+  {
+    "address": "0x002076D4",
+    "string": "1#SNAN",
+    "length": 6,
+    "referenced_from": [
+      "0x0013EC1F"
+    ]
+  },
+  {
+    "address": "0x00207B64",
+    "string": "\\SaveMeta.xbx",
+    "length": 13,
+    "referenced_from": [
+      "0x001400DB",
+      "0x001402A1",
+      "0x001402FD",
+      "0x00140358",
+      "0x00140520"
+    ]
+  },
+  {
+    "address": "0x00207B78",
+    "string": "\\TitleMeta.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x00207B8C",
+    "string": "\\TitleImage.xbx",
+    "length": 15
+  },
+  {
+    "address": "0x00207BA0",
+    "string": "\\SaveImage.xbx",
+    "length": 14
+  },
+  {
+    "address": "0x00207BB4",
+    "string": "\\ContentMeta.xbx",
+    "length": 16
+  },
+  {
+    "address": "0x00207BF4",
+    "string": "$C\\*",
+    "length": 4
+  },
+  {
+    "address": "0x00207C6C",
+    "string": "\\??\\",
+    "length": 4,
+    "referenced_from": [
+      "0x001404A3"
+    ]
+  },
+  {
+    "address": "0x00208018",
+    "string": "D:\\default.xbe",
+    "length": 14,
+    "referenced_from": [
+      "0x0001199E",
+      "0x000461D2"
+    ]
+  },
+  {
+    "address": "0x00208028",
+    "string": "%.3f : End of map loading\n",
+    "length": 26,
+    "referenced_from": [
+      "0x00011884"
+    ]
+  },
+  {
+    "address": "0x00208044",
+    "string": "%.3f : End of initialization # 2\n",
+    "length": 33,
+    "referenced_from": [
+      "0x000117D7"
+    ]
+  },
+  {
+    "address": "0x00208068",
+    "string": "/clean_cache",
+    "length": 12,
+    "referenced_from": [
+      "0x000116F6"
+    ]
+  },
+  {
+    "address": "0x00208078",
+    "string": "/shader_file",
+    "length": 12,
+    "referenced_from": [
+      "0x000116DD"
+    ]
+  },
+  {
+    "address": "0x00208088",
+    "string": "/load_report",
+    "length": 12,
+    "referenced_from": [
+      "0x000116C4"
+    ]
+  },
+  {
+    "address": "0x00208098",
+    "string": "/bgl%s",
+    "length": 6,
+    "referenced_from": [
+      "0x000116A6",
+      "0x000116B2"
+    ]
+  },
+  {
+    "address": "0x002080A0",
+    "string": "/bgl",
+    "length": 4,
+    "referenced_from": [
+      "0x00011690"
+    ]
+  },
+  {
+    "address": "0x002080A8",
+    "string": "%.3f : Starting game\n",
+    "length": 21
+  },
+  {
+    "address": "0x002080C0",
+    "string": "Command line : %s\n",
+    "length": 18
+  },
+  {
+    "address": "0x002080D4",
+    "string": "/bgl D:\\TORK.bgl",
+    "length": 16,
+    "referenced_from": [
+      "0x000113D6",
+      "0x0001143F",
+      "0x000116B7"
+    ]
+  },
+  {
+    "address": "0x002081D8",
+    "string": "Free cache space : %d bytes\n",
+    "length": 28
+  },
+  {
+    "address": "0x0020823C",
+    "string": "%0*x",
+    "length": 4,
+    "referenced_from": [
+      "0x0004B167",
+      "0x0004B7EE"
+    ]
+  },
+  {
+    "address": "0x0020824C",
+    "string": "%-*s",
+    "length": 4,
+    "referenced_from": [
+      "0x0004AE02",
+      "0x0004B418"
+    ]
+  },
+  {
+    "address": "0x00208254",
+    "string": "%0*f",
+    "length": 4,
+    "referenced_from": [
+      "0x0004ACB0"
+    ]
+  },
+  {
+    "address": "0x00208260",
+    "string": "%0*.*f",
+    "length": 6,
+    "referenced_from": [
+      "0x0004AC80"
+    ]
+  },
+  {
+    "address": "0x00208268",
+    "string": "%*.*f",
+    "length": 5,
+    "referenced_from": [
+      "0x0004AC79"
+    ]
+  },
+  {
+    "address": "0x00208270",
+    "string": "%0*d",
+    "length": 4,
+    "referenced_from": [
+      "0x0004AC07"
+    ]
+  },
+  {
+    "address": "0x00208288",
+    "string": "MEM_RemapEntireMemory is successful. Total duration = %.3f second\n",
+    "length": 66,
+    "referenced_from": [
+      "0x000588B8"
+    ]
+  },
+  {
+    "address": "0x002082CC",
+    "string": "MEM_RemapEntireMemory : Give %d KB back to the system\n",
+    "length": 54,
+    "referenced_from": [
+      "0x00058873"
+    ]
+  },
+  {
+    "address": "0x00208308",
+    "string": "Total : %d KB given back to the system (%d regions, lost size = %d KB, reused memory = %d KB)\n",
+    "length": 94,
+    "referenced_from": [
+      "0x0005841D"
+    ]
+  },
+  {
+    "address": "0x00208368",
+    "string": "Give %d KB back to the system (%d regions, lost size = %d KB, reused memory = %d KB)\n",
+    "length": 85,
+    "referenced_from": [
+      "0x000583CB"
+    ]
+  },
+  {
+    "address": "0x002083C0",
+    "string": "in use bytes     = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x00057903",
+      "0x00075903"
+    ]
+  },
+  {
+    "address": "0x002083DC",
+    "string": "system bytes     = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x000578EA",
+      "0x000758EA"
+    ]
+  },
+  {
+    "address": "0x002083F8",
+    "string": "max system bytes = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x000578CF",
+      "0x000758CF"
+    ]
+  },
+  {
+    "address": "0x00208414",
+    "string": "committed bytes  = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x000578BB",
+      "0x000758BB"
+    ]
+  },
+  {
+    "address": "0x00208430",
+    "string": "reserved bytes   = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x000578A7",
+      "0x000758A7"
+    ]
+  },
+  {
+    "address": "0x0020844C",
+    "string": "free bytes       = %10lu\n",
+    "length": 25,
+    "referenced_from": [
+      "0x00057893",
+      "0x00075893"
+    ]
+  },
+  {
+    "address": "0x00208468",
+    "string": "Total free memory : %d KB (%d blocks)\n",
+    "length": 38,
+    "referenced_from": [
+      "0x00057835",
+      "0x0007582D"
+    ]
+  },
+  {
+    "address": "0x00208490",
+    "string": "Free memory in regular bins : %d KB (%d blocks)\n",
+    "length": 48,
+    "referenced_from": [
+      "0x00057802",
+      "0x000757FA"
+    ]
+  },
+  {
+    "address": "0x002084C4",
+    "string": "%d block%s of size between %d and %d bytes = %d KB\n",
+    "length": 51,
+    "referenced_from": [
+      "0x000577C7",
+      "0x000757BF"
+    ]
+  },
+  {
+    "address": "0x00208500",
+    "string": "Free memory in fast bins : %d KB (%d blocks, max size = %d bytes)\n",
+    "length": 66,
+    "referenced_from": [
+      "0x00057729",
+      "0x00075721"
+    ]
+  },
+  {
+    "address": "0x00208544",
+    "string": "Free memory on top of the heap : %d KB\n",
+    "length": 39,
+    "referenced_from": [
+      "0x000576C3",
+      "0x000756C1"
+    ]
+  },
+  {
+    "address": "0x0020865C",
+    "string": "BGL %s not found\n",
+    "length": 17,
+    "referenced_from": [
+      "0x0005A876"
+    ]
+  },
+  {
+    "address": "0x00208670",
+    "string": "[STR] Bigfile %x not in bigfile list, aborting.\n",
+    "length": 48
+  },
+  {
+    "address": "0x002086A8",
+    "string": "STR_cl_BigManager::WriteSourceToCacheComplete() : Unable to cache big file %s\n",
+    "length": 78
+  },
+  {
+    "address": "0x002086F8",
+    "string": "STR_cl_BigManager::WriteSourceToCacheComplete() : Write Error %d\n",
+    "length": 65
+  },
+  {
+    "address": "0x0020873C",
+    "string": "[STR] BigFile caching complete.\n",
+    "length": 32
+  },
+  {
+    "address": "0x00208760",
+    "string": "Z:\\*",
+    "length": 4,
+    "referenced_from": [
+      "0x0005C956",
+      "0x0005CA06"
+    ]
+  },
+  {
+    "address": "0x00208768",
+    "string": "Z:\\dummy",
+    "length": 8,
+    "referenced_from": [
+      "0x0005C90D",
+      "0x0005C944"
+    ]
+  },
+  {
+    "address": "0x00208778",
+    "string": "[STR] Error : cannot remove BigFile in cache named '%s'.\n",
+    "length": 57
+  },
+  {
+    "address": "0x002087B8",
+    "string": "[STR] Error : cannot close handle of BigFile in cache named '%s'.\n",
+    "length": 66
+  },
+  {
+    "address": "0x002087FC",
+    "string": "[STR] CRC32 is 0x%x for Cached BigFile '%s'.\n",
+    "length": 45
+  },
+  {
+    "address": "0x00208830",
+    "string": "[STR] CRC32 is 0x%x for Source BigFile '%s'.\n",
+    "length": 45
+  },
+  {
+    "address": "0x00208860",
+    "string": "[Missing bigfile] : cannot find '%s'\n",
+    "length": 37
+  },
+  {
+    "address": "0x00208888",
+    "string": ".big",
+    "length": 4,
+    "referenced_from": [
+      "0x0005C1BB",
+      "0x0005C6FB"
+    ]
+  },
+  {
+    "address": "0x00208890",
+    "string": ".str",
+    "length": 4,
+    "referenced_from": [
+      "0x00060EBA"
+    ]
+  },
+  {
+    "address": "0x00208898",
+    "string": "%d/%m/%y  %H:%M",
+    "length": 15,
+    "referenced_from": [
+      "0x00067C69"
+    ]
+  },
+  {
+    "address": "0x002088A8",
+    "string": "PrettyPrintSize Error ?",
+    "length": 23
+  },
+  {
+    "address": "0x002088C0",
+    "string": "%8.1f KB",
+    "length": 8,
+    "referenced_from": [
+      "0x00067AE7"
+    ]
+  },
+  {
+    "address": "0x002088CC",
+    "string": "%5u bytes",
+    "length": 9,
+    "referenced_from": [
+      "0x00067AB9"
+    ]
+  },
+  {
+    "address": "0x00208934",
+    "string": "Portuguese",
+    "length": 10
+  },
+  {
+    "address": "0x00208940",
+    "string": "TChinese",
+    "length": 8
+  },
+  {
+    "address": "0x0020894C",
+    "string": "Korean",
+    "length": 6
+  },
+  {
+    "address": "0x00208954",
+    "string": "Italian",
+    "length": 7
+  },
+  {
+    "address": "0x0020895C",
+    "string": "Spanish",
+    "length": 7
+  },
+  {
+    "address": "0x00208964",
+    "string": "French",
+    "length": 6
+  },
+  {
+    "address": "0x0020896C",
+    "string": "German",
+    "length": 6
+  },
+  {
+    "address": "0x00208974",
+    "string": "Japanese",
+    "length": 8
+  },
+  {
+    "address": "0x00208980",
+    "string": "English",
+    "length": 7
+  },
+  {
+    "address": "0x00208988",
+    "string": "D:\\%s\\%s.wav",
+    "length": 12,
+    "referenced_from": [
+      "0x00077CD1",
+      "0x00077CF3",
+      "0x00077D68",
+      "0x00077DC7"
+    ]
+  },
+  {
+    "address": "0x00208998",
+    "string": "D:\\Language\\",
+    "length": 12,
+    "referenced_from": [
+      "0x00078A42"
+    ]
+  },
+  {
+    "address": "0x002089A8",
+    "string": "Language\\",
+    "length": 9,
+    "referenced_from": [
+      "0x00078A0A"
+    ]
+  },
+  {
+    "address": "0x002089CC",
+    "string": "D:\\dsstdfx.bin",
+    "length": 14,
+    "referenced_from": [
+      "0x00078C86"
+    ]
+  },
+  {
+    "address": "0x002089DC",
+    "string": "[Audio] Couldn't read DSP file %s\n",
+    "length": 34
+  },
+  {
+    "address": "0x00208A00",
+    "string": "[Audio] Couldn't find DSP file %s\n",
+    "length": 34
+  },
+  {
+    "address": "0x00208A28",
+    "string": "[Audio streaming] Received an unexpected AfterLoadPacket signal\n",
+    "length": 64
+  },
+  {
+    "address": "0x00208A70",
+    "string": "[Audio streaming] There were %d packets pending before becoming finished\n",
+    "length": 73
+  },
+  {
+    "address": "0x00208AC0",
+    "string": "Trying to stream an invalid Wav file index",
+    "length": 42
+  },
+  {
+    "address": "0x00208AEC",
+    "string": "Frames per second : %d",
+    "length": 22,
+    "referenced_from": [
+      "0x0009190D"
+    ]
+  },
+  {
+    "address": "0x00208B04",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info alpha ref",
+    "length": 58
+  },
+  {
+    "address": "0x00208B40",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info fur lit",
+    "length": 56
+  },
+  {
+    "address": "0x00208B7C",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info alpha lit",
+    "length": 58
+  },
+  {
+    "address": "0x00208BB8",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info actor list",
+    "length": 59
+  },
+  {
+    "address": "0x00208BF8",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info bacgkround list",
+    "length": 64
+  },
+  {
+    "address": "0x00208C40",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info after reflections alpha list",
+    "length": 77
+  },
+  {
+    "address": "0x00208C90",
+    "string": "GRD_cl_GraphicDisplay::po_Alloc() : display info before reflections alpha list",
+    "length": 78
+  },
+  {
+    "address": "0x00208CE0",
+    "string": "[Lighting] Too many lights on object '%s'\n",
+    "length": 42
+  },
+  {
+    "address": "0x00208D10",
+    "string": "Object %s has a wrong lightmap file (wrong type). The lightmap has been removed.\n",
+    "length": 81
+  },
+  {
+    "address": "0x00208D64",
+    "string": "<Unknown>",
+    "length": 9
+  },
+  {
+    "address": "0x00208D70",
+    "string": "[Cinematic] Graphic Object Table not found (key %x). Using a default object\n",
+    "length": 76
+  },
+  {
+    "address": "0x00208DC0",
+    "string": "Objet table not found",
+    "length": 21,
+    "referenced_from": [
+      "0x00093625"
+    ]
+  },
+  {
+    "address": "0x00208EC4",
+    "string": "DXDumpTSS : %s = %s\n",
+    "length": 20,
+    "referenced_from": [
+      "0x000A5638",
+      "0x000A5674",
+      "0x000A56A6"
+    ]
+  },
+  {
+    "address": "0x00208EDC",
+    "string": "DXDumpTSS : %s = %f\n",
+    "length": 20,
+    "referenced_from": [
+      "0x000A5613"
+    ]
+  },
+  {
+    "address": "0x00208EF4",
+    "string": "DXDumpTSS : %s = 0x%x\n",
+    "length": 22,
+    "referenced_from": [
+      "0x000A5604"
+    ]
+  },
+  {
+    "address": "0x00208F0C",
+    "string": "Stage : %d\n",
+    "length": 11,
+    "referenced_from": [
+      "0x000A55B9"
+    ]
+  },
+  {
+    "address": "0x00208F18",
+    "string": "D3DTSS_RESULTARG            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A559B"
+    ]
+  },
+  {
+    "address": "0x00208F38",
+    "string": "D3DTSS_ALPHAARG0            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A557E"
+    ]
+  },
+  {
+    "address": "0x00208F58",
+    "string": "D3DTSS_COLORARG0            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5561"
+    ]
+  },
+  {
+    "address": "0x00208F78",
+    "string": "D3DTSS_ADDRESSW             ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A554B"
+    ]
+  },
+  {
+    "address": "0x00208F98",
+    "string": "D3DTSS_TEXTURETRANSFORMFLAGS",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5540"
+    ]
+  },
+  {
+    "address": "0x00208FB8",
+    "string": "D3DTSS_BUMPENVLOFFSET       ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A551C"
+    ]
+  },
+  {
+    "address": "0x00208FD8",
+    "string": "D3DTSS_BUMPENVLSCALE        ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A54F8"
+    ]
+  },
+  {
+    "address": "0x00208FF8",
+    "string": "D3DTSS_MAXANISOTROPY        ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A54DB"
+    ]
+  },
+  {
+    "address": "0x00209018",
+    "string": "D3DTSS_MAXMIPLEVEL          ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A54BE"
+    ]
+  },
+  {
+    "address": "0x00209038",
+    "string": "D3DTSS_MIPMAPLODBIAS        ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A54A1"
+    ]
+  },
+  {
+    "address": "0x00209058",
+    "string": "D3DTSS_MIPFILTER            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5484"
+    ]
+  },
+  {
+    "address": "0x00209078",
+    "string": "D3DTSS_MINFILTER            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A546B"
+    ]
+  },
+  {
+    "address": "0x00209098",
+    "string": "D3DTSS_MAGFILTER            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A544E"
+    ]
+  },
+  {
+    "address": "0x002090B8",
+    "string": "D3DTSS_BORDERCOLOR          ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A543C"
+    ]
+  },
+  {
+    "address": "0x002090D8",
+    "string": "D3DTSS_ADDRESSV             ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5426"
+    ]
+  },
+  {
+    "address": "0x002090F8",
+    "string": "D3DTSS_ADDRESSU             ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A541B"
+    ]
+  },
+  {
+    "address": "0x00209118",
+    "string": "D3DTSS_TEXCOORDINDEX        ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A534B"
+    ]
+  },
+  {
+    "address": "0x00209138",
+    "string": "D3DTSS_BUMPENVMAT11         ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5327"
+    ]
+  },
+  {
+    "address": "0x00209158",
+    "string": "D3DTSS_BUMPENVMAT10         ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5307"
+    ]
+  },
+  {
+    "address": "0x00209178",
+    "string": "D3DTSS_BUMPENVMAT01         ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A52E3"
+    ]
+  },
+  {
+    "address": "0x00209198",
+    "string": "D3DTSS_BUMPENVMAT00         ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A52BF"
+    ]
+  },
+  {
+    "address": "0x002091B8",
+    "string": "D3DTSS_ALPHAARG2            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A529B"
+    ]
+  },
+  {
+    "address": "0x002091D8",
+    "string": "D3DTSS_ALPHAARG1            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5277"
+    ]
+  },
+  {
+    "address": "0x002091F8",
+    "string": "D3DTSS_ALPHAOP              ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A525A"
+    ]
+  },
+  {
+    "address": "0x00209218",
+    "string": "D3DTSS_COLORARG2            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A523D"
+    ]
+  },
+  {
+    "address": "0x00209238",
+    "string": "D3DTSS_COLORARG1            ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5220"
+    ]
+  },
+  {
+    "address": "0x00209258",
+    "string": "D3DTSS_COLOROP              ",
+    "length": 28,
+    "referenced_from": [
+      "0x000A5203"
+    ]
+  },
+  {
+    "address": "0x00209278",
+    "string": "D3DTTFF_PROJECTED",
+    "length": 17,
+    "referenced_from": [
+      "0x000A51E2"
+    ]
+  },
+  {
+    "address": "0x0020928C",
+    "string": "D3DTTFF_COUNT4   ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A51CC"
+    ]
+  },
+  {
+    "address": "0x002092A0",
+    "string": "D3DTTFF_COUNT3   ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A51B6"
+    ]
+  },
+  {
+    "address": "0x002092B4",
+    "string": "D3DTTFF_COUNT2   ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A51A4"
+    ]
+  },
+  {
+    "address": "0x002092C8",
+    "string": "D3DTTFF_COUNT1   ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A5192"
+    ]
+  },
+  {
+    "address": "0x002092DC",
+    "string": "D3DTTFF_DISABLE  ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A5180"
+    ]
+  },
+  {
+    "address": "0x002092F0",
+    "string": "D3DTEXF_GAUSSIANCUBIC",
+    "length": 21,
+    "referenced_from": [
+      "0x000A5163"
+    ]
+  },
+  {
+    "address": "0x00209308",
+    "string": "D3DTEXF_ANISOTROPIC  ",
+    "length": 21,
+    "referenced_from": [
+      "0x000A5151"
+    ]
+  },
+  {
+    "address": "0x00209320",
+    "string": "D3DTEXF_LINEAR       ",
+    "length": 21,
+    "referenced_from": [
+      "0x000A513F"
+    ]
+  },
+  {
+    "address": "0x00209338",
+    "string": "D3DTEXF_POINT        ",
+    "length": 21,
+    "referenced_from": [
+      "0x000A512D"
+    ]
+  },
+  {
+    "address": "0x00209350",
+    "string": "D3DTEXF_NONE         ",
+    "length": 21,
+    "referenced_from": [
+      "0x000A511B"
+    ]
+  },
+  {
+    "address": "0x00209368",
+    "string": "D3DTADDRESS_BORDER    ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A5107"
+    ]
+  },
+  {
+    "address": "0x00209380",
+    "string": "D3DTADDRESS_CLAMP     ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A50F7"
+    ]
+  },
+  {
+    "address": "0x00209398",
+    "string": "D3DTADDRESS_MIRROR    ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A50A7"
+    ]
+  },
+  {
+    "address": "0x002093B0",
+    "string": "D3DTADDRESS_WRAP      ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A509B"
+    ]
+  },
+  {
+    "address": "0x002093C8",
+    "string": "D3DTA_TFACTOR",
+    "length": 13,
+    "referenced_from": [
+      "0x000A5083"
+    ]
+  },
+  {
+    "address": "0x002093D8",
+    "string": "D3DTA_TEXTURE",
+    "length": 13,
+    "referenced_from": [
+      "0x000A5077"
+    ]
+  },
+  {
+    "address": "0x002093E8",
+    "string": "D3DTA_TEMP",
+    "length": 10,
+    "referenced_from": [
+      "0x000A506B"
+    ]
+  },
+  {
+    "address": "0x002093F4",
+    "string": "D3DTA_SPECULAR",
+    "length": 14,
+    "referenced_from": [
+      "0x000A505F"
+    ]
+  },
+  {
+    "address": "0x00209404",
+    "string": "D3DTA_DIFFUSE",
+    "length": 13,
+    "referenced_from": [
+      "0x000A504F"
+    ]
+  },
+  {
+    "address": "0x00209414",
+    "string": "D3DTA_CURRENT",
+    "length": 13,
+    "referenced_from": [
+      "0x000A5043"
+    ]
+  },
+  {
+    "address": "0x00209424",
+    "string": "error",
+    "length": 5,
+    "referenced_from": [
+      "0x000A4DFB",
+      "0x001DF061",
+      "0x001DF226",
+      "0x001E22A5",
+      "0x001F756F"
+    ]
+  },
+  {
+    "address": "0x0020942C",
+    "string": "D3DTOP_LERP                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A5022"
+    ]
+  },
+  {
+    "address": "0x00209450",
+    "string": "D3DTOP_MULTIPLYADD              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A5010"
+    ]
+  },
+  {
+    "address": "0x00209474",
+    "string": "D3DTOP_DOTPRODUCT3              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4FFA"
+    ]
+  },
+  {
+    "address": "0x00209498",
+    "string": "D3DTOP_BUMPENVMAPLUMINANCE      ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4FE4"
+    ]
+  },
+  {
+    "address": "0x002094BC",
+    "string": "D3DTOP_BUMPENVMAP               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4FCE"
+    ]
+  },
+  {
+    "address": "0x002094E0",
+    "string": "D3DTOP_MODULATEINVCOLOR_ADDALPHA",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4FB8"
+    ]
+  },
+  {
+    "address": "0x00209504",
+    "string": "D3DTOP_MODULATEINVALPHA_ADDCOLOR",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4FA2"
+    ]
+  },
+  {
+    "address": "0x00209528",
+    "string": "D3DTOP_MODULATECOLOR_ADDALPHA   ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F8C"
+    ]
+  },
+  {
+    "address": "0x0020954C",
+    "string": "D3DTOP_MODULATEALPHA_ADDCOLOR   ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F76"
+    ]
+  },
+  {
+    "address": "0x00209570",
+    "string": "D3DTOP_PREMODULATE              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F60"
+    ]
+  },
+  {
+    "address": "0x00209594",
+    "string": "D3DTOP_BLENDCURRENTALPHA        ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F4A"
+    ]
+  },
+  {
+    "address": "0x002095B8",
+    "string": "D3DTOP_BLENDTEXTUREALPHAPM      ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F34"
+    ]
+  },
+  {
+    "address": "0x002095DC",
+    "string": "D3DTOP_BLENDFACTORALPHA         ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F1E"
+    ]
+  },
+  {
+    "address": "0x00209600",
+    "string": "D3DTOP_BLENDTEXTUREALPHA        ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4F08"
+    ]
+  },
+  {
+    "address": "0x00209624",
+    "string": "D3DTOP_BLENDDIFFUSEALPHA        ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4EF2"
+    ]
+  },
+  {
+    "address": "0x00209648",
+    "string": "D3DTOP_ADDSMOOTH                ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4EDC"
+    ]
+  },
+  {
+    "address": "0x0020966C",
+    "string": "D3DTOP_SUBTRACT                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4EC6"
+    ]
+  },
+  {
+    "address": "0x00209690",
+    "string": "D3DTOP_ADDSIGNED2X              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4EB0"
+    ]
+  },
+  {
+    "address": "0x002096B4",
+    "string": "D3DTOP_ADDSIGNED                ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E9A"
+    ]
+  },
+  {
+    "address": "0x002096D8",
+    "string": "D3DTOP_ADD                      ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E84"
+    ]
+  },
+  {
+    "address": "0x002096FC",
+    "string": "D3DTOP_MODULATE4X               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E6E"
+    ]
+  },
+  {
+    "address": "0x00209720",
+    "string": "D3DTOP_MODULATE2X               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E58"
+    ]
+  },
+  {
+    "address": "0x00209744",
+    "string": "D3DTOP_MODULATE                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E46"
+    ]
+  },
+  {
+    "address": "0x00209768",
+    "string": "D3DTOP_SELECTARG2               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E30"
+    ]
+  },
+  {
+    "address": "0x0020978C",
+    "string": "D3DTOP_SELECTARG1               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E1E"
+    ]
+  },
+  {
+    "address": "0x002097B0",
+    "string": "D3DTOP_DISABLE                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4E0C"
+    ]
+  },
+  {
+    "address": "0x002097D4",
+    "string": "DXDumpRS : %s = %s\n",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4CF6",
+      "0x000A4D32",
+      "0x000A4D61"
+    ]
+  },
+  {
+    "address": "0x002097E8",
+    "string": "TRUE",
+    "length": 4,
+    "referenced_from": [
+      "0x000A4CEC",
+      "0x000A562E"
+    ]
+  },
+  {
+    "address": "0x002097F0",
+    "string": "FALSE",
+    "length": 5,
+    "referenced_from": [
+      "0x000A4CE5",
+      "0x000A5627"
+    ]
+  },
+  {
+    "address": "0x002097F8",
+    "string": "DXDumpRS : %s = %f\n",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4CD1"
+    ]
+  },
+  {
+    "address": "0x0020980C",
+    "string": "DXDumpRS : %s = 0x%x\n",
+    "length": 21,
+    "referenced_from": [
+      "0x000A4CC2"
+    ]
+  },
+  {
+    "address": "0x00209824",
+    "string": "D3DRS_BLENDOP                   ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4C71"
+    ]
+  },
+  {
+    "address": "0x00209848",
+    "string": "D3DRS_COLORWRITEENABLE          ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4C49"
+    ]
+  },
+  {
+    "address": "0x0020986C",
+    "string": "D3DRS_POINTSIZE_MAX             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4C25"
+    ]
+  },
+  {
+    "address": "0x00209890",
+    "string": "D3DRS_PATCHSEGMENTS             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4C01"
+    ]
+  },
+  {
+    "address": "0x002098B4",
+    "string": "D3DRS_PATCHEDGESTYLE            ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4BDD"
+    ]
+  },
+  {
+    "address": "0x002098D8",
+    "string": "D3DRS_MULTISAMPLEMASK           ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4BC0"
+    ]
+  },
+  {
+    "address": "0x002098FC",
+    "string": "D3DRS_MULTISAMPLEANTIALIAS      ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4BA3"
+    ]
+  },
+  {
+    "address": "0x00209920",
+    "string": "D3DRS_POINTSCALE_C              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4B7F"
+    ]
+  },
+  {
+    "address": "0x00209944",
+    "string": "D3DRS_POINTSCALE_B              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4B5B"
+    ]
+  },
+  {
+    "address": "0x00209968",
+    "string": "D3DRS_POINTSCALE_A              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4B37"
+    ]
+  },
+  {
+    "address": "0x0020998C",
+    "string": "D3DRS_POINTSCALEENABLE          ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4B1A"
+    ]
+  },
+  {
+    "address": "0x002099B0",
+    "string": "D3DRS_POINTSPRITEENABLE         ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4AFD"
+    ]
+  },
+  {
+    "address": "0x002099D4",
+    "string": "D3DRS_POINTSIZE_MIN             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4AD9"
+    ]
+  },
+  {
+    "address": "0x002099F8",
+    "string": "D3DRS_POINTSIZE                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4AB5"
+    ]
+  },
+  {
+    "address": "0x00209A1C",
+    "string": "D3DRS_VERTEXBLEND               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A91"
+    ]
+  },
+  {
+    "address": "0x00209A40",
+    "string": "D3DRS_EMISSIVEMATERIALSOURCE    ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A74"
+    ]
+  },
+  {
+    "address": "0x00209A64",
+    "string": "D3DRS_AMBIENTMATERIALSOURCE     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A57"
+    ]
+  },
+  {
+    "address": "0x00209A88",
+    "string": "D3DRS_SPECULARMATERIALSOURCE    ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A3A"
+    ]
+  },
+  {
+    "address": "0x00209AAC",
+    "string": "D3DRS_DIFFUSEMATERIALSOURCE     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A1D"
+    ]
+  },
+  {
+    "address": "0x00209AD0",
+    "string": "D3DRS_NORMALIZENORMALS          ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4A00"
+    ]
+  },
+  {
+    "address": "0x00209AF4",
+    "string": "D3DRS_LOCALVIEWER               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4984"
+    ]
+  },
+  {
+    "address": "0x00209B18",
+    "string": "D3DRS_COLORVERTEX               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4960"
+    ]
+  },
+  {
+    "address": "0x00209B3C",
+    "string": "D3DRS_AMBIENT                   ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A493C"
+    ]
+  },
+  {
+    "address": "0x00209B60",
+    "string": "D3DRS_LIGHTING                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4918"
+    ]
+  },
+  {
+    "address": "0x00209B84",
+    "string": "D3DRS_WRAP3                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A48F0"
+    ]
+  },
+  {
+    "address": "0x00209BA8",
+    "string": "D3DRS_WRAP2                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A48C8"
+    ]
+  },
+  {
+    "address": "0x00209BCC",
+    "string": "D3DRS_WRAP1                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A48A0"
+    ]
+  },
+  {
+    "address": "0x00209BF0",
+    "string": "D3DRS_WRAP0                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4878"
+    ]
+  },
+  {
+    "address": "0x00209C14",
+    "string": "D3DRS_TEXTUREFACTOR             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4854"
+    ]
+  },
+  {
+    "address": "0x00209C38",
+    "string": "D3DRS_STENCILWRITEMASK          ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4830"
+    ]
+  },
+  {
+    "address": "0x00209C5C",
+    "string": "D3DRS_STENCILMASK               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A480C"
+    ]
+  },
+  {
+    "address": "0x00209C80",
+    "string": "D3DRS_STENCILREF                ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A47E8"
+    ]
+  },
+  {
+    "address": "0x00209CA4",
+    "string": "D3DRS_STENCILFUNC               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A47CB"
+    ]
+  },
+  {
+    "address": "0x00209CC8",
+    "string": "D3DRS_STENCILPASS               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A47AE"
+    ]
+  },
+  {
+    "address": "0x00209CEC",
+    "string": "D3DRS_STENCILZFAIL              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4791"
+    ]
+  },
+  {
+    "address": "0x00209D10",
+    "string": "D3DRS_STENCILFAIL               ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4774"
+    ]
+  },
+  {
+    "address": "0x00209D34",
+    "string": "D3DRS_STENCILENABLE             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4750"
+    ]
+  },
+  {
+    "address": "0x00209D58",
+    "string": "D3DRS_RANGEFOGENABLE            ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A472C"
+    ]
+  },
+  {
+    "address": "0x00209D7C",
+    "string": "D3DRS_ZBIAS                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4708"
+    ]
+  },
+  {
+    "address": "0x00209DA0",
+    "string": "D3DRS_EDGEANTIALIAS             ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A46B9"
+    ]
+  },
+  {
+    "address": "0x00209DC4",
+    "string": "D3DRS_FOGDENSITY                ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4695"
+    ]
+  },
+  {
+    "address": "0x00209DE8",
+    "string": "D3DRS_FOGEND                    ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4671"
+    ]
+  },
+  {
+    "address": "0x00209E0C",
+    "string": "D3DRS_FOGSTART                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A464D"
+    ]
+  },
+  {
+    "address": "0x00209E30",
+    "string": "D3DRS_FOGTABLEMODE              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4629"
+    ]
+  },
+  {
+    "address": "0x00209E54",
+    "string": "D3DRS_FOGCOLOR                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4605"
+    ]
+  },
+  {
+    "address": "0x00209E78",
+    "string": "D3DRS_SPECULARENABLE            ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A45E1"
+    ]
+  },
+  {
+    "address": "0x00209E9C",
+    "string": "D3DRS_FOGENABLE                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A45BD"
+    ]
+  },
+  {
+    "address": "0x00209EC0",
+    "string": "D3DRS_ALPHABLENDENABLE          ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4599"
+    ]
+  },
+  {
+    "address": "0x00209EE4",
+    "string": "D3DRS_DITHERENABLE              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4575"
+    ]
+  },
+  {
+    "address": "0x00209F08",
+    "string": "D3DRS_ALPHAFUNC                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4558"
+    ]
+  },
+  {
+    "address": "0x00209F2C",
+    "string": "D3DRS_ALPHAREF                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4534"
+    ]
+  },
+  {
+    "address": "0x00209F50",
+    "string": "D3DRS_ZFUNC                     ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4517"
+    ]
+  },
+  {
+    "address": "0x00209F74",
+    "string": "D3DRS_CULLMODE                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A44FA"
+    ]
+  },
+  {
+    "address": "0x00209F98",
+    "string": "D3DRS_DESTBLEND                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A44DD"
+    ]
+  },
+  {
+    "address": "0x00209FBC",
+    "string": "D3DRS_SRCBLEND                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A44C0"
+    ]
+  },
+  {
+    "address": "0x00209FE0",
+    "string": "D3DRS_ALPHATESTENABLE           ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A449C"
+    ]
+  },
+  {
+    "address": "0x0020A004",
+    "string": "D3DRS_ZWRITEENABLE              ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A4478"
+    ]
+  },
+  {
+    "address": "0x0020A028",
+    "string": "D3DRS_SHADEMODE                 ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A445B"
+    ]
+  },
+  {
+    "address": "0x0020A04C",
+    "string": "D3DRS_FILLMODE                  ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A43E6"
+    ]
+  },
+  {
+    "address": "0x0020A070",
+    "string": "D3DRS_ZENABLE                   ",
+    "length": 32,
+    "referenced_from": [
+      "0x000A43C2"
+    ]
+  },
+  {
+    "address": "0x0020A094",
+    "string": "D3DWRAP_W",
+    "length": 9,
+    "referenced_from": [
+      "0x000A43A7"
+    ]
+  },
+  {
+    "address": "0x0020A0A0",
+    "string": "D3DWRAP_V",
+    "length": 9,
+    "referenced_from": [
+      "0x000A4397"
+    ]
+  },
+  {
+    "address": "0x0020A0AC",
+    "string": "D3DWRAP_U",
+    "length": 9,
+    "referenced_from": [
+      "0x000A4387"
+    ]
+  },
+  {
+    "address": "0x0020A0B8",
+    "string": "D3DCOLORWRITEENABLE_RED",
+    "length": 23,
+    "referenced_from": [
+      "0x000A4366"
+    ]
+  },
+  {
+    "address": "0x0020A0D0",
+    "string": "D3DCOLORWRITEENABLE_GREEN",
+    "length": 25,
+    "referenced_from": [
+      "0x000A4350"
+    ]
+  },
+  {
+    "address": "0x0020A0EC",
+    "string": "D3DCOLORWRITEENABLE_BLUE",
+    "length": 24,
+    "referenced_from": [
+      "0x000A433A"
+    ]
+  },
+  {
+    "address": "0x0020A108",
+    "string": "D3DCOLORWRITEENABLE_ALPHA",
+    "length": 25,
+    "referenced_from": [
+      "0x000A4328"
+    ]
+  },
+  {
+    "address": "0x0020A124",
+    "string": "D3DBLENDOP_MAX        ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A4304"
+    ]
+  },
+  {
+    "address": "0x0020A13C",
+    "string": "D3DBLENDOP_MIN        ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A42EE"
+    ]
+  },
+  {
+    "address": "0x0020A154",
+    "string": "D3DBLENDOP_REVSUBTRACT",
+    "length": 22,
+    "referenced_from": [
+      "0x000A42D8"
+    ]
+  },
+  {
+    "address": "0x0020A16C",
+    "string": "D3DBLENDOP_SUBTRACT   ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A42C2"
+    ]
+  },
+  {
+    "address": "0x0020A184",
+    "string": "D3DBLENDOP_ADD        ",
+    "length": 22,
+    "referenced_from": [
+      "0x000A42AC"
+    ]
+  },
+  {
+    "address": "0x0020A19C",
+    "string": "D3DPATCHEDGE_CONTINUOUS",
+    "length": 23,
+    "referenced_from": [
+      "0x000A4288"
+    ]
+  },
+  {
+    "address": "0x0020A1B4",
+    "string": "D3DPATCHEDGE_DISCRETE  ",
+    "length": 23,
+    "referenced_from": [
+      "0x000A4276"
+    ]
+  },
+  {
+    "address": "0x0020A1CC",
+    "string": "D3DVBF_3WEIGHTS",
+    "length": 15,
+    "referenced_from": [
+      "0x000A4256"
+    ]
+  },
+  {
+    "address": "0x0020A1DC",
+    "string": "D3DVBF_2WEIGHTS",
+    "length": 15,
+    "referenced_from": [
+      "0x000A4240"
+    ]
+  },
+  {
+    "address": "0x0020A1EC",
+    "string": "D3DVBF_1WEIGHTS",
+    "length": 15,
+    "referenced_from": [
+      "0x000A422E"
+    ]
+  },
+  {
+    "address": "0x0020A1FC",
+    "string": "D3DVBF_DISABLE ",
+    "length": 15,
+    "referenced_from": [
+      "0x000A421C"
+    ]
+  },
+  {
+    "address": "0x0020A20C",
+    "string": "D3DMCS_COLOR2  ",
+    "length": 15,
+    "referenced_from": [
+      "0x000A4205"
+    ]
+  },
+  {
+    "address": "0x0020A21C",
+    "string": "D3DMCS_COLOR1  ",
+    "length": 15,
+    "referenced_from": [
+      "0x000A41F9"
+    ]
+  },
+  {
+    "address": "0x0020A22C",
+    "string": "D3DMCS_MATERIAL",
+    "length": 15,
+    "referenced_from": [
+      "0x000A41ED"
+    ]
+  },
+  {
+    "address": "0x0020A23C",
+    "string": "D3DSTENCILOP_DECR   ",
+    "length": 20,
+    "referenced_from": [
+      "0x000A41D0"
+    ]
+  },
+  {
+    "address": "0x0020A254",
+    "string": "D3DSTENCILOP_INCR   ",
+    "length": 20,
+    "referenced_from": [
+      "0x000A41BA"
+    ]
+  },
+  {
+    "address": "0x0020A26C",
+    "string": "D3DSTENCILOP_INVERT ",
+    "length": 20,
+    "referenced_from": [
+      "0x000A41A4"
+    ]
+  },
+  {
+    "address": "0x0020A284",
+    "string": "D3DSTENCILOP_DECRSAT",
+    "length": 20,
+    "referenced_from": [
+      "0x000A418E"
+    ]
+  },
+  {
+    "address": "0x0020A29C",
+    "string": "D3DSTENCILOP_INCRSAT",
+    "length": 20,
+    "referenced_from": [
+      "0x000A4178"
+    ]
+  },
+  {
+    "address": "0x0020A2B4",
+    "string": "D3DSTENCILOP_REPLACE",
+    "length": 20,
+    "referenced_from": [
+      "0x000A4162"
+    ]
+  },
+  {
+    "address": "0x0020A2CC",
+    "string": "D3DSTENCILOP_ZERO   ",
+    "length": 20,
+    "referenced_from": [
+      "0x000A414C"
+    ]
+  },
+  {
+    "address": "0x0020A2E4",
+    "string": "D3DSTENCILOP_KEEP   ",
+    "length": 20,
+    "referenced_from": [
+      "0x000A413A"
+    ]
+  },
+  {
+    "address": "0x0020A2FC",
+    "string": "D3DFOG_LINEAR",
+    "length": 13,
+    "referenced_from": [
+      "0x000A4116"
+    ]
+  },
+  {
+    "address": "0x0020A30C",
+    "string": "D3DFOG_EXP2  ",
+    "length": 13,
+    "referenced_from": [
+      "0x000A4104"
+    ]
+  },
+  {
+    "address": "0x0020A31C",
+    "string": "D3DFOG_EXP   ",
+    "length": 13,
+    "referenced_from": [
+      "0x000A40F2"
+    ]
+  },
+  {
+    "address": "0x0020A32C",
+    "string": "D3DFOG_NONE  ",
+    "length": 13,
+    "referenced_from": [
+      "0x000A40E0"
+    ]
+  },
+  {
+    "address": "0x0020A33C",
+    "string": "D3DCMP_ALWAYS      ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A40C0"
+    ]
+  },
+  {
+    "address": "0x0020A350",
+    "string": "D3DCMP_GREATEREQUAL",
+    "length": 19,
+    "referenced_from": [
+      "0x000A40AA"
+    ]
+  },
+  {
+    "address": "0x0020A364",
+    "string": "D3DCMP_NOTEQUAL    ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4094"
+    ]
+  },
+  {
+    "address": "0x0020A378",
+    "string": "D3DCMP_GREATER     ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4084"
+    ]
+  },
+  {
+    "address": "0x0020A38C",
+    "string": "D3DCMP_LESSEQUAL   ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4074"
+    ]
+  },
+  {
+    "address": "0x0020A3A0",
+    "string": "D3DCMP_EQUAL       ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4064"
+    ]
+  },
+  {
+    "address": "0x0020A3B4",
+    "string": "D3DCMP_LESS        ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4054"
+    ]
+  },
+  {
+    "address": "0x0020A3C8",
+    "string": "D3DCMP_NEVER       ",
+    "length": 19,
+    "referenced_from": [
+      "0x000A4044"
+    ]
+  },
+  {
+    "address": "0x0020A3DC",
+    "string": "D3DCULL_CCW ",
+    "length": 12,
+    "referenced_from": [
+      "0x000A4023"
+    ]
+  },
+  {
+    "address": "0x0020A3EC",
+    "string": "D3DCULL_CW  ",
+    "length": 12,
+    "referenced_from": [
+      "0x000A400D"
+    ]
+  },
+  {
+    "address": "0x0020A3FC",
+    "string": "D3DCULL_NONE",
+    "length": 12,
+    "referenced_from": [
+      "0x000A3FF7"
+    ]
+  },
+  {
+    "address": "0x0020A40C",
+    "string": "D3DBLEND_SRCALPHASAT    ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3FD7"
+    ]
+  },
+  {
+    "address": "0x0020A428",
+    "string": "D3DBLEND_INVDESTCOLOR   ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3FC1"
+    ]
+  },
+  {
+    "address": "0x0020A444",
+    "string": "D3DBLEND_DESTCOLOR      ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3FAB"
+    ]
+  },
+  {
+    "address": "0x0020A460",
+    "string": "D3DBLEND_INVDESTALPHA   ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F95"
+    ]
+  },
+  {
+    "address": "0x0020A47C",
+    "string": "D3DBLEND_DESTALPHA      ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F7F"
+    ]
+  },
+  {
+    "address": "0x0020A498",
+    "string": "D3DBLEND_INVSRCALPHA    ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F69"
+    ]
+  },
+  {
+    "address": "0x0020A4B4",
+    "string": "D3DBLEND_SRCALPHA       ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F53"
+    ]
+  },
+  {
+    "address": "0x0020A4D0",
+    "string": "D3DBLEND_INVSRCCOLOR    ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F3D"
+    ]
+  },
+  {
+    "address": "0x0020A4EC",
+    "string": "D3DBLEND_SRCCOLOR       ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F27"
+    ]
+  },
+  {
+    "address": "0x0020A508",
+    "string": "D3DBLEND_ONE            ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3F11"
+    ]
+  },
+  {
+    "address": "0x0020A524",
+    "string": "D3DBLEND_ZERO           ",
+    "length": 24,
+    "referenced_from": [
+      "0x000A3EFF"
+    ]
+  },
+  {
+    "address": "0x0020A540",
+    "string": "D3DSHADE_GOURAUD",
+    "length": 16,
+    "referenced_from": [
+      "0x000A3EDF"
+    ]
+  },
+  {
+    "address": "0x0020A554",
+    "string": "D3DSHADE_FLAT   ",
+    "length": 16,
+    "referenced_from": [
+      "0x000A3EC9"
+    ]
+  },
+  {
+    "address": "0x0020A568",
+    "string": "Error",
+    "length": 5,
+    "referenced_from": [
+      "0x000A3E55",
+      "0x000A4D40",
+      "0x000A56A0"
+    ]
+  },
+  {
+    "address": "0x0020A570",
+    "string": "D3DFILL_SOLID    ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A3EA5"
+    ]
+  },
+  {
+    "address": "0x0020A584",
+    "string": "D3DFILL_WIREFRAME",
+    "length": 17,
+    "referenced_from": [
+      "0x000A3E8F"
+    ]
+  },
+  {
+    "address": "0x0020A598",
+    "string": "D3DFILL_POINT    ",
+    "length": 17,
+    "referenced_from": [
+      "0x000A3E79"
+    ]
+  },
+  {
+    "address": "0x0020A880",
+    "string": "SHA_SECT",
+    "length": 8,
+    "referenced_from": [
+      "0x000BB2A3"
+    ]
+  },
+  {
+    "address": "0x0020AA9A",
+    "string": " xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 53
+  },
+  {
+    "address": "0x0020ADD3",
+    "string": "0                                  mul         r0, r0, t0                                      xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 147
+  },
+  {
+    "address": "0x0020B16B",
+    "string": "                                   xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 87
+  },
+  {
+    "address": "0x0020B4CB",
+    "string": ", zero, r0, zero, zero, r0.a  ",
+    "length": 30
+  },
+  {
+    "address": "0x0020B6F2",
+    "string": "2      r0, r0, v0                                      dp3         r1, t2_bx2, v1_bx2                              mad         r0, r1_sat, c0, r0                              xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 227
+  },
+  {
+    "address": "0x0020B9DA",
+    "string": "       r1, r1_sat, v1.a                                mad         r0, r1, c0, r0                                  mul         r0, r0, t0                                      xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 227
+  },
+  {
+    "address": "0x0020BCC2",
+    "string": "       r0, r1_sat, c0, r0                              mul         r0, r0, t0                                      xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 167
+  },
+  {
+    "address": "0x0020BF72",
+    "string": "l         r1, r1, c0                                      add         r0, r0, r1                                      xfc         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 170
+  },
+  {
+    "address": "0x0020C222",
+    "string": "c         zero, zero, zero, r0, zero, zero, r0.a  ",
+    "length": 50
+  },
+  {
+    "address": "0x0020C258",
+    "string": "built_shader.vsh",
+    "length": 16,
+    "referenced_from": [
+      "0x000D5CC2"
+    ]
+  },
+  {
+    "address": "0x0020C278",
+    "string": "#define %s\t%d\n",
+    "length": 14,
+    "referenced_from": [
+      "0x000D5272"
+    ]
+  },
+  {
+    "address": "0x0020C288",
+    "string": "// variables\n\n",
+    "length": 14,
+    "referenced_from": [
+      "0x000D5210"
+    ]
+  },
+  {
+    "address": "0x0020C298",
+    "string": "xvs.1.1\n",
+    "length": 8,
+    "referenced_from": [
+      "0x000D51E9",
+      "0x000D5478"
+    ]
+  },
+  {
+    "address": "0x0020C2A4",
+    "string": "%s (%d) : %s\n",
+    "length": 13,
+    "referenced_from": [
+      "0x000D46CA",
+      "0x000D4AEF"
+    ]
+  },
+  {
+    "address": "0x0020C2B4",
+    "string": "Line",
+    "length": 4,
+    "referenced_from": [
+      "0x000D46C5",
+      "0x000D4AEA"
+    ]
+  },
+  {
+    "address": "0x0020C2BC",
+    "string": "not a variable",
+    "length": 14,
+    "referenced_from": [
+      "0x000D46B8",
+      "0x000D4ADD"
+    ]
+  },
+  {
+    "address": "0x0020C2CC",
+    "string": "syntax error",
+    "length": 12,
+    "referenced_from": [
+      "0x000D466D",
+      "0x000D46AA",
+      "0x000D4ACF",
+      "0x001F1648",
+      "0x001F2828",
+      "0x001F2893",
+      "0x001F2926"
+    ]
+  },
+  {
+    "address": "0x0020C2DC",
+    "string": "there is an error in the definition of this bloc",
+    "length": 48,
+    "referenced_from": [
+      "0x000D46B1",
+      "0x000D4AD6"
+    ]
+  },
+  {
+    "address": "0x0020C314",
+    "string": "%s %s",
+    "length": 5,
+    "referenced_from": [
+      "0x000D47AC",
+      "0x000D58B0"
+    ]
+  },
+  {
+    "address": "0x0020C320",
+    "string": "pixelshader",
+    "length": 11,
+    "referenced_from": [
+      "0x000D4330",
+      "0x000D4968"
+    ]
+  },
+  {
+    "address": "0x0020C32C",
+    "string": "program",
+    "length": 7,
+    "referenced_from": [
+      "0x000D4312",
+      "0x000D4679"
+    ]
+  },
+  {
+    "address": "0x0020C334",
+    "string": "float",
+    "length": 5,
+    "referenced_from": [
+      "0x000D42EA",
+      "0x000D4875"
+    ]
+  },
+  {
+    "address": "0x0020C33C",
+    "string": "vector3",
+    "length": 7,
+    "referenced_from": [
+      "0x000D42D6",
+      "0x000D4857"
+    ]
+  },
+  {
+    "address": "0x0020C344",
+    "string": "vector2",
+    "length": 7,
+    "referenced_from": [
+      "0x000D42C2",
+      "0x000D4839"
+    ]
+  },
+  {
+    "address": "0x0020C34C",
+    "string": "vector",
+    "length": 6,
+    "referenced_from": [
+      "0x000D42AE",
+      "0x000D481B"
+    ]
+  },
+  {
+    "address": "0x0020C354",
+    "string": "matrix",
+    "length": 6,
+    "referenced_from": [
+      "0x000D429A",
+      "0x000D47FD"
+    ]
+  },
+  {
+    "address": "0x0020C35C",
+    "string": "matrix34",
+    "length": 8,
+    "referenced_from": [
+      "0x000D4286",
+      "0x000D47DC"
+    ]
+  },
+  {
+    "address": "0x0020C368",
+    "string": "matrix22",
+    "length": 8,
+    "referenced_from": [
+      "0x000D4272",
+      "0x000D47BB"
+    ]
+  },
+  {
+    "address": "0x0020C374",
+    "string": "variables",
+    "length": 9,
+    "referenced_from": [
+      "0x000D4250",
+      "0x000D463C"
+    ]
+  },
+  {
+    "address": "0x0020C380",
+    "string": "vVerticalFogParams",
+    "length": 18
+  },
+  {
+    "address": "0x0020C394",
+    "string": "av_FurParams",
+    "length": 12
+  },
+  {
+    "address": "0x0020C3A4",
+    "string": "av_VCModParams",
+    "length": 14
+  },
+  {
+    "address": "0x0020C3B4",
+    "string": "av_ShadowParams",
+    "length": 15
+  },
+  {
+    "address": "0x0020C3C4",
+    "string": "mReflViewProj",
+    "length": 13
+  },
+  {
+    "address": "0x0020C3D4",
+    "string": "vReflectionParams",
+    "length": 17
+  },
+  {
+    "address": "0x0020C3E8",
+    "string": "mTCModifier_3",
+    "length": 13
+  },
+  {
+    "address": "0x0020C3F8",
+    "string": "mTCModifier_2",
+    "length": 13
+  },
+  {
+    "address": "0x0020C408",
+    "string": "mTCModifier_1",
+    "length": 13
+  },
+  {
+    "address": "0x0020C418",
+    "string": "mTCModifier",
+    "length": 11
+  },
+  {
+    "address": "0x0020C424",
+    "string": "vLightAttenuation_3",
+    "length": 19
+  },
+  {
+    "address": "0x0020C438",
+    "string": "vLightAttenuation_2",
+    "length": 19
+  },
+  {
+    "address": "0x0020C44C",
+    "string": "vLightAttenuation_1",
+    "length": 19
+  },
+  {
+    "address": "0x0020C460",
+    "string": "vLightAttenuation",
+    "length": 17
+  },
+  {
+    "address": "0x0020C474",
+    "string": "vLightPos_3",
+    "length": 11
+  },
+  {
+    "address": "0x0020C480",
+    "string": "vLightPos_2",
+    "length": 11
+  },
+  {
+    "address": "0x0020C48C",
+    "string": "vLightPos_1",
+    "length": 11
+  },
+  {
+    "address": "0x0020C498",
+    "string": "vLightPos",
+    "length": 9
+  },
+  {
+    "address": "0x0020C4A4",
+    "string": "vLightSpecular_3",
+    "length": 16
+  },
+  {
+    "address": "0x0020C4B8",
+    "string": "vLightSpecular_2",
+    "length": 16
+  },
+  {
+    "address": "0x0020C4CC",
+    "string": "vLightSpecular_1",
+    "length": 16
+  },
+  {
+    "address": "0x0020C4E0",
+    "string": "vLightSpecular",
+    "length": 14
+  },
+  {
+    "address": "0x0020C4F0",
+    "string": "vLightNegDir_3",
+    "length": 14
+  },
+  {
+    "address": "0x0020C500",
+    "string": "vLightNegDir_2",
+    "length": 14
+  },
+  {
+    "address": "0x0020C510",
+    "string": "vLightNegDir_1",
+    "length": 14
+  },
+  {
+    "address": "0x0020C520",
+    "string": "vLightNegDir",
+    "length": 12
+  },
+  {
+    "address": "0x0020C530",
+    "string": "vLightDiffuse_3",
+    "length": 15
+  },
+  {
+    "address": "0x0020C540",
+    "string": "vLightDiffuse_2",
+    "length": 15
+  },
+  {
+    "address": "0x0020C550",
+    "string": "vLightDiffuse_1",
+    "length": 15
+  },
+  {
+    "address": "0x0020C560",
+    "string": "vLightDiffuse",
+    "length": 13
+  },
+  {
+    "address": "0x0020C570",
+    "string": "gf_Opacity",
+    "length": 10
+  },
+  {
+    "address": "0x0020C57C",
+    "string": "gv_NegEyeVectorAndShininess",
+    "length": 27
+  },
+  {
+    "address": "0x0020C598",
+    "string": "vMatAmbient",
+    "length": 11
+  },
+  {
+    "address": "0x0020C5A4",
+    "string": "vClipPlane",
+    "length": 10
+  },
+  {
+    "address": "0x0020C5B0",
+    "string": "vSkinningInfos",
+    "length": 14
+  },
+  {
+    "address": "0x0020C5C0",
+    "string": "am_BlendMat",
+    "length": 11
+  },
+  {
+    "address": "0x0020C5CC",
+    "string": "fMorphFactor",
+    "length": 12
+  },
+  {
+    "address": "0x0020C5DC",
+    "string": "vMorphFactor",
+    "length": 12
+  },
+  {
+    "address": "0x0020C5EC",
+    "string": "gv_GlobalConst",
+    "length": 14
+  },
+  {
+    "address": "0x0020C5FC",
+    "string": "gm_ViewProj",
+    "length": 11
+  },
+  {
+    "address": "0x0020C608",
+    "string": "gm_ViewMat",
+    "length": 10
+  },
+  {
+    "address": "0x0020C614",
+    "string": "gm_ModelMat",
+    "length": 11
+  },
+  {
+    "address": "0x0020C620",
+    "string": "shader compilation",
+    "length": 18,
+    "referenced_from": [
+      "0x000D6944"
+    ]
+  },
+  {
+    "address": "0x0020C634",
+    "string": "Level load %x (%.3f s)\n",
+    "length": 23,
+    "referenced_from": [
+      "0x000D80AF"
+    ]
+  },
+  {
+    "address": "0x0020C650",
+    "string": "[DYN_cl_Object::TargetUsingZ] Try to target banking using _pv_Sight(%f,%f,%f), _pv_Z(%f,%f,%f)\n",
+    "length": 95
+  },
+  {
+    "address": "0x0020C6B0",
+    "string": "The listener is hearing %d ambient emitters simultaneously. Output defaults may occur.\n",
+    "length": 87,
+    "referenced_from": [
+      "0x0010098D"
+    ]
+  },
+  {
+    "address": "0x0020C808",
+    "string": "Titleimage.xbx",
+    "length": 14,
+    "referenced_from": [
+      "0x00117149"
+    ]
+  },
+  {
+    "address": "0x0020C818",
+    "string": "SaveImage.xbx",
+    "length": 13,
+    "referenced_from": [
+      "0x0011709B",
+      "0x0011E61D"
+    ]
+  },
+  {
+    "address": "0x0020C82C",
+    "string": "TorkSave.xsv",
+    "length": 12,
+    "referenced_from": [
+      "0x00116800",
+      "0x001168FC",
+      "0x00116D19",
+      "0x0011E861"
+    ]
+  },
+  {
+    "address": "0x0020C840",
+    "string": "[Audio] Invalid file referenced by Pattern %d Variation %d in SoundBank %x\n",
+    "length": 75
+  },
+  {
+    "address": "0x0020C890",
+    "string": "[Audio] Missing file (file = %x) referenced by Pattern %d Variation %d in SoundBank %x\n",
+    "length": 87
+  },
+  {
+    "address": "0x0020C8F0",
+    "string": "ERROR: Invalid resource type in XGWriteSurfaceOrTextureToXPR\n",
+    "length": 61
+  },
+  {
+    "address": "0x0020D4ED",
+    "string": "\n!_2",
+    "length": 4
+  },
+  {
+    "address": "0x0020E1D3",
+    "string": "9Y>)F",
+    "length": 5
+  },
+  {
+    "address": "0x0020E253",
+    "string": "/33s?",
+    "length": 5
+  },
+  {
+    "address": "0x0020E304",
+    "string": "Program: ",
+    "length": 9,
+    "referenced_from": [
+      "0x00142C77"
+    ]
+  },
+  {
+    "address": "0x0020E318",
+    "string": "<program name unknown>",
+    "length": 22,
+    "referenced_from": [
+      "0x00142BCA"
+    ]
+  },
+  {
+    "address": "0x0020E330",
+    "string": "A buffer overrun has been detected which has corrupted the program's\ninternal state.  The program cannot safely continue execution and must\nnow be terminated.\n",
+    "length": 159,
+    "referenced_from": [
+      "0x00142BB7"
+    ]
+  },
+  {
+    "address": "0x0020E3D0",
+    "string": "Buffer overrun detected!",
+    "length": 24,
+    "referenced_from": [
+      "0x00142BB0"
+    ]
+  },
+  {
+    "address": "0x0020E3F0",
+    "string": "A security error of unknown cause has been detected which has\ncorrupted the program's internal state.  The program cannot safely\ncontinue execution and must now be terminated.\n",
+    "length": 176,
+    "referenced_from": [
+      "0x00142BA2"
+    ]
+  },
+  {
+    "address": "0x0020E4A4",
+    "string": "Unknown security failure detected!",
+    "length": 34,
+    "referenced_from": [
+      "0x00142B9B"
+    ]
+  },
+  {
+    "address": "0x0020E59C",
+    "string": "d:\\Tork\\exe\\ePOKBuild123-L23P36Final.pdb",
+    "length": 40
+  }
+]

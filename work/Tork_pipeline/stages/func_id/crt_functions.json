@@ -1,0 +1,52 @@
+[
+  {
+    "address": "0x000215D0",
+    "name": "_ftol",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x00022470",
+    "name": "strcpy",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x0012A2EC",
+    "name": "fmod",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x00134B20",
+    "name": "_allmul",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x00135000",
+    "name": "memmove",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x001354A0",
+    "name": "_alldiv",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x00140E74",
+    "name": "_ftol2",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x001415C0",
+    "name": "_aullshr",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x001416C0",
+    "name": "_allshr",
+    "confidence": 0.9
+  },
+  {
+    "address": "0x001B6A50",
+    "name": "strcmp",
+    "confidence": 0.9
+  }
+]

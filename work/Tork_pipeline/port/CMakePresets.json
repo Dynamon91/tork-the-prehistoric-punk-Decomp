@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-llvm-mingw",
+      "displayName": "Windows x64 (workspace-local LLVM-MinGW)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-mingw",
+      "environment": {
+        "PATH": "${sourceDir}/../../toolchain/llvm-mingw/llvm-mingw-20261202-ucrt-x86_64/bin;$penv{PATH}"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "${sourceDir}/../../toolchain/llvm-mingw/llvm-mingw-20261202-ucrt-x86_64/bin/clang.exe",
+        "CMAKE_CXX_COMPILER": "${sourceDir}/../../toolchain/llvm-mingw/llvm-mingw-20261202-ucrt-x86_64/bin/clang++.exe",
+        "CMAKE_MAKE_PROGRAM": "${sourceDir}/../../toolchain/ninja/ninja.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-llvm-mingw",
+      "configurePreset": "windows-llvm-mingw",
+      "environment": {
+        "PATH": "${sourceDir}/../../toolchain/llvm-mingw/llvm-mingw-20261202-ucrt-x86_64/bin;$penv{PATH}"
+      },
+      "jobs": 4
+    }
+  ]
+}

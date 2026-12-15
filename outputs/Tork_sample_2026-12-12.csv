@@ -1,0 +1,61 @@
+# sampling profile after 18s: 2408 samples at 250 Hz
+
+# thread guest main tid 3448: 2408 samples, 137 on-CPU, 0.2s CPU
+# leaf	samples	symbol	module
+leaf	2247	ZwDelayExecution	ntdll.dll
+leaf	121	tork_recomp.exe+0xcba713	tork_recomp.exe
+leaf	13	SleepEx	KERNELBASE.dll
+leaf	13	RtlActivateActivationContextUnsafeFast	ntdll.dll
+leaf	10	RtlDelayExecution	ntdll.dll
+leaf	3	RtlDeactivateActivationContextUnsafeFast	ntdll.dll
+leaf	1	SleepEx	KERNEL32.DLL
+# chain	samples	leaf	callers, nearest first
+chain	2247	ZwDelayExecution					
+chain	121	tork_recomp.exe+0x22ba					
+chain	13	RtlActivateActivationContextUnsafeFast					
+chain	13	SleepEx					
+chain	10	RtlDelayExecution					
+chain	3	RtlDeactivateActivationContextUnsafeFast					
+chain	1	SleepEx					
+# inclusive	samples	symbol	module
+incl	2247	ZwDelayExecution	ntdll.dll
+incl	121	tork_recomp.exe+0xcba713	tork_recomp.exe
+incl	13	SleepEx	KERNELBASE.dll
+incl	13	RtlActivateActivationContextUnsafeFast	ntdll.dll
+incl	10	RtlDelayExecution	ntdll.dll
+incl	3	RtlDeactivateActivationContextUnsafeFast	ntdll.dll
+incl	1	SleepEx	KERNEL32.DLL
+
+# thread nv2a ack tid 4748: 2408 samples, 2 on-CPU, 0.2s CPU
+# leaf	samples	symbol	module
+leaf	2404	NtWaitForSingleObject	ntdll.dll
+leaf	2	NtSetTimerEx	ntdll.dll
+leaf	1	WaitForSingleObjectEx	KERNELBASE.dll
+leaf	1	SetWaitableTimer	KERNELBASE.dll
+# chain	samples	leaf	callers, nearest first
+chain	2404	NtWaitForSingleObject					
+chain	2	NtSetTimerEx					
+chain	1	SetWaitableTimer					
+chain	1	WaitForSingleObjectEx					
+# inclusive	samples	symbol	module
+incl	2404	NtWaitForSingleObject	ntdll.dll
+incl	2	NtSetTimerEx	ntdll.dll
+incl	1	WaitForSingleObjectEx	KERNELBASE.dll
+incl	1	SetWaitableTimer	KERNELBASE.dll
+
+# thread xbox timer/vblank tid 18596: 2408 samples, 9 on-CPU, 0.1s CPU
+# leaf	samples	symbol	module
+leaf	2399	NtWaitForSingleObject	ntdll.dll
+leaf	4	NtProtectVirtualMemory	ntdll.dll
+leaf	4	tork_recomp.exe+0xcef34c	tork_recomp.exe
+leaf	1	strncpy	ntdll.dll
+# chain	samples	leaf	callers, nearest first
+chain	2399	NtWaitForSingleObject					
+chain	4	NtProtectVirtualMemory					
+chain	4	tork_recomp.exe+0xc75e47					
+chain	1	strncpy					
+# inclusive	samples	symbol	module
+incl	2399	NtWaitForSingleObject	ntdll.dll
+incl	4	NtProtectVirtualMemory	ntdll.dll
+incl	4	tork_recomp.exe+0xcef34c	tork_recomp.exe
+incl	1	strncpy	ntdll.dll

@@ -1,0 +1,448 @@
+# sampling profile after 525s: 15215 samples at 100 Hz
+
+# thread guest main tid 928: 15215 samples, 13611 on-CPU, 157.6s CPU
+# leaf	samples	symbol	module
+leaf	8506	tork_recomp.exe+0x3230b	tork_recomp.exe
+leaf	1995	NtWriteFile	ntdll.dll
+leaf	1373	ZwWaitForAlertByThreadId	ntdll.dll
+leaf	1201	memcpy	ucrtbase.dll
+leaf	628	amdxx64.dll+0x11dd20	amdxx64.dll
+leaf	198	strchr	ucrtbase.dll
+leaf	194	D3DKMTOpenResource	d3d11.dll
+leaf	158	RtlSizeHeap	ntdll.dll
+leaf	120	RtlFreeHeap	ntdll.dll
+leaf	111	NtWaitForSingleObject	ntdll.dll
+leaf	106	D3D11CoreCreateLayeredDevice	d3d11.dll
+leaf	81	RtlGetSuiteMask	ntdll.dll
+leaf	53	ZwDelayExecution	ntdll.dll
+leaf	49	ZwSetEvent	ntdll.dll
+leaf	44	ZwWaitForMultipleObjects	ntdll.dll
+leaf	42	fwrite	ucrtbase.dll
+leaf	40	NtGdiDdDDIPresent	win32u.dll
+leaf	29	memcmp	ucrtbase.dll
+leaf	26	RtlTryEnterCriticalSection	ntdll.dll
+leaf	22	o_memset	ucrtbase.dll
+leaf	21	NtCreateFile	ntdll.dll
+leaf	19	NtGdiDdDDISubmitCommand	win32u.dll
+leaf	13	RtlSleepConditionVariableCS	ntdll.dll
+leaf	12	D3DPerformance_GetStatus	d3d11.dll
+leaf	12	malloc_base	ucrtbase.dll
+leaf	11	RtlEnterCriticalSection	ntdll.dll
+leaf	11	RtlSetProcessPreferredUILanguages	ntdll.dll
+leaf	10	RtlQueryWnfStateDataWithExplicitScope	ntdll.dll
+leaf	8	RtlUpcaseUnicodeString	ntdll.dll
+leaf	8	NtGdiDdDDIWaitForSynchronizationObjectFromCpu	win32u.dll
+leaf	8	NtGdiDdDDISignalSynchronizationObjectFromGpu2	win32u.dll
+leaf	6	D3DPerformance_EndEvent	d3d11.dll
+leaf	5	GetTickCount	KERNEL32.DLL
+leaf	5	RtlLeaveCriticalSection	ntdll.dll
+leaf	5	RtlAllocateHeap	ntdll.dll
+leaf	4	free	ucrtbase.dll
+leaf	4	SetEvent	KERNELBASE.dll
+leaf	4	NtClose	ntdll.dll
+leaf	3	SbSelectProcedure	ntdll.dll
+leaf	3	towlower_l	ucrtbase.dll
+leaf	3	strnicmp	ucrtbase.dll
+leaf	3	?+0x7ffbe27bc0c0	?
+leaf	3	RtlFlsGetValue2	ntdll.dll
+leaf	3	NtAlertThreadByThreadId	ntdll.dll
+leaf	3	NtUserGetAsyncKeyState	win32u.dll
+leaf	2	GetProcessHeap	KERNELBASE.dll
+leaf	2	NtReleaseMutant	ntdll.dll
+leaf	2	NtNotifyPresentToCompositionSurface	win32u.dll
+leaf	2	sin	ucrtbase.dll
+leaf	2	dxgi.dll+0x7532	dxgi.dll
+leaf	2	NtGdiDdDDIGetDeviceState	win32u.dll
+leaf	2	fputs	ucrtbase.dll
+leaf	2	RtlGetCurrentServiceSessionId	ntdll.dll
+leaf	2	d3d11.dll+0x3362	d3d11.dll
+leaf	2	free_base	ucrtbase.dll
+leaf	2	RtlQueryPerformanceCounter	ntdll.dll
+leaf	2	D3DPerformance_SetMarker	d3d11.dll
+leaf	2	ExpInterlockedPopEntrySListResume	ntdll.dll
+leaf	2	RtlRunOnceExecuteOnce	ntdll.dll
+leaf	1	malloc	ucrtbase.dll
+leaf	1	GetSystemMetricsForDpi	USER32.dll
+leaf	1	GetCurrentThreadId	KERNEL32.DLL
+leaf	1	WaitForSingleObjectEx	KERNELBASE.dll
+leaf	1	PIXEndCapture	dxgi.dll
+leaf	1	RtlDeleteBoundaryDescriptor	ntdll.dll
+leaf	1	LoadCursorW	USER32.dll
+leaf	1	D3DKMTSetVidPnSourceOwner	d3d11.dll
+leaf	1	ExpInterlockedPopEntrySListEnd	ntdll.dll
+leaf	1	ABI_Get_ForegroundWindow	win32u.dll
+leaf	1	fflush_nolock	ucrtbase.dll
+leaf	1	D3D11CreateDevice	d3d11.dll
+leaf	1	ZwDuplicateObject	ntdll.dll
+leaf	1	expf	ucrtbase.dll
+leaf	1	GetTickCount64	KERNEL32.DLL
+leaf	1	mbsdup	ucrtbase.dll
+leaf	1	NtUserPeekMessage	win32u.dll
+leaf	1	Mtx_lock	msvcp_win.dll
+leaf	1	wfopen_s	ucrtbase.dll
+leaf	1	NtSetInformationThread	ntdll.dll
+leaf	1	WaitForMultipleObjects	KERNELBASE.dll
+leaf	1	MultiByteToWideChar	KERNELBASE.dll
+leaf	1	AreFileApisANSI	KERNELBASE.dll
+leaf	1	floor	ucrtbase.dll
+# chain	samples	leaf	callers, nearest first
+chain	8506	tork_recomp.exe+0xc7e5be					
+chain	1995	NtWriteFile					
+chain	1373	ZwWaitForAlertByThreadId					
+chain	1201	memcpy					
+chain	628	amdxx64.dll+0xbd982					
+chain	198	strchr					
+chain	194	D3DKMTOpenResource					
+chain	158	RtlSizeHeap					
+chain	120	RtlFreeHeap					
+chain	111	NtWaitForSingleObject					
+chain	106	D3D11CoreCreateLayeredDevice					
+chain	81	RtlGetSuiteMask					
+chain	53	ZwDelayExecution					
+chain	49	ZwSetEvent					
+chain	44	ZwWaitForMultipleObjects					
+chain	42	fwrite					
+chain	40	NtGdiDdDDIPresent					
+chain	29	memcmp					
+chain	26	RtlTryEnterCriticalSection					
+chain	22	o_memset					
+chain	21	NtCreateFile					
+chain	19	NtGdiDdDDISubmitCommand					
+chain	13	RtlSleepConditionVariableCS					
+chain	12	D3DPerformance_GetStatus					
+chain	12	malloc_base					
+chain	11	RtlEnterCriticalSection					
+chain	11	RtlSetProcessPreferredUILanguages					
+chain	10	RtlQueryWnfStateDataWithExplicitScope					
+chain	8	NtGdiDdDDIWaitForSynchronizationObjectFromCpu					
+chain	8	RtlUpcaseUnicodeString					
+chain	8	NtGdiDdDDISignalSynchronizationObjectFromGpu2					
+chain	6	D3DPerformance_EndEvent					
+chain	5	RtlAllocateHeap					
+chain	5	RtlLeaveCriticalSection					
+chain	5	GetTickCount					
+chain	4	SetEvent					
+chain	4	NtClose					
+chain	4	free					
+chain	3	NtAlertThreadByThreadId					
+chain	3	strnicmp					
+chain	3	towlower_l					
+chain	3	RtlFlsGetValue2					
+chain	3						
+chain	3	NtUserGetAsyncKeyState					
+chain	3	SbSelectProcedure					
+chain	2	NtNotifyPresentToCompositionSurface					
+chain	2	RtlRunOnceExecuteOnce					
+chain	2	NtReleaseMutant					
+chain	2	d3d11.dll+0x3362					
+chain	2	RtlGetCurrentServiceSessionId					
+chain	2	sin					
+chain	2	ExpInterlockedPopEntrySListResume					
+chain	2	RtlQueryPerformanceCounter					
+chain	2	fputs					
+chain	2	GetProcessHeap					
+chain	2	dxgi.dll+0x7532					
+chain	2	free_base					
+chain	2	NtGdiDdDDIGetDeviceState					
+chain	2	D3DPerformance_SetMarker					
+chain	1	PIXEndCapture					
+chain	1	NtUserPeekMessage					
+chain	1	LoadCursorW					
+chain	1	ExpInterlockedPopEntrySListEnd					
+chain	1	MultiByteToWideChar					
+chain	1	expf					
+chain	1	RtlDeleteBoundaryDescriptor					
+chain	1	WaitForSingleObjectEx					
+chain	1	WaitForMultipleObjects					
+chain	1	wfopen_s					
+chain	1	malloc					
+chain	1	D3D11CreateDevice					
+chain	1	mbsdup					
+chain	1	NtSetInformationThread					
+chain	1	GetCurrentThreadId					
+chain	1	GetSystemMetricsForDpi					
+chain	1	floor					
+chain	1	ABI_Get_ForegroundWindow					
+chain	1	fflush_nolock					
+chain	1	D3DKMTSetVidPnSourceOwner					
+chain	1	ZwDuplicateObject					
+chain	1	AreFileApisANSI					
+chain	1	GetTickCount64					
+chain	1	Mtx_lock					
+# inclusive	samples	symbol	module
+incl	8506	tork_recomp.exe+0x3230b	tork_recomp.exe
+incl	1995	NtWriteFile	ntdll.dll
+incl	1373	ZwWaitForAlertByThreadId	ntdll.dll
+incl	1201	memcpy	ucrtbase.dll
+incl	628	amdxx64.dll+0x11dd20	amdxx64.dll
+incl	198	strchr	ucrtbase.dll
+incl	194	D3DKMTOpenResource	d3d11.dll
+incl	158	RtlSizeHeap	ntdll.dll
+incl	120	RtlFreeHeap	ntdll.dll
+incl	111	NtWaitForSingleObject	ntdll.dll
+incl	106	D3D11CoreCreateLayeredDevice	d3d11.dll
+incl	81	RtlGetSuiteMask	ntdll.dll
+incl	53	ZwDelayExecution	ntdll.dll
+incl	49	ZwSetEvent	ntdll.dll
+incl	44	ZwWaitForMultipleObjects	ntdll.dll
+incl	42	fwrite	ucrtbase.dll
+incl	40	NtGdiDdDDIPresent	win32u.dll
+incl	29	memcmp	ucrtbase.dll
+incl	26	RtlTryEnterCriticalSection	ntdll.dll
+incl	22	o_memset	ucrtbase.dll
+incl	21	NtCreateFile	ntdll.dll
+incl	19	NtGdiDdDDISubmitCommand	win32u.dll
+incl	13	RtlSleepConditionVariableCS	ntdll.dll
+incl	12	D3DPerformance_GetStatus	d3d11.dll
+incl	12	malloc_base	ucrtbase.dll
+incl	11	RtlEnterCriticalSection	ntdll.dll
+incl	11	RtlSetProcessPreferredUILanguages	ntdll.dll
+incl	10	RtlQueryWnfStateDataWithExplicitScope	ntdll.dll
+incl	8	RtlUpcaseUnicodeString	ntdll.dll
+incl	8	NtGdiDdDDIWaitForSynchronizationObjectFromCpu	win32u.dll
+incl	8	NtGdiDdDDISignalSynchronizationObjectFromGpu2	win32u.dll
+incl	6	D3DPerformance_EndEvent	d3d11.dll
+incl	5	GetTickCount	KERNEL32.DLL
+incl	5	RtlLeaveCriticalSection	ntdll.dll
+incl	5	RtlAllocateHeap	ntdll.dll
+incl	4	free	ucrtbase.dll
+incl	4	SetEvent	KERNELBASE.dll
+incl	4	NtClose	ntdll.dll
+incl	3	SbSelectProcedure	ntdll.dll
+incl	3	towlower_l	ucrtbase.dll
+incl	3	strnicmp	ucrtbase.dll
+incl	3	?+0x7ffbe27bc0c0	?
+incl	3	RtlFlsGetValue2	ntdll.dll
+incl	3	NtAlertThreadByThreadId	ntdll.dll
+incl	3	NtUserGetAsyncKeyState	win32u.dll
+incl	2	GetProcessHeap	KERNELBASE.dll
+incl	2	NtReleaseMutant	ntdll.dll
+incl	2	NtNotifyPresentToCompositionSurface	win32u.dll
+incl	2	sin	ucrtbase.dll
+incl	2	dxgi.dll+0x7532	dxgi.dll
+incl	2	NtGdiDdDDIGetDeviceState	win32u.dll
+incl	2	fputs	ucrtbase.dll
+incl	2	RtlGetCurrentServiceSessionId	ntdll.dll
+incl	2	d3d11.dll+0x3362	d3d11.dll
+incl	2	free_base	ucrtbase.dll
+incl	2	RtlQueryPerformanceCounter	ntdll.dll
+incl	2	D3DPerformance_SetMarker	d3d11.dll
+incl	2	ExpInterlockedPopEntrySListResume	ntdll.dll
+incl	2	RtlRunOnceExecuteOnce	ntdll.dll
+incl	1	malloc	ucrtbase.dll
+incl	1	GetSystemMetricsForDpi	USER32.dll
+incl	1	GetCurrentThreadId	KERNEL32.DLL
+incl	1	WaitForSingleObjectEx	KERNELBASE.dll
+incl	1	PIXEndCapture	dxgi.dll
+incl	1	RtlDeleteBoundaryDescriptor	ntdll.dll
+incl	1	LoadCursorW	USER32.dll
+incl	1	D3DKMTSetVidPnSourceOwner	d3d11.dll
+incl	1	ExpInterlockedPopEntrySListEnd	ntdll.dll
+incl	1	ABI_Get_ForegroundWindow	win32u.dll
+incl	1	fflush_nolock	ucrtbase.dll
+incl	1	D3D11CreateDevice	d3d11.dll
+incl	1	ZwDuplicateObject	ntdll.dll
+incl	1	expf	ucrtbase.dll
+incl	1	GetTickCount64	KERNEL32.DLL
+incl	1	mbsdup	ucrtbase.dll
+incl	1	NtUserPeekMessage	win32u.dll
+incl	1	Mtx_lock	msvcp_win.dll
+incl	1	wfopen_s	ucrtbase.dll
+incl	1	NtSetInformationThread	ntdll.dll
+incl	1	WaitForMultipleObjects	KERNELBASE.dll
+incl	1	MultiByteToWideChar	KERNELBASE.dll
+incl	1	AreFileApisANSI	KERNELBASE.dll
+incl	1	floor	ucrtbase.dll
+
+# thread nv2a ack tid 16864: 15215 samples, 2086 on-CPU, 62.4s CPU
+# leaf	samples	symbol	module
+leaf	9782	NtWaitForSingleObject	ntdll.dll
+leaf	2964	ZwDelayExecution	ntdll.dll
+leaf	1186	tork_recomp.exe+0xcb6917	tork_recomp.exe
+leaf	727	RtlQueryPerformanceCounter	ntdll.dll
+leaf	272	RtlDelayExecution	ntdll.dll
+leaf	130	GetTickCount	KERNEL32.DLL
+leaf	77	SleepEx	KERNELBASE.dll
+leaf	33	Sleep	KERNELBASE.dll
+leaf	27	QueryPerformanceCounter	KERNEL32.DLL
+leaf	16	NtSetTimerEx	ntdll.dll
+leaf	1	WaitForSingleObjectEx	KERNELBASE.dll
+# chain	samples	leaf	callers, nearest first
+chain	9782	NtWaitForSingleObject					
+chain	2964	ZwDelayExecution					
+chain	1186	tork_recomp.exe+0xcb6911					
+chain	727	RtlQueryPerformanceCounter					
+chain	272	RtlDelayExecution					
+chain	130	GetTickCount					
+chain	77	SleepEx					
+chain	33	Sleep					
+chain	27	QueryPerformanceCounter					
+chain	16	NtSetTimerEx					
+chain	1	WaitForSingleObjectEx					
+# inclusive	samples	symbol	module
+incl	9782	NtWaitForSingleObject	ntdll.dll
+incl	2964	ZwDelayExecution	ntdll.dll
+incl	1186	tork_recomp.exe+0xcb6917	tork_recomp.exe
+incl	727	RtlQueryPerformanceCounter	ntdll.dll
+incl	272	RtlDelayExecution	ntdll.dll
+incl	130	GetTickCount	KERNEL32.DLL
+incl	77	SleepEx	KERNELBASE.dll
+incl	33	Sleep	KERNELBASE.dll
+incl	27	QueryPerformanceCounter	KERNEL32.DLL
+incl	16	NtSetTimerEx	ntdll.dll
+incl	1	WaitForSingleObjectEx	KERNELBASE.dll
+
+# thread thread 9568 tid 9568: 15215 samples, 61 on-CPU, 2.5s CPU
+# leaf	samples	symbol	module
+leaf	15069	ZwWaitForMultipleObjects	ntdll.dll
+leaf	84	NtWaitForSingleObject	ntdll.dll
+leaf	36	ZwReleaseSemaphore	ntdll.dll
+leaf	12	AUDIOSES.DLL+0x9658e	AUDIOSES.DLL
+leaf	6	XAudio2_9.dll+0x7eba	XAudio2_9.dll
+leaf	3	XAudio2Create	XAudio2_9.dll
+leaf	2	RtlEnterCriticalSection	ntdll.dll
+leaf	2	NtClearEvent	ntdll.dll
+leaf	1	WaitForSingleObjectEx	KERNELBASE.dll
+# chain	samples	leaf	callers, nearest first
+chain	15069	ZwWaitForMultipleObjects					
+chain	84	NtWaitForSingleObject					
+chain	36	ZwReleaseSemaphore					
+chain	12	AUDIOSES.DLL+0x9658e					
+chain	6	XAudio2_9.dll+0x7f32					
+chain	3	XAudio2Create					
+chain	2	RtlEnterCriticalSection					
+chain	2	NtClearEvent					
+chain	1	WaitForSingleObjectEx					
+# inclusive	samples	symbol	module
+incl	15069	ZwWaitForMultipleObjects	ntdll.dll
+incl	84	NtWaitForSingleObject	ntdll.dll
+incl	36	ZwReleaseSemaphore	ntdll.dll
+incl	12	AUDIOSES.DLL+0x9658e	AUDIOSES.DLL
+incl	6	XAudio2_9.dll+0x7eba	XAudio2_9.dll
+incl	3	XAudio2Create	XAudio2_9.dll
+incl	2	RtlEnterCriticalSection	ntdll.dll
+incl	2	NtClearEvent	ntdll.dll
+incl	1	WaitForSingleObjectEx	KERNELBASE.dll
+
+# thread thread 12768 tid 12768: 15215 samples, 33 on-CPU, 1.2s CPU
+# leaf	samples	symbol	module
+leaf	15172	ZwWaitForAlertByThreadId	ntdll.dll
+leaf	22	tork_recomp.exe+0xc78964	tork_recomp.exe
+leaf	9	RtlSleepConditionVariableCS	ntdll.dll
+leaf	3	XAudio2_9.dll+0xfe61	XAudio2_9.dll
+leaf	2	RtlQueryPerformanceCounter	ntdll.dll
+leaf	1	RtlNtStatusToDosError	ntdll.dll
+leaf	1	RtlSleepConditionVariableSRW	ntdll.dll
+leaf	1	RtlEnterCriticalSection	ntdll.dll
+leaf	1	o_memset	ucrtbase.dll
+leaf	1	QueryPerformanceFrequency	KERNEL32.DLL
+leaf	1	InitOnceBeginInitialize	KERNELBASE.dll
+leaf	1	memcpy	ucrtbase.dll
+# chain	samples	leaf	callers, nearest first
+chain	15172	ZwWaitForAlertByThreadId					
+chain	22	tork_recomp.exe+0xc77b25					
+chain	9	RtlSleepConditionVariableCS					
+chain	3	XAudio2_9.dll+0xfe61					
+chain	2	RtlQueryPerformanceCounter					
+chain	1	o_memset					
+chain	1	RtlEnterCriticalSection					
+chain	1	RtlSleepConditionVariableSRW					
+chain	1	InitOnceBeginInitialize					
+chain	1	memcpy					
+chain	1	RtlNtStatusToDosError					
+chain	1	QueryPerformanceFrequency					
+# inclusive	samples	symbol	module
+incl	15172	ZwWaitForAlertByThreadId	ntdll.dll
+incl	22	tork_recomp.exe+0xc78964	tork_recomp.exe
+incl	9	RtlSleepConditionVariableCS	ntdll.dll
+incl	3	XAudio2_9.dll+0xfe61	XAudio2_9.dll
+incl	2	RtlQueryPerformanceCounter	ntdll.dll
+incl	1	RtlNtStatusToDosError	ntdll.dll
+incl	1	RtlSleepConditionVariableSRW	ntdll.dll
+incl	1	RtlEnterCriticalSection	ntdll.dll
+incl	1	o_memset	ucrtbase.dll
+incl	1	QueryPerformanceFrequency	KERNEL32.DLL
+incl	1	InitOnceBeginInitialize	KERNELBASE.dll
+incl	1	memcpy	ucrtbase.dll
+
+# thread xbox timer/vblank tid 3024: 15215 samples, 59 on-CPU, 0.8s CPU
+# leaf	samples	symbol	module
+leaf	15147	NtWaitForSingleObject	ntdll.dll
+leaf	27	NtWriteFile	ntdll.dll
+leaf	12	tork_recomp.exe+0xc76be3	tork_recomp.exe
+leaf	10	NtProtectVirtualMemory	ntdll.dll
+leaf	6	ZwWaitForAlertByThreadId	ntdll.dll
+leaf	3	NtSetTimerEx	ntdll.dll
+leaf	3	WaitForSingleObjectEx	KERNELBASE.dll
+leaf	2	KiUserExceptionDispatcher	ntdll.dll
+leaf	1	RtlSetLastWin32Error	ntdll.dll
+leaf	1	RtlRunOnceExecuteOnce	ntdll.dll
+leaf	1	RtlAcquireSRWLockExclusive	ntdll.dll
+leaf	1	SetEvent	KERNELBASE.dll
+leaf	1	ZwSetEvent	ntdll.dll
+# chain	samples	leaf	callers, nearest first
+chain	15147	NtWaitForSingleObject					
+chain	27	NtWriteFile					
+chain	12	tork_recomp.exe+0xcd05a6					
+chain	10	NtProtectVirtualMemory					
+chain	6	ZwWaitForAlertByThreadId					
+chain	3	WaitForSingleObjectEx					
+chain	3	NtSetTimerEx					
+chain	2	KiUserExceptionDispatcher					
+chain	1	SetEvent					
+chain	1	RtlAcquireSRWLockExclusive					
+chain	1	RtlSetLastWin32Error					
+chain	1	ZwSetEvent					
+chain	1	RtlRunOnceExecuteOnce					
+# inclusive	samples	symbol	module
+incl	15147	NtWaitForSingleObject	ntdll.dll
+incl	27	NtWriteFile	ntdll.dll
+incl	12	tork_recomp.exe+0xc76be3	tork_recomp.exe
+incl	10	NtProtectVirtualMemory	ntdll.dll
+incl	6	ZwWaitForAlertByThreadId	ntdll.dll
+incl	3	NtSetTimerEx	ntdll.dll
+incl	3	WaitForSingleObjectEx	KERNELBASE.dll
+incl	2	KiUserExceptionDispatcher	ntdll.dll
+incl	1	RtlSetLastWin32Error	ntdll.dll
+incl	1	RtlRunOnceExecuteOnce	ntdll.dll
+incl	1	RtlAcquireSRWLockExclusive	ntdll.dll
+incl	1	SetEvent	KERNELBASE.dll
+incl	1	ZwSetEvent	ntdll.dll
+
+# thread DeviceHotplugThread tid 10388: 15215 samples, 0 on-CPU, 0.1s CPU
+# leaf	samples	symbol	module
+leaf	15215	NtWaitForSingleObject	ntdll.dll
+# inclusive	samples	symbol	module
+incl	15215	NtWaitForSingleObject	ntdll.dll
+
+# thread SDL_joystick tid 16996: 15215 samples, 0 on-CPU, 0.3s CPU
+# leaf	samples	symbol	module
+leaf	15215	NtUserGetMessage	win32u.dll
+# inclusive	samples	symbol	module
+incl	15215	NtUserGetMessage	win32u.dll
+
+# thread guest worker tid 7816: 15215 samples, 20 on-CPU, 0.3s CPU
+# leaf	samples	symbol	module
+leaf	15195	NtWaitForSingleObject	ntdll.dll
+leaf	8	NtWriteFile	ntdll.dll
+leaf	6	NtReadFile	ntdll.dll
+leaf	2	strchr	ucrtbase.dll
+leaf	2	tork_recomp.exe+0xcbdae3	tork_recomp.exe
+leaf	1	NtQueryInformationFile	ntdll.dll
+leaf	1	NtSetInformationFile	ntdll.dll
+# chain	samples	leaf	callers, nearest first
+chain	15195	NtWaitForSingleObject					
+chain	8	NtWriteFile					
+chain	6	NtReadFile					
+chain	2	strchr					
+chain	2	tork_recomp.exe+0xcbdad4					
+chain	1	NtQueryInformationFile					
+chain	1	NtSetInformationFile					
+# inclusive	samples	symbol	module
+incl	15195	NtWaitForSingleObject	ntdll.dll
+incl	8	NtWriteFile	ntdll.dll
+incl	6	NtReadFile	ntdll.dll
+incl	2	strchr	ucrtbase.dll
+incl	2	tork_recomp.exe+0xcbdae3	tork_recomp.exe
+incl	1	NtQueryInformationFile	ntdll.dll
+incl	1	NtSetInformationFile	ntdll.dll

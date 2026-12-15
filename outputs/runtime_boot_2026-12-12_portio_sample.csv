@@ -1,0 +1,108 @@
+# sampling profile after 32s: 3047 samples at 250 Hz
+
+# thread guest main tid 18880: 3047 samples, 588 on-CPU, 2.2s CPU
+# leaf	samples	symbol	module
+leaf	2445	ZwDelayExecution	ntdll.dll
+leaf	472	NtWriteFile	ntdll.dll
+leaf	90	tork_recomp.exe+0x4a78	tork_recomp.exe
+leaf	8	RtlActivateActivationContextUnsafeFast	ntdll.dll
+leaf	7	SleepEx	KERNELBASE.dll
+leaf	6	ZwQueryAttributesFile	ntdll.dll
+leaf	6	NtCreateFile	ntdll.dll
+leaf	4	RtlDelayExecution	ntdll.dll
+leaf	3	SleepEx	KERNEL32.DLL
+leaf	3	RtlDeactivateActivationContextUnsafeFast	ntdll.dll
+leaf	1	NtQueryInformationFile	ntdll.dll
+leaf	1	NtGetTickCount	ntdll.dll
+leaf	1	NtReadFile	ntdll.dll
+# chain	samples	leaf	callers, nearest first
+chain	2445	ZwDelayExecution					
+chain	472	NtWriteFile					
+chain	90	tork_recomp.exe+0xc71568					
+chain	8	RtlActivateActivationContextUnsafeFast					
+chain	7	SleepEx					
+chain	6	ZwQueryAttributesFile					
+chain	6	NtCreateFile					
+chain	4	RtlDelayExecution					
+chain	3	SleepEx					
+chain	3	RtlDeactivateActivationContextUnsafeFast					
+chain	1	NtReadFile					
+chain	1	NtQueryInformationFile					
+chain	1	NtGetTickCount					
+# inclusive	samples	symbol	module
+incl	2445	ZwDelayExecution	ntdll.dll
+incl	472	NtWriteFile	ntdll.dll
+incl	90	tork_recomp.exe+0x4a78	tork_recomp.exe
+incl	8	RtlActivateActivationContextUnsafeFast	ntdll.dll
+incl	7	SleepEx	KERNELBASE.dll
+incl	6	ZwQueryAttributesFile	ntdll.dll
+incl	6	NtCreateFile	ntdll.dll
+incl	4	RtlDelayExecution	ntdll.dll
+incl	3	SleepEx	KERNEL32.DLL
+incl	3	RtlDeactivateActivationContextUnsafeFast	ntdll.dll
+incl	1	NtQueryInformationFile	ntdll.dll
+incl	1	NtGetTickCount	ntdll.dll
+incl	1	NtReadFile	ntdll.dll
+
+# thread nv2a ack tid 21104: 3047 samples, 10 on-CPU, 0.4s CPU
+# leaf	samples	symbol	module
+leaf	3037	NtWaitForSingleObject	ntdll.dll
+leaf	9	NtSetTimerEx	ntdll.dll
+leaf	1	tork_recomp.exe+0xcb5148	tork_recomp.exe
+# chain	samples	leaf	callers, nearest first
+chain	3037	NtWaitForSingleObject					
+chain	9	NtSetTimerEx					
+chain	1	tork_recomp.exe+0xcb5148					
+# inclusive	samples	symbol	module
+incl	3037	NtWaitForSingleObject	ntdll.dll
+incl	9	NtSetTimerEx	ntdll.dll
+incl	1	tork_recomp.exe+0xcb5148	tork_recomp.exe
+
+# thread thread 19928 tid 19928: 3047 samples, 9 on-CPU, 0.6s CPU
+# leaf	samples	symbol	module
+leaf	3019	ZwWaitForMultipleObjects	ntdll.dll
+leaf	19	NtWaitForSingleObject	ntdll.dll
+leaf	7	ZwReleaseSemaphore	ntdll.dll
+leaf	1	NtClearEvent	ntdll.dll
+leaf	1	XAudio2_9.dll+0x8894	XAudio2_9.dll
+# chain	samples	leaf	callers, nearest first
+chain	3019	ZwWaitForMultipleObjects					
+chain	19	NtWaitForSingleObject					
+chain	7	ZwReleaseSemaphore					
+chain	1	NtClearEvent					
+chain	1	XAudio2_9.dll+0x8894					
+# inclusive	samples	symbol	module
+incl	3019	ZwWaitForMultipleObjects	ntdll.dll
+incl	19	NtWaitForSingleObject	ntdll.dll
+incl	7	ZwReleaseSemaphore	ntdll.dll
+incl	1	NtClearEvent	ntdll.dll
+incl	1	XAudio2_9.dll+0x8894	XAudio2_9.dll
+
+# thread xbox timer/vblank tid 11212: 3047 samples, 15 on-CPU, 0.2s CPU
+# leaf	samples	symbol	module
+leaf	3032	NtWaitForSingleObject	ntdll.dll
+leaf	6	tork_recomp.exe+0xcb0532	tork_recomp.exe
+leaf	5	NtProtectVirtualMemory	ntdll.dll
+leaf	2	NtSetTimerEx	ntdll.dll
+leaf	1	RtlLeaveCriticalSection	ntdll.dll
+leaf	1	KiUserExceptionDispatcher	ntdll.dll
+# chain	samples	leaf	callers, nearest first
+chain	3032	NtWaitForSingleObject					
+chain	6	tork_recomp.exe+0xc73f50					
+chain	5	NtProtectVirtualMemory					
+chain	2	NtSetTimerEx					
+chain	1	RtlLeaveCriticalSection					
+chain	1	KiUserExceptionDispatcher					
+# inclusive	samples	symbol	module
+incl	3032	NtWaitForSingleObject	ntdll.dll
+incl	6	tork_recomp.exe+0xcb0532	tork_recomp.exe
+incl	5	NtProtectVirtualMemory	ntdll.dll
+incl	2	NtSetTimerEx	ntdll.dll
+incl	1	RtlLeaveCriticalSection	ntdll.dll
+incl	1	KiUserExceptionDispatcher	ntdll.dll
+
+# thread DeviceHotplugThread tid 10924: 3047 samples, 0 on-CPU, 0.0s CPU
+# leaf	samples	symbol	module
+leaf	3047	NtWaitForSingleObject	ntdll.dll
+# inclusive	samples	symbol	module
+incl	3047	NtWaitForSingleObject	ntdll.dll

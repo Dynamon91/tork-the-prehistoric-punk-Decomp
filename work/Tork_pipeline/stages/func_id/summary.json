@@ -1,0 +1,41 @@
+{
+  "total_functions": 13312,
+  "classification": {
+    "renderware": 0,
+    "crt": 10,
+    "data_init": 0,
+    "game_classified": 3832,
+    "vtable_methods": 363,
+    "unknown": 9470
+  },
+  "percentages": {
+    "renderware": 0.0,
+    "crt": 0.1,
+    "data_init": 0.0,
+    "game_classified": 28.8,
+    "unknown": 71.1
+  },
+  "by_category": {
+    "crt": 10,
+    "game_audio": 642,
+    "game_debug": 2,
+    "game_input": 164,
+    "game_io": 19,
+    "game_network": 1,
+    "game_render": 1303,
+    "game_video": 41,
+    "game_vtable": 1660,
+    "unknown": 9470
+  },
+  "by_method": {
+    "crt_signature": 10,
+    "none": 9470,
+    "string_keyword": 27,
+    "vtable_ctor": 106,
+    "vtable_scan": 257,
+    "vtable_thunk": 1297,
+    "xdk_caller": 2145
+  },
+  "rw_modules": {},
+  "rw_module_count": 0
+}

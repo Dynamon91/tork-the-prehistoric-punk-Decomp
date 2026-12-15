@@ -1,0 +1,77 @@
+00049600  <none>        PUSH ESI
+00049601  <none>        MOV ESI,dword ptr [0x0022d4c0]
+00049607  <none>        CMP byte ptr [ESI],0x0
+0004960a  <none>        JZ 0x00049632
+0004960c  <none>        MOV EAX,dword ptr [ESI + 0x4]
+0004960f  <none>        PUSH EBX
+00049610  <none>        MOV EBX,dword ptr [ESP + 0xc]
+00049614  <none>        CALL 0x0005aba0
+00049619  <none>        CMP EAX,-0x1
+0004961c  <none>        POP EBX
+0004961d  <none>        JZ 0x00049632
+0004961f  <none>        SHR EAX,0x17
+00049622  <none>        SHL EAX,0x4
+00049625  <none>        CMP dword ptr [EAX + ESI*0x1 + 0x180c],-0x1
+0004962d  <none>        SETZ AL
+00049630  <none>        POP ESI
+00049631  <none>        RET
+00049632  <none>        XOR AL,AL
+00049634  <none>        POP ESI
+00049635  <none>        RET
+00049640  <none>        PUSH EBX
+00049641  <none>        MOV EBX,dword ptr [0x0022d4c0]
+00049647  <none>        CALL 0x00048640
+0004964c  <none>        POP EBX
+0004964d  <none>        RET
+00049650  00049650      MOV EAX,[0x0022d4c0]
+00049655  00049650      MOV AL,byte ptr [EAX + 0x2840]
+0004965b  00049650      RET
+00049660  <none>        MOV EAX,[0x0022ddcc]
+00049665  <none>        FLD float ptr [0x00225f6c]
+0004966b  <none>        MOV CL,byte ptr [ESP + 0x4]
+0004966f  <none>        FADD float ptr [ESP + 0x10]
+00049673  <none>        MOV EDX,dword ptr [ESP + 0x8]
+00049677  <none>        MOV byte ptr [EAX + 0x776],CL
+0004967d  <none>        MOV ECX,dword ptr [ESP + 0xc]
+00049681  <none>        FSTP float ptr [EAX + 0x780]
+00049687  <none>        MOV dword ptr [EAX + 0x778],EDX
+0004968d  <none>        MOV EDX,dword ptr [ESP + 0x14]
+00049691  <none>        MOV dword ptr [EAX + 0x77c],ECX
+00049697  <none>        XOR ECX,ECX
+00049699  <none>        MOV dword ptr [EAX + 0x78c],EDX
+0004969f  <none>        MOV dword ptr [EAX + 0x790],ECX
+000496a5  <none>        MOV dword ptr [EAX + 0x784],ECX
+000496ab  <none>        MOV dword ptr [EAX + 0x788],ECX
+000496b1  <none>        RET
+000496c0  <none>        MOV EAX,[0x0022d4c0]
+000496c5  <none>        CALL 0x0005c8b0
+000496ca  <none>        TEST AL,AL
+000496cc  <none>        JZ 0x000496d8
+000496ce  <none>        PUSH 0xfa
+000496d3  <none>        CALL 0x0012ec0e
+000496d8  <none>        RET
+000496e0  000496e0      SUB ESP,0x8
+000496e3  000496e0      PUSH 0x0
+000496e5  000496e0      PUSH 0x0
+000496e7  000496e0      LEA EAX,[ESP + 0x8]
+000496eb  000496e0      PUSH EAX
+000496ec  000496e0      PUSH 0x20882c
+000496f1  000496e0      CALL 0x0012ed27
+000496f6  000496e0      MOV EAX,dword ptr [ESP + 0x4]
+000496fa  000496e0      TEST EAX,EAX
+000496fc  000496e0      JNZ 0x00049705
+000496fe  000496e0      MOV EAX,dword ptr [ESP]
+00049701  000496e0      ADD ESP,0x8
+00049704  000496e0      RET
+00049705  000496e0      OR EAX,0xffffffff
+00049708  000496e0      ADD ESP,0x8
+0004970b  000496e0      RET
+00049710  <none>        MOV EAX,[0x0022d4c0]
+00049715  <none>        MOV DL,byte ptr [EAX]
+00049717  <none>        XOR ECX,ECX
+00049719  <none>        CMP DL,CL
+0004971b  <none>        JZ 0x0004972b
+0004971d  <none>        ADD EAX,0x2808
+
+References to 0x00049650:
+From: 0001657c To: 00049650 Type: DATA Op: 1 ANALYSIS in 00012240

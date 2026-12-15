@@ -1,0 +1,9 @@
+{
+  "total": 12174,
+  "translated": 12174,
+  "failed": 0,
+  "total_lines": 1435005,
+  "total_insns": 663922,
+  "output_file": "work\\Tork_pipeline\\stages\\recomp_streamfix\\recompiled.c",
+  "output_size": 63163989
+}

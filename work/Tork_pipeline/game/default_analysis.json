@@ -1,0 +1,987 @@
+{
+  "title": "Tork",
+  "title_id": "0x55530040",
+  "type": "retail",
+  "build_date": "2004-09-06 09:55:14 UTC",
+  "xdk_version": 5849,
+  "build_path": "d:\\Tork\\exe\\ePOKBuild123-L23P36Final.exe",
+  "base_address": "0x00010000",
+  "image_size": 3179232,
+  "entry_point": "0x0012A9C5",
+  "kernel_thunk_addr": "0x00206020",
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_addr": "0x00011000",
+      "virtual_size": 1259240,
+      "raw_addr": "0x00001000",
+      "raw_size": 1259240,
+      "flags": "PRE, X, HRO",
+      "writable": false,
+      "executable": true
+    },
+    {
+      "name": "D3DX",
+      "virtual_addr": "0x00144700",
+      "virtual_size": 129640,
+      "raw_addr": "0x00135000",
+      "raw_size": 129632,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "DSOUND",
+      "virtual_addr": "0x00164180",
+      "virtual_size": 156524,
+      "raw_addr": "0x00155000",
+      "raw_size": 155900,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "XMV",
+      "virtual_addr": "0x0018A500",
+      "virtual_size": 164556,
+      "raw_addr": "0x0017C000",
+      "raw_size": 164540,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "D3D",
+      "virtual_addr": "0x001B27E0",
+      "virtual_size": 160380,
+      "raw_addr": "0x001A5000",
+      "raw_size": 145264,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "XGRPH",
+      "virtual_addr": "0x001D9A60",
+      "virtual_size": 149124,
+      "raw_addr": "0x001C9000",
+      "raw_size": 149112,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "XPP",
+      "virtual_addr": "0x001FE100",
+      "virtual_size": 32540,
+      "raw_addr": "0x001EE000",
+      "raw_size": 32540,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": ".rdata",
+      "virtual_addr": "0x00206020",
+      "virtual_size": 37548,
+      "raw_addr": "0x001F6000",
+      "raw_size": 37532,
+      "flags": "PRE, X",
+      "writable": false,
+      "executable": true
+    },
+    {
+      "name": ".data",
+      "virtual_addr": "0x0020F2E0",
+      "virtual_size": 214604,
+      "raw_addr": "0x00200000",
+      "raw_size": 94768,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "DOLBY",
+      "virtual_addr": "0x00243940",
+      "virtual_size": 29056,
+      "raw_addr": "0x00218000",
+      "raw_size": 29036,
+      "flags": "PRE, X",
+      "writable": false,
+      "executable": true
+    },
+    {
+      "name": "SHA_SECT",
+      "virtual_addr": "0x0024AAC0",
+      "virtual_size": 823452,
+      "raw_addr": "0x00220000",
+      "raw_size": 823452,
+      "flags": "W, PRE, X",
+      "writable": true,
+      "executable": true
+    },
+    {
+      "name": "$$XTIMAGE",
+      "virtual_addr": "0x00313B60",
+      "virtual_size": 10240,
+      "raw_addr": "0x002EA000",
+      "raw_size": 10240,
+      "flags": "INS, TRO",
+      "writable": false,
+      "executable": false
+    },
+    {
+      "name": "$$XSIMAGE",
+      "virtual_addr": "0x00316360",
+      "virtual_size": 4096,
+      "raw_addr": "0x002ED000",
+      "raw_size": 4096,
+      "flags": "INS, HRO, TRO",
+      "writable": false,
+      "executable": false
+    },
+    {
+      "name": ".XTLID",
+      "virtual_addr": "0x00317360",
+      "virtual_size": 3952,
+      "raw_addr": "0x002EE000",
+      "raw_size": 3952,
+      "flags": "INS, HRO, TRO",
+      "writable": false,
+      "executable": false
+    }
+  ],
+  "libraries": [
+    {
+      "name": "XAPILIB",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "XBOXKRNL",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "LIBCMT",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "D3DX8",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "DSOUND",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "XMV",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "D3D8LTCG",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    },
+    {
+      "name": "XGRAPHCL",
+      "version": "1.0.5849",
+      "flags": "0x4001"
+    }
+  ],
+  "kernel_imports": [
+    {
+      "ordinal": 277,
+      "name": "RtlEnterCriticalSection",
+      "thunk_addr": "0x00206020"
+    },
+    {
+      "ordinal": 294,
+      "name": "RtlLeaveCriticalSection",
+      "thunk_addr": "0x00206024"
+    },
+    {
+      "ordinal": 180,
+      "name": "MmQueryAllocationSize",
+      "thunk_addr": "0x00206028"
+    },
+    {
+      "ordinal": 178,
+      "name": "MmPersistContiguousMemory",
+      "thunk_addr": "0x0020602C"
+    },
+    {
+      "ordinal": 129,
+      "name": "KeRaiseIrqlToDpcLevel",
+      "thunk_addr": "0x00206030"
+    },
+    {
+      "ordinal": 171,
+      "name": "MmFreeContiguousMemory",
+      "thunk_addr": "0x00206034"
+    },
+    {
+      "ordinal": 166,
+      "name": "MmAllocateContiguousMemoryEx",
+      "thunk_addr": "0x00206038"
+    },
+    {
+      "ordinal": 1,
+      "name": "AvGetSavedDataAddress",
+      "thunk_addr": "0x0020603C"
+    },
+    {
+      "ordinal": 159,
+      "name": "KeWaitForSingleObject",
+      "thunk_addr": "0x00206040"
+    },
+    {
+      "ordinal": 2,
+      "name": "AvSendTVEncoderOption",
+      "thunk_addr": "0x00206044"
+    },
+    {
+      "ordinal": 161,
+      "name": "KfLowerIrql",
+      "thunk_addr": "0x00206048"
+    },
+    {
+      "ordinal": 4,
+      "name": "AvSetSavedDataAddress",
+      "thunk_addr": "0x0020604C"
+    },
+    {
+      "ordinal": 3,
+      "name": "AvSetDisplayMode",
+      "thunk_addr": "0x00206050"
+    },
+    {
+      "ordinal": 98,
+      "name": "KeConnectInterrupt",
+      "thunk_addr": "0x00206054"
+    },
+    {
+      "ordinal": 107,
+      "name": "KeInitializeDpc",
+      "thunk_addr": "0x00206058"
+    },
+    {
+      "ordinal": 322,
+      "name": "XboxHardwareInfo",
+      "thunk_addr": "0x0020605C"
+    },
+    {
+      "ordinal": 47,
+      "name": "HalRegisterShutdownNotification",
+      "thunk_addr": "0x00206060"
+    },
+    {
+      "ordinal": 44,
+      "name": "HalGetInterruptVector",
+      "thunk_addr": "0x00206064"
+    },
+    {
+      "ordinal": 109,
+      "name": "KeInitializeInterrupt",
+      "thunk_addr": "0x00206068"
+    },
+    {
+      "ordinal": 100,
+      "name": "KeDisconnectInterrupt",
+      "thunk_addr": "0x0020606C"
+    },
+    {
+      "ordinal": 46,
+      "name": "HalReadWritePCISpace",
+      "thunk_addr": "0x00206070"
+    },
+    {
+      "ordinal": 145,
+      "name": "KeSetEvent",
+      "thunk_addr": "0x00206074"
+    },
+    {
+      "ordinal": 119,
+      "name": "KeInsertQueueDpc",
+      "thunk_addr": "0x00206078"
+    },
+    {
+      "ordinal": 151,
+      "name": "KeStallExecutionProcessor",
+      "thunk_addr": "0x0020607C"
+    },
+    {
+      "ordinal": 168,
+      "name": "MmClaimGpuInstanceMemory",
+      "thunk_addr": "0x00206080"
+    },
+    {
+      "ordinal": 8,
+      "name": "DbgPrint",
+      "thunk_addr": "0x00206084"
+    },
+    {
+      "ordinal": 165,
+      "name": "MmAllocateContiguousMemory",
+      "thunk_addr": "0x00206088"
+    },
+    {
+      "ordinal": 164,
+      "name": "LaunchDataPage",
+      "thunk_addr": "0x0020608C"
+    },
+    {
+      "ordinal": 301,
+      "name": "RtlNtStatusToDosError",
+      "thunk_addr": "0x00206090"
+    },
+    {
+      "ordinal": 49,
+      "name": "HalReturnToFirmware",
+      "thunk_addr": "0x00206094"
+    },
+    {
+      "ordinal": 305,
+      "name": "RtlTimeToTimeFields",
+      "thunk_addr": "0x00206098"
+    },
+    {
+      "ordinal": 128,
+      "name": "KeQuerySystemTime",
+      "thunk_addr": "0x0020609C"
+    },
+    {
+      "ordinal": 156,
+      "name": "KeTickCount",
+      "thunk_addr": "0x002060A0"
+    },
+    {
+      "ordinal": 304,
+      "name": "RtlTimeFieldsToTime",
+      "thunk_addr": "0x002060A4"
+    },
+    {
+      "ordinal": 67,
+      "name": "IoCreateSymbolicLink",
+      "thunk_addr": "0x002060A8"
+    },
+    {
+      "ordinal": 69,
+      "name": "IoDeleteSymbolicLink",
+      "thunk_addr": "0x002060AC"
+    },
+    {
+      "ordinal": 289,
+      "name": "RtlInitAnsiString",
+      "thunk_addr": "0x002060B0"
+    },
+    {
+      "ordinal": 187,
+      "name": "NtClose",
+      "thunk_addr": "0x002060B4"
+    },
+    {
+      "ordinal": 215,
+      "name": "NtQuerySymbolicLinkObject",
+      "thunk_addr": "0x002060B8"
+    },
+    {
+      "ordinal": 203,
+      "name": "NtOpenSymbolicLinkObject",
+      "thunk_addr": "0x002060BC"
+    },
+    {
+      "ordinal": 337,
+      "name": "XcSHAFinal",
+      "thunk_addr": "0x002060C0"
+    },
+    {
+      "ordinal": 336,
+      "name": "XcSHAUpdate",
+      "thunk_addr": "0x002060C4"
+    },
+    {
+      "ordinal": 335,
+      "name": "XcSHAInit",
+      "thunk_addr": "0x002060C8"
+    },
+    {
+      "ordinal": 326,
+      "name": "XeImageFileName",
+      "thunk_addr": "0x002060CC"
+    },
+    {
+      "ordinal": 24,
+      "name": "ExQueryNonVolatileSetting",
+      "thunk_addr": "0x002060D0"
+    },
+    {
+      "ordinal": 226,
+      "name": "NtSetInformationFile",
+      "thunk_addr": "0x002060D4"
+    },
+    {
+      "ordinal": 191,
+      "name": "NtCreateIoCompletion",
+      "thunk_addr": "0x002060D8"
+    },
+    {
+      "ordinal": 227,
+      "name": "NtSetIoCompletion",
+      "thunk_addr": "0x002060DC"
+    },
+    {
+      "ordinal": 223,
+      "name": "NtRemoveIoCompletion",
+      "thunk_addr": "0x002060E0"
+    },
+    {
+      "ordinal": 218,
+      "name": "NtQueryVolumeInformationFile",
+      "thunk_addr": "0x002060E4"
+    },
+    {
+      "ordinal": 202,
+      "name": "NtOpenFile",
+      "thunk_addr": "0x002060E8"
+    },
+    {
+      "ordinal": 236,
+      "name": "NtWriteFile",
+      "thunk_addr": "0x002060EC"
+    },
+    {
+      "ordinal": 211,
+      "name": "NtQueryInformationFile",
+      "thunk_addr": "0x002060F0"
+    },
+    {
+      "ordinal": 190,
+      "name": "NtCreateFile",
+      "thunk_addr": "0x002060F4"
+    },
+    {
+      "ordinal": 182,
+      "name": "MmSetAddressProtect",
+      "thunk_addr": "0x002060F8"
+    },
+    {
+      "ordinal": 179,
+      "name": "MmQueryAddressProtect",
+      "thunk_addr": "0x002060FC"
+    },
+    {
+      "ordinal": 324,
+      "name": "XboxKrnlVersion",
+      "thunk_addr": "0x00206100"
+    },
+    {
+      "ordinal": 197,
+      "name": "NtDuplicateObject",
+      "thunk_addr": "0x00206104"
+    },
+    {
+      "ordinal": 250,
+      "name": "ObfDereferenceObject",
+      "thunk_addr": "0x00206108"
+    },
+    {
+      "ordinal": 143,
+      "name": "KeSetBasePriorityThread",
+      "thunk_addr": "0x0020610C"
+    },
+    {
+      "ordinal": 246,
+      "name": "ObReferenceObjectByHandle",
+      "thunk_addr": "0x00206110"
+    },
+    {
+      "ordinal": 259,
+      "name": "PsThreadObjectType",
+      "thunk_addr": "0x00206114"
+    },
+    {
+      "ordinal": 124,
+      "name": "KeQueryBasePriorityThread",
+      "thunk_addr": "0x00206118"
+    },
+    {
+      "ordinal": 144,
+      "name": "KeSetDisableBoostThread",
+      "thunk_addr": "0x0020611C"
+    },
+    {
+      "ordinal": 231,
+      "name": "NtSuspendThread",
+      "thunk_addr": "0x00206120"
+    },
+    {
+      "ordinal": 224,
+      "name": "NtResumeThread",
+      "thunk_addr": "0x00206124"
+    },
+    {
+      "ordinal": 302,
+      "name": "RtlRaiseException",
+      "thunk_addr": "0x00206128"
+    },
+    {
+      "ordinal": 206,
+      "name": "NtQueueApcThread",
+      "thunk_addr": "0x0020612C"
+    },
+    {
+      "ordinal": 238,
+      "name": "NtYieldExecution",
+      "thunk_addr": "0x00206130"
+    },
+    {
+      "ordinal": 258,
+      "name": "PsTerminateSystemThread",
+      "thunk_addr": "0x00206134"
+    },
+    {
+      "ordinal": 157,
+      "name": "KeTimeIncrement",
+      "thunk_addr": "0x00206138"
+    },
+    {
+      "ordinal": 255,
+      "name": "PsCreateSystemThreadEx",
+      "thunk_addr": "0x0020613C"
+    },
+    {
+      "ordinal": 233,
+      "name": "NtWaitForSingleObject",
+      "thunk_addr": "0x00206140"
+    },
+    {
+      "ordinal": 219,
+      "name": "NtReadFile",
+      "thunk_addr": "0x00206144"
+    },
+    {
+      "ordinal": 198,
+      "name": "NtFlushBuffersFile",
+      "thunk_addr": "0x00206148"
+    },
+    {
+      "ordinal": 232,
+      "name": "NtUserIoApcDispatcher",
+      "thunk_addr": "0x0020614C"
+    },
+    {
+      "ordinal": 200,
+      "name": "NtFsControlFile",
+      "thunk_addr": "0x00206150"
+    },
+    {
+      "ordinal": 196,
+      "name": "NtDeviceIoControlFile",
+      "thunk_addr": "0x00206154"
+    },
+    {
+      "ordinal": 220,
+      "name": "NtReadFileScatter",
+      "thunk_addr": "0x00206158"
+    },
+    {
+      "ordinal": 237,
+      "name": "NtWriteFileGather",
+      "thunk_addr": "0x0020615C"
+    },
+    {
+      "ordinal": 76,
+      "name": "IoQueryVolumeInformation",
+      "thunk_addr": "0x00206160"
+    },
+    {
+      "ordinal": 71,
+      "name": "IoFileObjectType",
+      "thunk_addr": "0x00206164"
+    },
+    {
+      "ordinal": 172,
+      "name": "MmFreeSystemMemory",
+      "thunk_addr": "0x00206168"
+    },
+    {
+      "ordinal": 167,
+      "name": "MmAllocateSystemMemory",
+      "thunk_addr": "0x0020616C"
+    },
+    {
+      "ordinal": 340,
+      "name": "XcHMAC",
+      "thunk_addr": "0x00206170"
+    },
+    {
+      "ordinal": 323,
+      "name": "XboxHDKey",
+      "thunk_addr": "0x00206174"
+    },
+    {
+      "ordinal": 270,
+      "name": "RtlCompareString",
+      "thunk_addr": "0x00206178"
+    },
+    {
+      "ordinal": 189,
+      "name": "NtCreateEvent",
+      "thunk_addr": "0x0020617C"
+    },
+    {
+      "ordinal": 243,
+      "name": "ObOpenObjectByName",
+      "thunk_addr": "0x00206180"
+    },
+    {
+      "ordinal": 16,
+      "name": "ExEventObjectType",
+      "thunk_addr": "0x00206184"
+    },
+    {
+      "ordinal": 225,
+      "name": "NtSetEvent",
+      "thunk_addr": "0x00206188"
+    },
+    {
+      "ordinal": 186,
+      "name": "NtClearEvent",
+      "thunk_addr": "0x0020618C"
+    },
+    {
+      "ordinal": 205,
+      "name": "NtPulseEvent",
+      "thunk_addr": "0x00206190"
+    },
+    {
+      "ordinal": 193,
+      "name": "NtCreateSemaphore",
+      "thunk_addr": "0x00206194"
+    },
+    {
+      "ordinal": 30,
+      "name": "ExSemaphoreObjectType",
+      "thunk_addr": "0x00206198"
+    },
+    {
+      "ordinal": 222,
+      "name": "NtReleaseSemaphore",
+      "thunk_addr": "0x0020619C"
+    },
+    {
+      "ordinal": 192,
+      "name": "NtCreateMutant",
+      "thunk_addr": "0x002061A0"
+    },
+    {
+      "ordinal": 22,
+      "name": "ExMutantObjectType",
+      "thunk_addr": "0x002061A4"
+    },
+    {
+      "ordinal": 221,
+      "name": "NtReleaseMutant",
+      "thunk_addr": "0x002061A8"
+    },
+    {
+      "ordinal": 234,
+      "name": "NtWaitForSingleObjectEx",
+      "thunk_addr": "0x002061AC"
+    },
+    {
+      "ordinal": 230,
+      "name": "NtSignalAndWaitForSingleObjectEx",
+      "thunk_addr": "0x002061B0"
+    },
+    {
+      "ordinal": 235,
+      "name": "NtWaitForMultipleObjectsEx",
+      "thunk_addr": "0x002061B4"
+    },
+    {
+      "ordinal": 99,
+      "name": "KeDelayExecutionThread",
+      "thunk_addr": "0x002061B8"
+    },
+    {
+      "ordinal": 194,
+      "name": "NtCreateTimer",
+      "thunk_addr": "0x002061BC"
+    },
+    {
+      "ordinal": 31,
+      "name": "ExTimerObjectType",
+      "thunk_addr": "0x002061C0"
+    },
+    {
+      "ordinal": 229,
+      "name": "NtSetTimerEx",
+      "thunk_addr": "0x002061C4"
+    },
+    {
+      "ordinal": 185,
+      "name": "NtCancelTimer",
+      "thunk_addr": "0x002061C8"
+    },
+    {
+      "ordinal": 279,
+      "name": "RtlEqualString",
+      "thunk_addr": "0x002061CC"
+    },
+    {
+      "ordinal": 327,
+      "name": "XeLoadSection",
+      "thunk_addr": "0x002061D0"
+    },
+    {
+      "ordinal": 328,
+      "name": "XeUnloadSection",
+      "thunk_addr": "0x002061D4"
+    },
+    {
+      "ordinal": 40,
+      "name": "HalDiskCachePartitionCount",
+      "thunk_addr": "0x002061D8"
+    },
+    {
+      "ordinal": 285,
+      "name": "RtlFillMemoryUlong",
+      "thunk_addr": "0x002061DC"
+    },
+    {
+      "ordinal": 199,
+      "name": "NtFreeVirtualMemory",
+      "thunk_addr": "0x002061E0"
+    },
+    {
+      "ordinal": 184,
+      "name": "NtAllocateVirtualMemory",
+      "thunk_addr": "0x002061E4"
+    },
+    {
+      "ordinal": 269,
+      "name": "RtlCompareMemoryUlong",
+      "thunk_addr": "0x002061E8"
+    },
+    {
+      "ordinal": 268,
+      "name": "RtlCompareMemory",
+      "thunk_addr": "0x002061EC"
+    },
+    {
+      "ordinal": 291,
+      "name": "RtlInitializeCriticalSection",
+      "thunk_addr": "0x002061F0"
+    },
+    {
+      "ordinal": 217,
+      "name": "NtQueryVirtualMemory",
+      "thunk_addr": "0x002061F4"
+    },
+    {
+      "ordinal": 149,
+      "name": "KeSetTimer",
+      "thunk_addr": "0x002061F8"
+    },
+    {
+      "ordinal": 125,
+      "name": "KeQueryInterruptTime",
+      "thunk_addr": "0x002061FC"
+    },
+    {
+      "ordinal": 360,
+      "name": "HalInitiateShutdown",
+      "thunk_addr": "0x00206200"
+    },
+    {
+      "ordinal": 113,
+      "name": "KeInitializeTimerEx",
+      "thunk_addr": "0x00206204"
+    },
+    {
+      "ordinal": 357,
+      "name": "IdexChannelObject",
+      "thunk_addr": "0x00206208"
+    },
+    {
+      "ordinal": 325,
+      "name": "XboxSignatureKey",
+      "thunk_addr": "0x0020620C"
+    },
+    {
+      "ordinal": 354,
+      "name": "XboxAlternateSignatureKeys",
+      "thunk_addr": "0x00206210"
+    },
+    {
+      "ordinal": 207,
+      "name": "NtQueryDirectoryFile",
+      "thunk_addr": "0x00206214"
+    },
+    {
+      "ordinal": 210,
+      "name": "NtQueryFullAttributesFile",
+      "thunk_addr": "0x00206218"
+    },
+    {
+      "ordinal": 37,
+      "name": "FscSetCacheSize",
+      "thunk_addr": "0x0020621C"
+    },
+    {
+      "ordinal": 35,
+      "name": "FscGetCacheSize",
+      "thunk_addr": "0x00206220"
+    },
+    {
+      "ordinal": 306,
+      "name": "RtlTryEnterCriticalSection",
+      "thunk_addr": "0x00206224"
+    },
+    {
+      "ordinal": 312,
+      "name": "RtlUnwind",
+      "thunk_addr": "0x00206228"
+    },
+    {
+      "ordinal": 95,
+      "name": "KeBugCheck",
+      "thunk_addr": "0x0020622C"
+    },
+    {
+      "ordinal": 160,
+      "name": "KfRaiseIrql",
+      "thunk_addr": "0x00206230"
+    },
+    {
+      "ordinal": 142,
+      "name": "KeSaveFloatingPointState",
+      "thunk_addr": "0x00206234"
+    },
+    {
+      "ordinal": 139,
+      "name": "KeRestoreFloatingPointState",
+      "thunk_addr": "0x00206238"
+    },
+    {
+      "ordinal": 23,
+      "name": "ExQueryPoolBlockSize",
+      "thunk_addr": "0x0020623C"
+    },
+    {
+      "ordinal": 15,
+      "name": "ExAllocatePoolWithTag",
+      "thunk_addr": "0x00206240"
+    },
+    {
+      "ordinal": 17,
+      "name": "ExFreePool",
+      "thunk_addr": "0x00206244"
+    },
+    {
+      "ordinal": 137,
+      "name": "KeRemoveQueueDpc",
+      "thunk_addr": "0x00206248"
+    },
+    {
+      "ordinal": 97,
+      "name": "KeCancelTimer",
+      "thunk_addr": "0x0020624C"
+    },
+    {
+      "ordinal": 153,
+      "name": "KeSynchronizeExecution",
+      "thunk_addr": "0x00206250"
+    },
+    {
+      "ordinal": 175,
+      "name": "MmLockUnlockBufferPages",
+      "thunk_addr": "0x00206254"
+    },
+    {
+      "ordinal": 173,
+      "name": "MmGetPhysicalAddress",
+      "thunk_addr": "0x00206258"
+    },
+    {
+      "ordinal": 204,
+      "name": "NtProtectVirtualMemory",
+      "thunk_addr": "0x0020625C"
+    },
+    {
+      "ordinal": 181,
+      "name": "MmQueryStatistics",
+      "thunk_addr": "0x00206260"
+    },
+    {
+      "ordinal": 87,
+      "name": "IofCompleteRequest",
+      "thunk_addr": "0x00206264"
+    },
+    {
+      "ordinal": 65,
+      "name": "IoCreateDevice",
+      "thunk_addr": "0x00206268"
+    },
+    {
+      "ordinal": 74,
+      "name": "IoInvalidDeviceRequest",
+      "thunk_addr": "0x0020626C"
+    },
+    {
+      "ordinal": 5,
+      "name": "DbgBreakPoint",
+      "thunk_addr": "0x00206270"
+    },
+    {
+      "ordinal": 260,
+      "name": "RtlAnsiStringToUnicodeString",
+      "thunk_addr": "0x00206274"
+    },
+    {
+      "ordinal": 308,
+      "name": "RtlUnicodeStringToAnsiString",
+      "thunk_addr": "0x00206278"
+    },
+    {
+      "ordinal": 83,
+      "name": "IoStartPacket",
+      "thunk_addr": "0x0020627C"
+    },
+    {
+      "ordinal": 81,
+      "name": "IoStartNextPacket",
+      "thunk_addr": "0x00206280"
+    },
+    {
+      "ordinal": 359,
+      "name": "IoMarkIrpMustComplete",
+      "thunk_addr": "0x00206284"
+    },
+    {
+      "ordinal": 358,
+      "name": "HalIsResetOrShutdownPending",
+      "thunk_addr": "0x00206288"
+    },
+    {
+      "ordinal": 356,
+      "name": "HalBootSMCVideoMode",
+      "thunk_addr": "0x0020628C"
+    },
+    {
+      "ordinal": 176,
+      "name": "MmLockUnlockPhysicalPage",
+      "thunk_addr": "0x00206290"
+    }
+  ],
+  "tls": {
+    "index_addr": "0x00226520",
+    "zero_fill_size": 144
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "controllers": [
+    {
+      "port": 1,
+      "bindings": {
+        "a": ["pad:a", "key:Z"],
+        "b": ["pad:b", "key:X"],
+        "x": ["pad:x", "key:C"],
+        "y": ["pad:y", "key:V"],
+        "black": ["pad:lshoulder", "key:F"],
+        "white": ["pad:rshoulder", "key:Q"],
+        "start": ["pad:start", "key:RETURN"],
+        "back": ["pad:back", "key:BACKSPACE"],
+        "ltrigger": ["pad:lt", "key:E"],
+        "rtrigger": ["pad:rt", "key:R"],
+        "dpad_up": ["pad:dpad_up", "key:UP"],
+        "dpad_down": ["pad:dpad_down", "key:DOWN"],
+        "dpad_left": ["pad:dpad_left", "key:LEFT"],
+        "dpad_right": ["pad:dpad_right", "key:RIGHT"],
+        "lstick_up": ["pad:ly+", "key:W"],
+        "lstick_down": ["pad:ly-", "key:S"],
+        "lstick_left": ["pad:lx-", "key:A"],
+        "lstick_right": ["pad:lx+", "key:D"],
+        "rstick_up": ["pad:ry+", "key:I"],
+        "rstick_down": ["pad:ry-", "key:K"],
+        "rstick_left": ["pad:rx-", "key:J"],
+        "rstick_right": ["pad:rx+", "key:L"],
+        "lthumb": ["pad:lthumb", "key:G"],
+        "rthumb": ["pad:rthumb", "key:H"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[submodule "SDL"]
+    path = work/DirectXbox-Recomp/third_party/SDL
+    url = https://github.com/libsdl-org/SDL.git
+    shallow = true
+[submodule "libsamplerate"]
+    path = work/DirectXbox-Recomp/third_party/libsamplerate
+    url = https://github.com/libsndfile/libsamplerate.git
+    shallow = true

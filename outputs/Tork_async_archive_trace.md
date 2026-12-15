@@ -1,0 +1,40 @@
+# Tork asynchronous archive bring-up — 2026-12-12
+
+## Latest callback sampling
+
+The opt-in callback trace now samples both the pre-wait and post-wait records instead of filling its budget with every 1 ms poll. The 180-second trace reached its 512-record cap during wait samples, so its lack of a phase-5 record was inconclusive. The cap is now 2,048; the longer capture recorded phase 5 for outer callback token `0x13000000`, with nested selector `0x13000001` in the callback record. This shows the outer callback returned after its second wait. Pending-count samples still vary and are not a completion percentage. A separate 240-second frame-dump run reached the title screen, wrote eight BMPs, and counted 1,116 swaps, 1,116 UP draws, and 1,135 indexed-UP draws with no skips. Earlier frame captures were variable and sometimes reached CreateDevice without producing a BMP.
+
+I also implemented ordinal 220 `NtReadFileScatter` in the runtime bridge. The title-run trace showed zero scatter calls and ordinary `NtReadFile` activity against the archives, so the former success-only scatter stub was a real API gap but not the observed cause of this callback wait. The bridge compiles, but its scatter path has not yet been exercised by Tork.
+
+## The failure and the fix
+
+The archive manager had parsed the first archive header but left its outstanding request count at one. Static analysis traced the custom queue consumer at `0x000593D0` through the job executor at `0x000590B0`. The completion path called the XDK APC wrapper, which reached the runtime's `NtQueueApcThread` bridge. That bridge was a no-op, so the guest completion callback never ran.
+
+Two runtime changes addressed this:
+
+- `NtQueueApcThread` now queues a host APC to the target thread. Its trampoline dispatches the XBE callback on that thread's guest stack, passes the three guest arguments, restores the interrupted guest stack, and releases its copied APC record.
+- Xbox `NtDuplicateObject` has three arguments and preserves the source handle's access. The old bridge used Win32's access-mask semantics with `DesiredAccess = 0`, leaving duplicated thread handles without rights for `QueueUserAPC`.
+
+The fixes are in `work/DirectXbox-Recomp/src/kernel/kernel_bridge.c`. APC details can be enabled with `RECOMP_QUEUE_APC_TRACE=1`; it is off by default.
+
+## Runtime evidence
+
+- In [the detailed APC trace](runtime_boot_2026-12-12_guest_apc_fixed_trace.stderr.log), `NtQueueApcThread` succeeds for the XDK wrapper at `0x0012C309`. The callback chain reaches guest `sub_0005F490` from `sub_0005907A`, then queues follow-on archive work.
+- That trace reads through byte offset `42,418,859` in `TORK_00_C.big`, whose file length is `42,419,023` bytes. The formerly stuck request is therefore completing and archive reads advance to the end of that file.
+- The [60-second run with the 256 MiB guest map](runtime_boot_2026-12-12_map256_60s.stderr.log) exits with watchdog status 3, not a guest fault. It no longer logs the 32 MiB reserve clamp or low-memory alias warning. It opened the archive paths and logged D3D HLE bindings, but it does not establish that the title screen or a stable rendered frame appeared.
+- `NtWaitForSingleObjectEx` calls return success for tokens `0x48000001` and `0x48000002`. A targeted caller tally traces the hot wait return site to `0x0012E988`, the shared guest helper's post-call block. Its code repeats only on `STATUS_ALERTED`; the runtime samples show signalled results, so the call count alone does not prove a deadlock.
+- The [18-second sample profile](Tork_sample_2026-12-12.csv) contains 2,408 samples of the guest main thread: 94% landed in `ZwDelayExecution`, and the active samples resolved to the kernel thunk/guest-lock handoff. This points to a sleeping wait state rather than a CPU-bound loop, but does not identify the guest wait's purpose.
+
+## Memory-map adjustment and remaining questions
+
+Call-site tracing located the 128 MiB `MEM_RESERVE` request in Tork's embedded heap setup. The port now maps a 256 MiB guest address range before XBE startup while continuing to expose 64 MiB as Xbox physical RAM. A bounded run confirms the reserve request fits without the previous 32 MiB clamp or low-memory alias warning. This is a title-specific address-space accommodation; it does not claim that 256 MiB of physical Xbox RAM exists.
+
+The [240-second capture](runtime_boot_2026-12-12_longcapture.stderr.log) ended at watchdog status 3, not from a guest fault, after reaching the title screen. The captured [title image](Tork_long_frame_007.bmp) is now visual confirmation from the host renderer. Input logs show XInput port 1 as “SDL3 pad 1 + keyboard,” and the runtime defaults map Return to START, Z to A, X to B, and arrows to D-pad directions. In the 2026-12-13 live check, Return triggered a fade from the visible START prompt, but no menu or level appeared within 60 seconds. Audio initialized and a few buffers were submitted, including non-silent data, but the final health sample showed no active streams; audible quality remains unverified. Next, trace the post-START transition and follow audio submission and any remaining XDK/HLE gaps.
+
+The 2026-12-13 controlled startup checks narrowed the input race: with the default 500 ms delay, Tork's one-shot `XGetDevices` returned no devices and all `XInputOpen` calls failed. Setting `RECOMP_INPUT_ENUM_MS=0` made the virtual pad visible and opened port 1, but did not make boot reliable. A 240-second run with a scripted input produced only 1,100 swaps; the Tiwak logo appeared in frame 001, then frames 002–003 were black. No nonzero XInput state was logged before the game stopped polling. A source-directory run with immediate enumeration and no input script stayed white without a D3D frame for 45 seconds; a default-delay source run did the same for 90 seconds. These runs differ from the 12-12 title capture and keep startup timing / callback behavior as the blocking issue. The Tork Windows launcher sets the input delay to zero only to address device visibility.
+
+In another 60-second source-directory run with immediate enumeration and scripted START/A presses, the input HLE did not initialize and no D3D frame was produced. Its callback trace ended before phase 5 (callback return); a different 240-second run did observe phase 5. This run-to-run difference keeps the archive callback path on the critical path and means input scripts cannot help until startup reaches XInput. See the [early-input runtime log](runtime_boot_2026-12-13_earlyinput.stderr.log).
+
+The generated body for callback `sub_000D7810` narrows this further. Its outer token is `0x13000000`; phase 4 is recorded after the first `sub_00011170` wait at `0x000D797F`; phase 3 records nested selector `0x13000001` and output slot `0x002414BC` as it queues `sub_000112C0` at `0x000D79AA`; phase 5 is recorded only after the following `sub_00011170` returns at `0x000D79B1`. The failing trace reaches phase 4 and phase 3 but not phase 5. A successful capture records phase 5 for token `0x13000000` with `0x13000001` still visible in the callback fields. The selector resolves to `TORK_00_B.big` row 1 (`0x5DF2`) and its nested resource chain is mapped in [the startup archive trace](Tork_startup_archive_chain.md). A scan of all 51 `0x5DE3` entries finds no frame/cursor violations; the suspected `0xFF` count was an off-by-one read, with the actual startup count at row offset `0x4E` equal to zero. The remaining uncertainty is in runtime request/completion bookkeeping, not a proven archive-format defect. The new [45-second selector traces](Tork_startup_archive_chain.md) show non-null decoder returns through the complete `0x13000001` child chain and phase 5 for the outer callback in two runs. A matching instrumented capture of the stalled startup is still needed to identify the divergent request or state transition.
+
+The function-emission bar remains **12,167 / 12,174 (99.94%)**. It measures emitted functions only, not recovered source or port completion.

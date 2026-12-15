@@ -1,0 +1,242 @@
+[
+  {
+    "file": "default.xbe",
+    "bytes": 3076096,
+    "sha256": "f39488ea1cc3b546caeca9a9f9a23adfa1ad7083c0c9a7278ebc1a6391e2341d"
+  },
+  {
+    "file": "dsstdfx.bin",
+    "bytes": 14652,
+    "sha256": "26a88b95d7dcc473fb663f326eec2ea42601729c3189ec7a68f8aac80a63722e"
+  },
+  {
+    "file": "Language/English.str",
+    "bytes": 72387,
+    "sha256": "0ab6741356c15bfab23676619d45c34d24f784e63b975e9d3e01aaf95300bdb2"
+  },
+  {
+    "file": "TORK.bgl",
+    "bytes": 1866,
+    "sha256": "ad8cba2f00ef76713177ad822b4fe267d125e3dd7875fd714110ef74a471ef5e"
+  },
+  {
+    "file": "TORK_00_A.big",
+    "bytes": 88715345,
+    "sha256": "a400d940e05c89302095c42fb86534d3c00bd34afa399d6d5e24a6d0d9596e98"
+  },
+  {
+    "file": "TORK_00_B.big",
+    "bytes": 707062,
+    "sha256": "d5201f8154c97e70828cdf6a9aaf219afe071ea29b281d598a13b960b3e87c59"
+  },
+  {
+    "file": "TORK_00_C.big",
+    "bytes": 42419023,
+    "sha256": "de3c485201252cb913618a0f85a2b0de8e8fad06e4a35ad0590b8c26ef9f6731"
+  },
+  {
+    "file": "TORK_00_E.big",
+    "bytes": 2027,
+    "sha256": "29dc29bb00c1220bdbc4368db22950ac56fbd789c0683f6a6431eadda5f8dab3"
+  },
+  {
+    "file": "TORK_00_F.big",
+    "bytes": 2027,
+    "sha256": "e24387e4cdfa0576c905993b9ea9d838931a3bc76ac1509a5337ce7edc319c78"
+  },
+  {
+    "file": "TORK_00_G.big",
+    "bytes": 2027,
+    "sha256": "cbea518b713516d7afafccb3ad0c31712959350658c3556e625f840ee11df2c4"
+  },
+  {
+    "file": "TORK_00_I.big",
+    "bytes": 2027,
+    "sha256": "3272b6a2025aa7ed6f35795a9953674b3bb0b1de25a0081468893b835a991507"
+  },
+  {
+    "file": "TORK_00_J.big",
+    "bytes": 2027,
+    "sha256": "e39e4025b341cc38851f58140222ce359505c620f50813e992f53f7ff244866b"
+  },
+  {
+    "file": "TORK_00_M.big",
+    "bytes": 87478265,
+    "sha256": "108b697a9bf517c95e3dabb936600dcfd0c117695a715419dbf7833c7f300a6c"
+  },
+  {
+    "file": "TORK_00_S.big",
+    "bytes": 2027,
+    "sha256": "b0d893c978b78c42d386866dc8fc7b6ceb917e1044ce9752d1eb31d194829630"
+  },
+  {
+    "file": "TORK_01.big",
+    "bytes": 48704221,
+    "sha256": "1eee8296b14e35d04e05b52a6c9877437128a85c4e40d55071fe5900e20c342a"
+  },
+  {
+    "file": "TORK_02.big",
+    "bytes": 58622784,
+    "sha256": "80f98eea286ae001aeff0bab3f9ccce28ae601b6cbcc7f4a1d5677aff1ed885d"
+  },
+  {
+    "file": "TORK_03.big",
+    "bytes": 24828999,
+    "sha256": "208e5c81379bc723481c328e0755fc2424e3ba0dd282e1b97529edbca3be8b89"
+  },
+  {
+    "file": "TORK_04.big",
+    "bytes": 45783972,
+    "sha256": "59ddb85e4d7522e4212e26c7450cf0fd7704fcdc324e7582ddaf96ed455a6699"
+  },
+  {
+    "file": "TORK_05.big",
+    "bytes": 40762344,
+    "sha256": "72bf37ef0b1e21f3d49a11ed5e161a666b8e3c154760d810c95e593f13b7acf9"
+  },
+  {
+    "file": "TORK_06.big",
+    "bytes": 41343495,
+    "sha256": "0aa42e59fb6300c5755d45f7cb15ae45d376e261abb98e05d6ec8842e812aa22"
+  },
+  {
+    "file": "TORK_07.big",
+    "bytes": 49592131,
+    "sha256": "f681e6ffadfd775369510a5e6e53e058092bdcd7c2dce1aba203e381fe5f6cb1"
+  },
+  {
+    "file": "TORK_08.big",
+    "bytes": 23217601,
+    "sha256": "d234c170d504a558bf009c50c4a542df77230b0005a397e10eaf625ffadb65cc"
+  },
+  {
+    "file": "TORK_09.big",
+    "bytes": 20395717,
+    "sha256": "3302526c858b787482473661b89c44519d052f3b75f43c9f55918bb0ca90ef8a"
+  },
+  {
+    "file": "TORK_10.big",
+    "bytes": 40216717,
+    "sha256": "efe0b314341972450cd892206705aaa6f6c6144fb523ab18943736d4e37a3f3f"
+  },
+  {
+    "file": "TORK_11.big",
+    "bytes": 50118693,
+    "sha256": "4557751ac91c9dc9dcf346603d8ff7a873d3fb440db4ebc07188574c0707bb75"
+  },
+  {
+    "file": "TORK_12.big",
+    "bytes": 9159197,
+    "sha256": "dd6548d9d858e347caa204e8f4367e2fc3d3b0617e598efd5404a7a2f25f99d1"
+  },
+  {
+    "file": "TORK_13.big",
+    "bytes": 11593033,
+    "sha256": "21f1d17a252854afe0dd8db3198cd6e3509196924c27ef736e9166a0be000c24"
+  },
+  {
+    "file": "TORK_14.big",
+    "bytes": 32597067,
+    "sha256": "f15633147cc080c2cc7a0d5332789cbd806c15a87ce2519c946487a898abd626"
+  },
+  {
+    "file": "TORK_15.big",
+    "bytes": 46604502,
+    "sha256": "a3c2fccf65120354b658bd6252ee77193ac41e224068854ea8fa3ce4d8e1c285"
+  },
+  {
+    "file": "TORK_16.big",
+    "bytes": 14379340,
+    "sha256": "2702044249b3010b62048e309c4a478957df31eb0c1ee86825b3fdab9e162b52"
+  },
+  {
+    "file": "TORK_17.big",
+    "bytes": 59792589,
+    "sha256": "5d75f3295952744067d523db957657c6526040ac01aeb008409e60afbab6fa34"
+  },
+  {
+    "file": "TORK_18.big",
+    "bytes": 15459901,
+    "sha256": "68a16954aa78d38870a5c9920013e3e064d0222abb523c2d73f4b4d71ed369d0"
+  },
+  {
+    "file": "TORK_19.big",
+    "bytes": 45398165,
+    "sha256": "7f96c8bbaf24dc08a3c627ab28eaec3d9a4a515e9e6690f5b6588032892726e7"
+  },
+  {
+    "file": "TORK_20.big",
+    "bytes": 34693318,
+    "sha256": "c15a368ed589fba48d55fe17c92ce3b9abe6ed0aa31d9e5a96dd1e23d0ed81a9"
+  },
+  {
+    "file": "TORK_21.big",
+    "bytes": 25198667,
+    "sha256": "d4379de0815a5a5b20c05b9f47eb327b80d7e8cc495cfd0a50cd18925591fe05"
+  },
+  {
+    "file": "TORK_22.big",
+    "bytes": 44482173,
+    "sha256": "02756df6a33a73ca57cf7e16fab61ee32a67dca011ae8ce2f2473504eb83eb57"
+  },
+  {
+    "file": "TORK_23.big",
+    "bytes": 43089231,
+    "sha256": "ae4590d13ef49ec15b66626059cc816b90ea1e3d70835ae347a70edde1b9316a"
+  },
+  {
+    "file": "TORK_24.big",
+    "bytes": 8525757,
+    "sha256": "894e10c060e513cca9d5a162ac05dfc103576131934b02ac8762f0817211eb60"
+  },
+  {
+    "file": "TORK_25.big",
+    "bytes": 44804316,
+    "sha256": "31008171d8140d2104bc4d3c18394caed8214bf5219db777dde39b8198caac3c"
+  },
+  {
+    "file": "TORK_26.big",
+    "bytes": 37711808,
+    "sha256": "1456dcb4b14e2d6da9d260fffb68a02613c4d1bb84a44f465125a91d2e7b6703"
+  },
+  {
+    "file": "TORK_27.big",
+    "bytes": 33165762,
+    "sha256": "412d3dee79b0c90fccd36aab8f0b1cd0ecf3db00124a4c17393e7044de593c53"
+  },
+  {
+    "file": "TORK_28.big",
+    "bytes": 29497023,
+    "sha256": "715ab3832cfeb601947328b0eac25c4a0113db19124d104e2c09401dc1a82c4f"
+  },
+  {
+    "file": "TORK_29.big",
+    "bytes": 28023377,
+    "sha256": "d6cd7214b080bdfc0a63d29aa5385a21bc063532498f0094fc8c629c763a3b02"
+  },
+  {
+    "file": "TORK_30.big",
+    "bytes": 41092788,
+    "sha256": "7bac335068627e23173096a2e870123e7f9318219fd2deb53fcf301a005726bf"
+  },
+  {
+    "file": "TORK_31.big",
+    "bytes": 59977092,
+    "sha256": "e69f9963e594a72cbce45c202f2135caf229e120a657fe78b462d927a0ad18e1"
+  },
+  {
+    "file": "TORK_32.big",
+    "bytes": 7260371,
+    "sha256": "3ffed90ddfeef838372474efc61584e0ca4576e717ca45f15e721cf50e6e3b36"
+  },
+  {
+    "file": "TORK_33.big",
+    "bytes": 27757767,
+    "sha256": "1b6ad4b49cf8b4455fe66c4761835e5a94c7b86625030a81f976a274816d0bfa"
+  },
+  {
+    "file": "TORK_34.big",
+    "bytes": 16742228,
+    "sha256": "d2ea8d0de6d012bab7da9f5a9518334db92eb461e30316fe31bc5954e3809a92"
+  }
+]

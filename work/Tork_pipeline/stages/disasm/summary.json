@@ -1,0 +1,98 @@
+{
+  "binary": "work\\Tork_pipeline\\game\\default.xbe",
+  "base_address": "0x00010000",
+  "entry_point": "0x0012A9C5",
+  "total_instructions": 1087106,
+  "total_functions": 12015,
+  "functions_with_prologue": 1459,
+  "functions_by_method": {
+    "imm_ref_target": 256,
+    "cc_boundary": 5857,
+    "call_target": 3897,
+    "gap_prologue": 261,
+    "indirect_call_slot": 5,
+    "after_switch_table": 58,
+    "prologue": 1301,
+    "tail_jump_target": 30,
+    "entry_point": 1,
+    "tail_jump_alias": 349
+  },
+  "functions_by_section": {
+    ".text": 8886,
+    "D3DX": 529,
+    "DSOUND": 732,
+    "XMV": 71,
+    "D3D": 737,
+    "XGRPH": 775,
+    "XPP": 240,
+    "SHA_SECT": 45
+  },
+  "total_xrefs": 137735,
+  "xrefs_by_type": {
+    "call": 23097,
+    "jump": 9827,
+    "cond_jump": 77968,
+    "data_read": 18672,
+    "kernel_call": 1183,
+    "data_imm": 6988
+  },
+  "total_labels": 12673,
+  "total_strings": 501,
+  "kernel_imports": 157,
+  "sections_analyzed": [
+    {
+      "name": ".text",
+      "va": "0x00011000",
+      "size": 1259240,
+      "functions": 8886
+    },
+    {
+      "name": "D3DX",
+      "va": "0x00144700",
+      "size": 129640,
+      "functions": 529
+    },
+    {
+      "name": "DSOUND",
+      "va": "0x00164180",
+      "size": 156524,
+      "functions": 732
+    },
+    {
+      "name": "XMV",
+      "va": "0x0018A500",
+      "size": 164556,
+      "functions": 71
+    },
+    {
+      "name": "D3D",
+      "va": "0x001B27E0",
+      "size": 160380,
+      "functions": 737
+    },
+    {
+      "name": "XGRPH",
+      "va": "0x001D9A60",
+      "size": 149124,
+      "functions": 775
+    },
+    {
+      "name": "XPP",
+      "va": "0x001FE100",
+      "size": 32540,
+      "functions": 240
+    },
+    {
+      "name": "DOLBY",
+      "va": "0x00243940",
+      "size": 29056,
+      "functions": 0
+    },
+    {
+      "name": "SHA_SECT",
+      "va": "0x0024AAC0",
+      "size": 823452,
+      "functions": 45
+    }
+  ]
+}

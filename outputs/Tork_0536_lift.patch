@@ -1,0 +1,58 @@
+--- a/work/Tork_pipeline/generated_norm/recomp_0000.c
++++ b/work/Tork_pipeline/generated_norm/recomp_0000.c
+@@ -7,6 +7,7 @@
+ #include "recomp_funcs.h"
+ #include <math.h>
+ extern void recomp_tork_callback_trace(uint32_t phase, uint32_t token, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
++#include "tork_overrides.h"
+ 
+ /**
+  * sub_00011000
+@@ -18595,6 +18596,8 @@
+ loc_0001C3CB: ;
+     ecx = MEM32(esi + -24);
+     edx = MEM32(ecx + 0x1C);
++    if (!tork_overrides_valid(eax, edx, MEM32(esi), MEM32(ecx + 8), MEM8(esp + 0x18)))
++        goto loc_0001C3E0;
+     ecx = MEM32(esp + 0x18);
+     PUSH32(esp, edx);
+     edx = MEM32(esi);
+@@ -19267,6 +19270,8 @@
+ loc_0001C820: ;
+     eax = MEM32(esp + 4);
+     ecx = MEM32(esp + 8);
++    if (ecx == UINT32_MAX && eax)
++        tork_clear_pending_overrides(eax, 0);
+     PUSH32(esp, ebx);
+     ebx = MEM32(0x22D4C8);
+     PUSH32(esp, 0);
+@@ -19351,6 +19356,11 @@
+     _fb = (uint32_t)(4) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* add source, before the write */
+     esp = esp + 4;
+     _fa = (uint32_t)(esp) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
++    if (!eax) {
++        /* Unknown payload width. No subsequent group has a reliable cursor. */
++        tork_clear_pending_overrides(ebx, edi);
++        goto loc_0001C8BD;
++    }
+     MEM32(esi) = eax;
+ 
+ loc_0001C8B1: ;
+@@ -21174,7 +21184,16 @@
+     if (CMP_BE(_fa, _fb)) goto loc_0001D200; /* jbe: below or equal (unsigned <=) */
+ 
+ loc_0001D20F: ;
+-    eax = 0xFFFF;
++    /* Do not advance the output slot on a miss. Earlier async fixups keep
++     * their addresses and the next valid record reuses this unused slot. */
++    if (!tork_consume_absent_field(edx, MEM16(esi - 2))) {
++        eax = 0;
++        goto loc_0001D36D;
++    }
++    MEM32(MEM32(esp + 0x1C)) -= 1;
++    MEM32(esp + 0x18) -= 1;
++    if (MEM32(esp + 0x18)) goto loc_0001D181;
++    goto loc_0001D369;
+ 
+ loc_0001D214: ;
+     RECOMP_BACKEDGE();

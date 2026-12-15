@@ -1,0 +1,3695 @@
+{
+ "xbe": "work\\Tork_pipeline\\game\\default.xbe",
+ "symbols": [
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 4,
+   "name": "_tls_array"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 8,
+   "name": "XapiLastErrorCode_OFFSET"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1940,
+   "name": "D3DDevice__m_VertexShader_OFFSET"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 7604,
+   "name": "D3DDevice__m_SwapCallback_OFFSET"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 7608,
+   "name": "D3DDevice__m_VBlankCallback_OFFSET"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 7612,
+   "name": "D3DDevice__m_VerticalBlankEvent_OFFSET"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 531877,
+   "name": "D3DDevice_MakeSpace"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 532688,
+   "name": "D3DDevice_SetTextureStageStateNotInline_0__LTCG_eax1_edx2_ecx3"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 554256,
+   "name": "D3DDevice_DeleteVertexShader_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 576000,
+   "name": "D3DBaseTexture_GetLevelCount"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 576416,
+   "name": "D3DSurface_GetDesc"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 577568,
+   "name": "D3DDevice_SetTextureStageStateNotInline2_0__LTCG_eax1_edx2_ecx3"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 643520,
+   "name": "D3DDevice_CreateTexture"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 643744,
+   "name": "D3DDevice_Release"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 728016,
+   "name": "D3DDevice_IsBusy"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1220604,
+   "name": "XLaunchNewImageA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1220895,
+   "name": "XGetLaunchInfo"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1222309,
+   "name": "GetTimeZoneInformation"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1222993,
+   "name": "mainXapiStartup"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1223109,
+   "name": "mainCRTStartup"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1226243,
+   "name": "GetLastError"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1226283,
+   "name": "SetLastError"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1226329,
+   "name": "XapiSetLastNTError"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1226652,
+   "name": "GetOverlappedResult"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1227104,
+   "name": "XapiMapLetterToDirectory"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1228009,
+   "name": "XapiBootToDash"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1228127,
+   "name": "XapiInitProcess"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1228556,
+   "name": "_cinit"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1228644,
+   "name": "_rtinit"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229058,
+   "name": "XapiCallThreadNotifyRoutines"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229114,
+   "name": "SetThreadPriority"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229196,
+   "name": "GetThreadPriority"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229280,
+   "name": "SetThreadPriorityBoost"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229491,
+   "name": "RaiseException"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229588,
+   "name": "QueueUserAPC"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229625,
+   "name": "SwitchToThread"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229644,
+   "name": "ExitThread"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229662,
+   "name": "GetExitCodeThread"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229916,
+   "name": "XRegisterThreadNotifyRoutine"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1229989,
+   "name": "XSetProcessQuantumLength"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1230085,
+   "name": "UnhandledExceptionFilter"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1230145,
+   "name": "XapiThreadStartup"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1230297,
+   "name": "CreateThread"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238595,
+   "name": "XapiFormatObjectAttributes"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238681,
+   "name": "CreateEventA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238778,
+   "name": "OpenEventA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238870,
+   "name": "SetEvent"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238902,
+   "name": "ResetEvent"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1238932,
+   "name": "PulseEvent"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1239185,
+   "name": "CreateMutexA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1239465,
+   "name": "SignalObjectAndWait"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1240312,
+   "name": "XGetSectionSize"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1241202,
+   "name": "XapiSelectCachePartition"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1241789,
+   "name": "XMountUtilityDrive"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1242050,
+   "name": "XFormatUtilityDrive"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1243482,
+   "name": "XMountAlternateTitleA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1243933,
+   "name": "XUnmountAlternateTitleA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1244340,
+   "name": "XMUNameFromDriveLetter"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1257412,
+   "name": "XAutoPowerDownResetTimer"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1258623,
+   "name": "XCalculateSignatureBegin"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1259653,
+   "name": "MoveFileA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1312826,
+   "name": "OutputDebugStringA"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 1312931,
+   "name": "QueryPerformanceCounter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1458887,
+   "name": "DSound_CRefCount_AddRef"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1458917,
+   "name": "DSound_CRefCount_Release"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459315,
+   "name": "DirectSoundEnterCriticalSection"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459659,
+   "name": "IDirectSound_AddRef"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459681,
+   "name": "IDirectSound_Release"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459703,
+   "name": "IDirectSoundBuffer_Unlock"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459713,
+   "name": "IDirectSoundBuffer_AddRef"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459735,
+   "name": "IDirectSoundBuffer_Release"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459801,
+   "name": "DirectSoundGetSampleTime"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459817,
+   "name": "DirectSoundUseFullHRTF"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459848,
+   "name": "DirectSoundUseLightHRTF"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459879,
+   "name": "DirectSoundUseFullHRTF4Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459910,
+   "name": "DirectSoundUseLightHRTF4Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459941,
+   "name": "DirectSoundOverrideSpeakerConfig"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1459994,
+   "name": "XAudioCalculatePitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1460649,
+   "name": "CDirectSound_GetCaps"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1460757,
+   "name": "CDirectSound_GetSpeakerConfig"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1460834,
+   "name": "CDirectSound_DownloadEffectsImage"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1460934,
+   "name": "CDirectSound_SetEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461032,
+   "name": "CDirectSound_GetEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461127,
+   "name": "CDirectSound_CommitEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461207,
+   "name": "CDirectSound_SetMixBinHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461302,
+   "name": "CDirectSound_GetTime"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461317,
+   "name": "CDirectSound_GetOutputLevels"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461387,
+   "name": "CDirectSound_SynchPlayback"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461464,
+   "name": "CDirectSound_MapBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461569,
+   "name": "CDirectSound_UnmapBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461649,
+   "name": "CDirectSound_DoWork"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1461698,
+   "name": "CDirectSound_EnableHeadphones"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462010,
+   "name": "CDirectSoundVoiceSettings_SetMixBinVolumes"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462252,
+   "name": "CDirectSoundVoice_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462277,
+   "name": "CDirectSoundVoice_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462305,
+   "name": "CDirectSoundVoice_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462324,
+   "name": "CDirectSoundVoice_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462343,
+   "name": "CDirectSoundVoice_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462362,
+   "name": "CDirectSoundVoice_SetHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462397,
+   "name": "CDirectSoundVoice_SetMixBinVolumes"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462426,
+   "name": "CDirectSoundVoice_CommitDeferredSettings"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462443,
+   "name": "CDirectSoundVoice_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462462,
+   "name": "CDirectSoundVoice_Set3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1462767,
+   "name": "CDirectSoundVoice_Use3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463228,
+   "name": "CDirectSoundBuffer_Play"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463309,
+   "name": "CDirectSoundBuffer_PlayEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463398,
+   "name": "CDirectSoundBuffer_Stop"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463477,
+   "name": "CDirectSoundBuffer_StopEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463566,
+   "name": "CDirectSoundBuffer_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463647,
+   "name": "CDirectSoundBuffer_PauseEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463736,
+   "name": "CDirectSoundBuffer_GetStatus"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463817,
+   "name": "CDirectSoundBuffer_SetLoopRegion"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1463950,
+   "name": "CDirectSoundBuffer_GetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464035,
+   "name": "CDirectSoundBuffer_Lock"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464261,
+   "name": "CDirectSoundBuffer_SetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464342,
+   "name": "CDirectSoundBuffer_SetNotificationPositions"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464508,
+   "name": "CDirectSoundStream_AddRef"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464579,
+   "name": "CDirectSoundStream_Release"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464657,
+   "name": "CDirectSoundStream_GetInfo"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464760,
+   "name": "CDirectSoundStream_Discontinuity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464837,
+   "name": "CDirectSoundStream_Flush"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464912,
+   "name": "CDirectSoundStream_GetStatus__r2"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1464993,
+   "name": "CDirectSoundStream_Process"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1465112,
+   "name": "CDirectSoundStream_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1465193,
+   "name": "CDirectSoundStream_PauseEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1465282,
+   "name": "CDirectSoundStream_FlushEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1465394,
+   "name": "CDirectSound3DCalculator_GetVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1466131,
+   "name": "CDirectSound3DCalculator_GetPanData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1466333,
+   "name": "CDirectSound3DCalculator_GetMixBinVolumes"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1466794,
+   "name": "CDirectSoundBuffer_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1466872,
+   "name": "CDirectSoundBuffer_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1466950,
+   "name": "CDirectSoundBuffer_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467028,
+   "name": "CDirectSoundBuffer_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467106,
+   "name": "CDirectSoundBuffer_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467184,
+   "name": "CDirectSoundBuffer_SetHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467262,
+   "name": "CDirectSoundBuffer_SetMixBinVolumes"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467340,
+   "name": "CDirectSoundBuffer_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467418,
+   "name": "CDirectSoundBuffer_Set3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467496,
+   "name": "CDirectSoundBuffer_Use3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467572,
+   "name": "CDirectSoundStream_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467654,
+   "name": "CDirectSoundStream_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467736,
+   "name": "CDirectSoundStream_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467818,
+   "name": "CDirectSoundStream_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467900,
+   "name": "CDirectSoundStream_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1467982,
+   "name": "CDirectSoundStream_SetHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468064,
+   "name": "CDirectSoundStream_SetMixBinVolumes_8"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468146,
+   "name": "CDirectSoundStream_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468228,
+   "name": "CDirectSoundStream_Set3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468310,
+   "name": "CDirectSoundStream_Use3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468436,
+   "name": "IDirectSound_GetCaps"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468464,
+   "name": "IDirectSound_GetSpeakerConfig"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468492,
+   "name": "IDirectSound_DownloadEffectsImage"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468531,
+   "name": "IDirectSound_GetEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468570,
+   "name": "IDirectSound_SetEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468612,
+   "name": "IDirectSound_CommitEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468636,
+   "name": "IDirectSound_EnableHeadphones"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468664,
+   "name": "IDirectSound_SetMixBinHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468696,
+   "name": "IDirectSound_GetTime"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468724,
+   "name": "IDirectSound_GetOutputLevels"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468756,
+   "name": "IDirectSound_SynchPlayback"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468780,
+   "name": "IDirectSound_MapBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468816,
+   "name": "IDirectSound_UnmapBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468890,
+   "name": "IDirectSoundBuffer_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468918,
+   "name": "IDirectSoundBuffer_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468946,
+   "name": "IDirectSoundBuffer_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1468974,
+   "name": "IDirectSoundBuffer_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469002,
+   "name": "IDirectSoundBuffer_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469030,
+   "name": "IDirectSoundBuffer_SetHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469058,
+   "name": "IDirectSoundBuffer_SetMixBinVolumes_8"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469086,
+   "name": "IDirectSoundBuffer_Play"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469122,
+   "name": "IDirectSoundBuffer_PlayEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469158,
+   "name": "IDirectSoundBuffer_Stop"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469182,
+   "name": "IDirectSoundBuffer_StopEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469218,
+   "name": "IDirectSoundBuffer_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469246,
+   "name": "IDirectSoundBuffer_PauseEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469282,
+   "name": "IDirectSoundBuffer_SetLoopRegion"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469314,
+   "name": "IDirectSoundBuffer_GetStatus"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469342,
+   "name": "IDirectSoundBuffer_GetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469374,
+   "name": "IDirectSoundBuffer_SetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469402,
+   "name": "IDirectSoundBuffer_Lock"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469450,
+   "name": "IDirectSoundBuffer_SetNotificationPositions"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469482,
+   "name": "IDirectSoundBuffer_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469510,
+   "name": "IDirectSoundBuffer_Set3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469538,
+   "name": "IDirectSoundBuffer_Use3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469566,
+   "name": "IDirectSoundStream_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469571,
+   "name": "IDirectSoundStream_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469576,
+   "name": "IDirectSoundStream_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469581,
+   "name": "IDirectSoundStream_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469586,
+   "name": "IDirectSoundStream_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469591,
+   "name": "IDirectSoundStream_SetHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469596,
+   "name": "IDirectSoundStream_SetMixBinVolumes_8"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469601,
+   "name": "IDirectSoundStream_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469606,
+   "name": "IDirectSoundStream_PauseEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469630,
+   "name": "IDirectSoundStream_FlushEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469654,
+   "name": "IDirectSoundStream_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469659,
+   "name": "IDirectSoundStream_Set3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469664,
+   "name": "IDirectSoundStream_Use3DVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469669,
+   "name": "IDirectSound3DCalculator_GetVoiceData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469678,
+   "name": "IDirectSound3DCalculator_GetPanData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469711,
+   "name": "IDirectSound3DCalculator_GetMixBinVolumes"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469716,
+   "name": "DirectSoundDoWork"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1469757,
+   "name": "XAudioDownloadEffectsImage"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1470271,
+   "name": "XAudioSetEffectData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1470782,
+   "name": "XWaveFileCreateMediaObject"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1470897,
+   "name": "XWaveFileCreateMediaObjectEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1471008,
+   "name": "XFileCreateMediaObject"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1471114,
+   "name": "XFileCreateMediaObjectEx"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1471206,
+   "name": "XFileCreateMediaObjectAsync"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472091,
+   "name": "CDirectSoundVoice_SetFrequency"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472127,
+   "name": "CDirectSoundVoice_SetOutputBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472211,
+   "name": "CDirectSoundVoice_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472240,
+   "name": "CDirectSoundVoice_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472552,
+   "name": "CDirectSoundVoice_SetConeAngles"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472619,
+   "name": "CDirectSoundVoice_SetConeOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472701,
+   "name": "CDirectSoundVoice_SetConeOutsideVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472752,
+   "name": "CDirectSoundVoice_SetMaxDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472803,
+   "name": "CDirectSoundVoice_SetMinDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472854,
+   "name": "CDirectSoundVoice_SetMode"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472905,
+   "name": "CDirectSoundVoice_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1472987,
+   "name": "CDirectSoundVoice_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473069,
+   "name": "CDirectSoundVoice_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473120,
+   "name": "CDirectSoundVoice_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473171,
+   "name": "CDirectSoundVoice_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473222,
+   "name": "CDirectSoundVoice_SetRolloffCurve"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473289,
+   "name": "CDirectSoundVoice_SetI3DL2Source"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473578,
+   "name": "CDirectSoundBuffer_SetPlayRegion"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473739,
+   "name": "CDirectSoundBuffer_SetFrequency"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473817,
+   "name": "CDirectSoundBuffer_SetOutputBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473895,
+   "name": "CDirectSoundBuffer_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1473973,
+   "name": "CDirectSoundBuffer_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474055,
+   "name": "CDirectSoundBuffer_SetConeAngles"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474141,
+   "name": "CDirectSoundBuffer_SetConeOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474244,
+   "name": "CDirectSoundBuffer_SetConeOutsideVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474326,
+   "name": "CDirectSoundBuffer_SetMaxDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474412,
+   "name": "CDirectSoundBuffer_SetMinDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474498,
+   "name": "CDirectSoundBuffer_SetMode"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474580,
+   "name": "CDirectSoundBuffer_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474683,
+   "name": "CDirectSoundBuffer_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474786,
+   "name": "CDirectSoundBuffer_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474872,
+   "name": "CDirectSoundBuffer_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1474958,
+   "name": "CDirectSoundBuffer_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475044,
+   "name": "CDirectSoundBuffer_SetRolloffCurve"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475130,
+   "name": "CDirectSoundBuffer_SetI3DL2Source"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475212,
+   "name": "CDirectSoundStream_SetFrequency"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475294,
+   "name": "CDirectSoundStream_SetOutputBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475376,
+   "name": "CDirectSoundStream_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475458,
+   "name": "CDirectSoundStream_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475544,
+   "name": "CDirectSoundStream_SetConeAngles"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475634,
+   "name": "CDirectSoundStream_SetConeOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475741,
+   "name": "CDirectSoundStream_SetConeOutsideVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475827,
+   "name": "CDirectSoundStream_SetMaxDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1475917,
+   "name": "CDirectSoundStream_SetMinDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476007,
+   "name": "CDirectSoundStream_SetMode"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476093,
+   "name": "CDirectSoundStream_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476200,
+   "name": "CDirectSoundStream_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476307,
+   "name": "CDirectSoundStream_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476397,
+   "name": "CDirectSoundStream_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476487,
+   "name": "CDirectSoundStream_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476577,
+   "name": "CDirectSoundStream_SetRolloffCurve"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476667,
+   "name": "CDirectSoundStream_SetI3DL2Source"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476753,
+   "name": "IDirectSoundBuffer_SetFrequency"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476781,
+   "name": "IDirectSoundBuffer_SetOutputBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476809,
+   "name": "IDirectSoundBuffer_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476837,
+   "name": "IDirectSoundBuffer_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476869,
+   "name": "IDirectSoundBuffer_SetConeAngles"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476905,
+   "name": "IDirectSoundBuffer_SetConeOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476958,
+   "name": "IDirectSoundBuffer_SetConeOutsideVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1476990,
+   "name": "IDirectSoundBuffer_SetMaxDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477026,
+   "name": "IDirectSoundBuffer_SetMinDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477062,
+   "name": "IDirectSoundBuffer_SetMode"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477094,
+   "name": "IDirectSoundBuffer_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477147,
+   "name": "IDirectSoundBuffer_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477200,
+   "name": "IDirectSoundBuffer_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477236,
+   "name": "IDirectSoundBuffer_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477272,
+   "name": "IDirectSoundBuffer_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477308,
+   "name": "IDirectSoundBuffer_SetRolloffCurve"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477344,
+   "name": "IDirectSoundBuffer_SetI3DL2Source"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477376,
+   "name": "IDirectSoundBuffer_SetPlayRegion"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477408,
+   "name": "IDirectSoundStream_SetFrequency"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477413,
+   "name": "IDirectSoundStream_SetOutputBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477418,
+   "name": "IDirectSoundStream_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477423,
+   "name": "IDirectSoundStream_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477428,
+   "name": "IDirectSoundStream_SetConeAngles"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477433,
+   "name": "IDirectSoundStream_SetConeOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477474,
+   "name": "IDirectSoundStream_SetConeOutsideVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477479,
+   "name": "IDirectSoundStream_SetMaxDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477503,
+   "name": "IDirectSoundStream_SetMinDistance"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477527,
+   "name": "IDirectSoundStream_SetMode"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477532,
+   "name": "IDirectSoundStream_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477573,
+   "name": "IDirectSoundStream_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477614,
+   "name": "IDirectSoundStream_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477638,
+   "name": "IDirectSoundStream_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477662,
+   "name": "IDirectSoundStream_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477686,
+   "name": "IDirectSoundStream_SetRolloffCurve"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1477691,
+   "name": "IDirectSoundStream_SetI3DL2Source"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1478111,
+   "name": "CDirectSoundVoice_SetFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1478195,
+   "name": "CDirectSoundBufferSettings_SetBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1478335,
+   "name": "CDirectSoundBuffer_SetBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1478536,
+   "name": "CDirectSoundStream_Constructor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1478573,
+   "name": "CDirectSound3DCalculator_Calculate3D"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479149,
+   "name": "CDirectSoundBuffer_SetFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479227,
+   "name": "CDirectSoundStream_SetFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479309,
+   "name": "IDirectSoundBuffer_SetFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479337,
+   "name": "IDirectSoundBuffer_SetBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479369,
+   "name": "IDirectSoundStream_SetFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479374,
+   "name": "IDirectSound3DCalculator_Calculate3D"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1479550,
+   "name": "CDirectSound_CommitDeferredSettings"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1480618,
+   "name": "IDirectSound_CommitDeferredSettings"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1480642,
+   "name": "CDirectSound_CreateSoundBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1480798,
+   "name": "CDirectSound_CreateSoundStream"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1480943,
+   "name": "CDirectSound_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481172,
+   "name": "CDirectSound_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481267,
+   "name": "CDirectSound_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481362,
+   "name": "CDirectSound_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481457,
+   "name": "CDirectSound_SetOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481598,
+   "name": "CDirectSound_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481713,
+   "name": "CDirectSound_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1481828,
+   "name": "CDirectSound_SetI3DL2Listener"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482119,
+   "name": "IDirectSound_CreateSoundBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482155,
+   "name": "IDirectSound_CreateSoundStream"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482191,
+   "name": "IDirectSound_SetAllParameters"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482223,
+   "name": "IDirectSound_SetDistanceFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482259,
+   "name": "IDirectSound_SetDopplerFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482295,
+   "name": "IDirectSound_SetOrientation"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482369,
+   "name": "IDirectSound_SetPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482422,
+   "name": "IDirectSound_SetRolloffFactor"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482458,
+   "name": "IDirectSound_SetVelocity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482511,
+   "name": "IDirectSound_SetI3DL2Listener"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1482965,
+   "name": "DirectSoundCreate"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1483036,
+   "name": "DirectSoundCreateBuffer"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1483123,
+   "name": "DirectSoundCreateStream"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1483307,
+   "name": "DSound_CMemoryManager_PoolAlloc"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1483664,
+   "name": "XAudioCreatePcmFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1483738,
+   "name": "XAudioCreateAdpcmFormat"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1491730,
+   "name": "CFullHRTFSource_GetCenterVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1492770,
+   "name": "CLightHRTFSource_GetCenterVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1492997,
+   "name": "CHRTFSource_SetFullHRTF5Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1493108,
+   "name": "CHRTFSource_SetLightHRTF5Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1493239,
+   "name": "CHRTFSource_SetFullHRTF4Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1493350,
+   "name": "CHRTFSource_SetLightHRTF4Channel"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1496129,
+   "name": "CMcpxAPU_ServiceDeferredCommandsLow"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1496330,
+   "name": "CMcpxAPU_SetMixBinHeadroom"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1496544,
+   "name": "CMcpxAPU_SynchPlayback"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1498672,
+   "name": "CMcpxStream_Stop"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1498786,
+   "name": "CMcpxStream_GetStatus"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1499894,
+   "name": "CMcpxStream_Stop_Ex"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1500212,
+   "name": "CMcpxStream_Discontinuity"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1500452,
+   "name": "CMcpxStream_Flush"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1501594,
+   "name": "CMcpxStream_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1501736,
+   "name": "CMcpxStream_Pause_Ex"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1508234,
+   "name": "CMcpxVoiceClient_SetLFO"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1508537,
+   "name": "CMcpxVoiceClient_SetEG"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1508939,
+   "name": "CMcpxVoiceClient_SetFilter"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1509408,
+   "name": "CMcpxVoiceClient_GetVoiceProperties"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1510279,
+   "name": "CMcpxVoiceClient_SetMixBins"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1510472,
+   "name": "CMcpxVoiceClient_SetVolume"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1510624,
+   "name": "CMcpxVoiceClient_SetPitch"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1511318,
+   "name": "CMcpxVoiceClient_Commit3dSettings"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1513428,
+   "name": "CMcpxBuffer_Pause"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1513543,
+   "name": "CMcpxBuffer_Pause_Ex"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1513600,
+   "name": "CMcpxBuffer_GetStatus"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1513666,
+   "name": "CMcpxBuffer_GetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1514823,
+   "name": "CMcpxBuffer_Play"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1515104,
+   "name": "CMcpxBuffer_Stop"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1515248,
+   "name": "CMcpxBuffer_SetCurrentPosition"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1515530,
+   "name": "CMcpxBuffer_SetBufferData"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1515721,
+   "name": "CMcpxBuffer_Play_Ex"
+  },
+  {
+   "library": "DSOUND",
+   "kind": "unknown",
+   "address": 1515778,
+   "name": "CMcpxBuffer_Stop_Ex"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1781968,
+   "name": "D3DDevice_GetDeviceCaps"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1782000,
+   "name": "D3DDevice_GetDisplayMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1782320,
+   "name": "D3DDevice_Reset_0__LTCG_ebx1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1782496,
+   "name": "D3DDevice_SetRenderTarget"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1783648,
+   "name": "D3DDevice_GetBackBuffer2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1783824,
+   "name": "D3DDevice_SetGammaRamp"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1784896,
+   "name": "D3DDevice_CopyRects"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1785712,
+   "name": "D3DDevice_GetRenderTarget2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1785776,
+   "name": "D3DDevice_GetDepthStencilSurface2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1785840,
+   "name": "D3DDevice_SetTransform_0__LTCG_eax1_edx2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1786144,
+   "name": "D3DDevice_MultiplyTransform_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1786224,
+   "name": "D3DDevice_SetViewport"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1786992,
+   "name": "D3DDevice_SetLight"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1788000,
+   "name": "D3DDevice_LightEnable_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1788464,
+   "name": "D3DDevice_SetTexture_4__LTCG_eax_Stage"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1788896,
+   "name": "D3DDevice_SwitchTexture"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789008,
+   "name": "D3DDevice_SetPalette_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789200,
+   "name": "D3DDevice_SetIndices_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789376,
+   "name": "D3DDevice_AddRef"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789568,
+   "name": "D3DDevice_BeginVisibilityTest"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789728,
+   "name": "D3DDevice_EndVisibilityTest_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1789920,
+   "name": "D3DDevice_GetDisplayFieldStatus"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1790144,
+   "name": "D3DDevice_BlockUntilVerticalBlank"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1791168,
+   "name": "D3D_SetTileNoWait_0__LTCG_ecx1_eax2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1792000,
+   "name": "D3DDevice_SetScissors"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1792960,
+   "name": "D3DDevice_PersistDisplay"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1793376,
+   "name": "D3DDevice_SetFlickerFilter_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1793712,
+   "name": "D3DDevice_InsertFence"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1793728,
+   "name": "D3DDevice_SetScreenSpaceOffset"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1795056,
+   "name": "D3DDevice_CreateVertexBuffer2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1795648,
+   "name": "D3DDevice_Clear"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1797056,
+   "name": "D3D_DestroyResource__LTCG"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1797424,
+   "name": "D3DResource_AddRef"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1797488,
+   "name": "D3DResource_Release"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1797568,
+   "name": "D3DResource_GetType_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1797888,
+   "name": "D3DResource_BlockUntilNotBusy"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1798864,
+   "name": "D3D_SetFence"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1799600,
+   "name": "D3D_BlockOnTime_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1800032,
+   "name": "D3D_MakeRequestedSpace_8"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1800432,
+   "name": "CDevice_KickOff_0__LTCG_edx1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1800736,
+   "name": "D3D_BlockOnResource_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1800960,
+   "name": "D3DDevice_IsFencePending"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1800992,
+   "name": "D3DDevice_InsertCallback"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1808832,
+   "name": "CDevice_FreeFrameBuffers_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1809488,
+   "name": "CDevice_InitializeFrameBuffers_4__LTCG_edi1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1812304,
+   "name": "Get2DSurfaceDesc_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1813216,
+   "name": "Lock2DSurface_16"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1813360,
+   "name": "Lock3DSurface_16"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1814688,
+   "name": "D3DDevice_SetRenderState_EdgeAntiAlias"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1814752,
+   "name": "D3DDevice_SetRenderState_ShadowFunc"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1814816,
+   "name": "D3DDevice_SetRenderState_FogColor"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1814912,
+   "name": "D3DDevice_SetRenderState_CullMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815040,
+   "name": "D3DDevice_SetRenderState_FrontFace"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815120,
+   "name": "D3DDevice_SetRenderState_NormalizeNormals"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815200,
+   "name": "D3DDevice_SetRenderState_ZEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815360,
+   "name": "D3DDevice_SetRenderState_StencilEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815536,
+   "name": "D3DDevice_SetRenderState_StencilFail"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815664,
+   "name": "D3DDevice_SetRenderState_TextureFactor"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815760,
+   "name": "D3DDevice_SetRenderState_LineWidth"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1815872,
+   "name": "D3DDevice_SetRenderState_Dxt1NoiseEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816000,
+   "name": "D3DDevice_SetRenderState_YuvEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816064,
+   "name": "D3DDevice_SetRenderState_OcclusionCullEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816176,
+   "name": "D3DDevice_SetRenderState_StencilCullEnable"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816288,
+   "name": "D3DDevice_SetRenderState_RopZCmpAlwaysRead"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816320,
+   "name": "D3DDevice_SetRenderState_RopZRead"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816352,
+   "name": "D3DDevice_SetRenderState_DoNotCullUncompressed"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816384,
+   "name": "D3DDevice_SetRenderState_ZBias"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816560,
+   "name": "D3DDevice_SetRenderState_MultiSampleMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816608,
+   "name": "D3DDevice_SetRenderState_MultiSampleRenderTargetMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816656,
+   "name": "D3DDevice_SetRenderState_MultiSampleAntiAlias"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816720,
+   "name": "D3DDevice_SetRenderState_MultiSampleMask"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816752,
+   "name": "D3DDevice_SetRenderState_SampleAlpha"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816784,
+   "name": "D3DDevice_SetRenderState_LogicOp"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816880,
+   "name": "D3DDevice_SetRenderState_FillMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816960,
+   "name": "D3DDevice_SetRenderState_BackFillMode"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1816992,
+   "name": "D3DDevice_SetRenderState_TwoSidedLighting"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817088,
+   "name": "D3DDevice_SetRenderState_VertexBlend"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817168,
+   "name": "D3DDevice_SetRenderState_PSTextureModes"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817216,
+   "name": "D3DDevice_SetRenderState_Simple"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817344,
+   "name": "D3DDevice_SetTextureState_TexCoordIndex_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817616,
+   "name": "D3DDevice_SetTextureState_BumpEnv_8"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817728,
+   "name": "D3DDevice_SetTextureState_BorderColor_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1817808,
+   "name": "D3DDevice_SetTextureState_ColorKeyColor_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1818192,
+   "name": "D3DDevice_GetViewportOffsetAndScale_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1819264,
+   "name": "D3D_CommonSetDebugRegisters"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1819488,
+   "name": "D3D_CommonSetMultiSampleModeAndScale_4__LTCG_eax1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1820288,
+   "name": "D3D_UpdateProjectionViewportTransform"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1820928,
+   "name": "CMiniport_InitHardware"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1824608,
+   "name": "CMiniport_IsFlipPending"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1827167,
+   "name": "CMiniport_GetDisplayCapabilities"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1828544,
+   "name": "D3DDevice_SetStreamSource_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829040,
+   "name": "D3DDevice_RunVertexStateShader_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829136,
+   "name": "D3DDevice_LoadVertexShader_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829280,
+   "name": "D3DDevice_LoadVertexShaderProgram"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829424,
+   "name": "D3DDevice_SelectVertexShaderDirect_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829520,
+   "name": "D3DDevice_SelectVertexShader_0__LTCG_eax1_ebx2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1829760,
+   "name": "D3DDevice_SetShaderConstantMode_0__LTCG_eax1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1830832,
+   "name": "D3DDevice_CreateVertexShader"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1831488,
+   "name": "D3DDevice_SetVertexShader"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1831872,
+   "name": "D3DDevice_SetVertexShaderConstant1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1831968,
+   "name": "D3DDevice_SetVertexShaderConstant1Fast"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1832048,
+   "name": "D3DDevice_SetVertexShaderConstant4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1832224,
+   "name": "D3DDevice_SetVertexShaderConstantNotInlineFast"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1832448,
+   "name": "D3DDevice_SetVertexShaderConstantNotInline_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1832544,
+   "name": "D3DDevice_GetVertexShaderDeclaration"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1833568,
+   "name": "D3DDevice_SetVertexShaderInput"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1841376,
+   "name": "CDevice_SetStateVB_8"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1841808,
+   "name": "CDevice_SetStateUP_0__LTCG_esi1"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1850368,
+   "name": "D3DDevice_RunPushBuffer"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1851280,
+   "name": "D3DDevice_BeginPushBuffer"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1851408,
+   "name": "D3DDevice_EndPushBuffer"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1857760,
+   "name": "D3DDevice_DrawVerticesUP"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1858192,
+   "name": "D3DDevice_DrawIndexedVerticesUP"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1858576,
+   "name": "D3DDevice_DrawVertices_4__LTCG_ecx2_eax3"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1858992,
+   "name": "D3DDevice_DrawIndexedVertices"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1859904,
+   "name": "D3DDevice_SetVertexData2f"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1859968,
+   "name": "D3DDevice_SetVertexData4f_16"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860064,
+   "name": "D3DDevice_SetVertexData2s"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860144,
+   "name": "D3DDevice_SetVertexData4s"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860240,
+   "name": "D3DDevice_SetVertexData4ub"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860336,
+   "name": "D3DDevice_SetVertexDataColor"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860432,
+   "name": "D3DDevice_Begin"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860496,
+   "name": "D3DDevice_End"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1860800,
+   "name": "D3D_AllocContiguousMemory"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1861300,
+   "name": "D3D_ClearStateBlockFlags"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1863701,
+   "name": "D3DDevice_CreateStateBlock"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1864000,
+   "name": "D3DDevice_BeginStateBlock"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1864176,
+   "name": "D3DDevice_CreatePixelShader"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1864352,
+   "name": "D3DDevice_SetPixelShader_0__LTCG_eax_handle"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1864896,
+   "name": "D3DDevice_SetPixelShaderConstant_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1866560,
+   "name": "D3DDevice_CreateTexture2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1866784,
+   "name": "D3DTexture_GetSurfaceLevel2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1866928,
+   "name": "D3DCubeTexture_GetCubeMapSurface2"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1872656,
+   "name": "D3DDevice_Swap_0"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1872896,
+   "name": "D3DDevice_SetBackBufferScale"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1873392,
+   "name": "Direct3D_CreateDevice_4"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1876384,
+   "name": "D3DDevice_UpdateOverlay"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1876752,
+   "name": "D3DDevice_EnableOverlay"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1876864,
+   "name": "D3DDevice_GetOverlayUpdateStatus"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1924968,
+   "name": "D3D_g_DeferredTextureState"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1924968,
+   "name": "D3D_g_DeferredTextureState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1934872,
+   "name": "D3D_g_pDevice"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1934888,
+   "name": "D3D_g_RenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1934888,
+   "name": "D3D_g_RenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1934888,
+   "name": "D3D_g_RenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3DRS_FogEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3D_g_DeferredRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3DRS_FogEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3D_g_DeferredRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3DRS_FogEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935256,
+   "name": "D3D_g_DeferredRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3DRS_PSTextureModes"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3D_g_ComplexRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3DRS_PSTextureModes"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3D_g_ComplexRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3DRS_PSTextureModes"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935432,
+   "name": "D3D_g_ComplexRenderState"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935444,
+   "name": "D3DRS_FillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935444,
+   "name": "D3DRS_FillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935444,
+   "name": "D3DRS_FillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935448,
+   "name": "D3DRS_BackFillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935448,
+   "name": "D3DRS_BackFillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935448,
+   "name": "D3DRS_BackFillMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935452,
+   "name": "D3DRS_TwoSidedLighting"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935452,
+   "name": "D3DRS_TwoSidedLighting"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935452,
+   "name": "D3DRS_TwoSidedLighting"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935464,
+   "name": "D3DRS_StencilEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935464,
+   "name": "D3DRS_StencilEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935464,
+   "name": "D3DRS_StencilEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935468,
+   "name": "D3DRS_StencilFail"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935468,
+   "name": "D3DRS_StencilFail"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935468,
+   "name": "D3DRS_StencilFail"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935472,
+   "name": "D3DRS_FrontFace"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935472,
+   "name": "D3DRS_FrontFace"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935472,
+   "name": "D3DRS_FrontFace"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935476,
+   "name": "D3DRS_CullMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935476,
+   "name": "D3DRS_CullMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935476,
+   "name": "D3DRS_CullMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935484,
+   "name": "D3DRS_ZBias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935484,
+   "name": "D3DRS_ZBias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935484,
+   "name": "D3DRS_ZBias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935488,
+   "name": "D3DRS_LogicOp"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935488,
+   "name": "D3DRS_LogicOp"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935488,
+   "name": "D3DRS_LogicOp"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935496,
+   "name": "D3DRS_MultiSampleAntiAlias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935496,
+   "name": "D3DRS_MultiSampleAntiAlias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935496,
+   "name": "D3DRS_MultiSampleAntiAlias"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935500,
+   "name": "D3DRS_MultiSampleMask"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935500,
+   "name": "D3DRS_MultiSampleMask"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935500,
+   "name": "D3DRS_MultiSampleMask"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935504,
+   "name": "D3DRS_MultiSampleMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935504,
+   "name": "D3DRS_MultiSampleMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935504,
+   "name": "D3DRS_MultiSampleMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935508,
+   "name": "D3DRS_MultiSampleRenderTargetMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935508,
+   "name": "D3DRS_MultiSampleRenderTargetMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935508,
+   "name": "D3DRS_MultiSampleRenderTargetMode"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935520,
+   "name": "D3DRS_SampleAlpha"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935520,
+   "name": "D3DRS_SampleAlpha"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935520,
+   "name": "D3DRS_SampleAlpha"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935524,
+   "name": "D3DRS_Dxt1NoiseEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935524,
+   "name": "D3DRS_Dxt1NoiseEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935524,
+   "name": "D3DRS_Dxt1NoiseEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935528,
+   "name": "D3DRS_YuvEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935528,
+   "name": "D3DRS_YuvEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935528,
+   "name": "D3DRS_YuvEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935532,
+   "name": "D3DRS_OcclusionCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935532,
+   "name": "D3DRS_OcclusionCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935532,
+   "name": "D3DRS_OcclusionCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935536,
+   "name": "D3DRS_StencilCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935536,
+   "name": "D3DRS_StencilCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935536,
+   "name": "D3DRS_StencilCullEnable"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935540,
+   "name": "D3DRS_RopZCmpAlwaysRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935540,
+   "name": "D3DRS_RopZCmpAlwaysRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935540,
+   "name": "D3DRS_RopZCmpAlwaysRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935544,
+   "name": "D3DRS_RopZRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935544,
+   "name": "D3DRS_RopZRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935544,
+   "name": "D3DRS_RopZRead"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935548,
+   "name": "D3DRS_DoNotCullUncompressed"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935548,
+   "name": "D3DRS_DoNotCullUncompressed"
+  },
+  {
+   "library": "D3D8",
+   "kind": "unknown",
+   "address": 1935548,
+   "name": "D3DRS_DoNotCullUncompressed"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1938936,
+   "name": "D3D_g_Stream"
+  },
+  {
+   "library": "D3D8LTCG",
+   "kind": "unknown",
+   "address": 1938936,
+   "name": "D3D_g_Stream"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089220,
+   "name": "g_DeviceTypeInfoTableBegin"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089228,
+   "name": "g_DeviceTypeInfoTableEnd"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089264,
+   "name": "g_DeviceType_Gamepad"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089364,
+   "name": "g_DeviceType_IRDongle"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089440,
+   "name": "g_DeviceType_MU"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2089660,
+   "name": "MU_Init"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2090451,
+   "name": "XInitDevices"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2090697,
+   "name": "IUsbInit_GetMaxDeviceTypeCount"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093189,
+   "name": "GetTypeInformation_8"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093244,
+   "name": "GetTypeInformation_4"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093386,
+   "name": "XGetDevices"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093420,
+   "name": "XGetDeviceChanges"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093529,
+   "name": "XInputOpen"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093615,
+   "name": "XInputClose"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2093627,
+   "name": "XInputGetCapabilities"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2094099,
+   "name": "XInputGetState"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2094214,
+   "name": "XInputSetState"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2094265,
+   "name": "XInputPoll"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2097556,
+   "name": "XID_fCloseDevice"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2105005,
+   "name": "XGetDeviceEnumerationStatus"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2229996,
+   "name": "XapiThreadNotifyRoutineList"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2254112,
+   "name": "_tls_index"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2254116,
+   "name": "g_XapiAltLett_MU"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2254120,
+   "name": "g_XapiMountedMUs"
+  },
+  {
+   "library": "XAPILIB",
+   "kind": "unknown",
+   "address": 2373000,
+   "name": "g_XapiCurrentTopLevelFilter"
+  }
+ ]
+}
