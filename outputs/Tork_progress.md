@@ -1,5 +1,9 @@
 # Tork static recompilation progress
 
+## Latest work — 2026-12-16
+
+Optimized the D3D8 texture bind path using the 2026-12-15 37.7-minute run log: ordinary texture binds no longer scan the entire cache to recover their cache entry, and bare rendered surfaces are matched through a small slot-ordered index. This targets the prior profile's hottest host path and the run's 22.2 million texture binds. The Windows release build succeeded; a comparable gameplay run is still needed to measure the FPS change. Details: [texture lookup performance note](Tork_texture_lookup_performance_2026-12-16.md).
+
 Updated 2026-12-14. **The Windows build displays textured terrain and the HUD through the thorn stair section.** A 720-second bounded replay reached the thorn obstacle after the canyon and cave sequence; the scripted run ended there with one life. Later levels and full-game completion remain unverified. Audio stayed below full scale with no XAudio2 dry-queue warnings or DirectSound gap reports. See the [current audio and compatibility results](Tork_compatibility_and_sound_2026-12-14.md), [launch the build](../work/Tork_pipeline/port/run_tork.bat), or [view the thorn stair frame](tork_1216_bridge_try3__s00033004.bmp).
 
 ## Automated lift

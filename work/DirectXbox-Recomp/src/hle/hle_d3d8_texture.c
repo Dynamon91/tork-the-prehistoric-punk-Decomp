@@ -107,6 +107,55 @@ typedef struct {
 static texture_entry g_textures[TEXTURE_CACHE_MAX];
 static int           g_texture_count;
 
+/* Bare render surfaces are rare compared with texture binds. Keep their
+ * stable cache slots in cache order so surface matching does not scan every
+ * uploaded texture on every SetTexture. */
+static texture_entry *g_rendered_surfaces[TEXTURE_CACHE_MAX];
+static int            g_rendered_surface_count;
+static int            g_rendered_surface_overflow;
+
+static void rendered_surface_track(texture_entry *e)
+{
+    int i, slot = (int)(e - g_textures);
+
+    if (g_rendered_surface_overflow || !e->rendered || e->va != 0)
+        return;
+    for (i = 0; i < g_rendered_surface_count; i++) {
+        int current = (int)(g_rendered_surfaces[i] - g_textures);
+        if (current == slot)
+            return;
+        if (current > slot)
+            break;
+    }
+    if (g_rendered_surface_count >= TEXTURE_CACHE_MAX) {
+        /* Keep the old full-table behavior if an invariant is ever broken. */
+        g_rendered_surface_overflow = 1;
+        return;
+    }
+    if (i < g_rendered_surface_count)
+        memmove(&g_rendered_surfaces[i + 1], &g_rendered_surfaces[i],
+                (size_t)(g_rendered_surface_count - i) * sizeof g_rendered_surfaces[0]);
+    g_rendered_surfaces[i] = e;
+    g_rendered_surface_count++;
+}
+
+static void rendered_surface_untrack(texture_entry *e)
+{
+    int i;
+
+    if (g_rendered_surface_overflow || !e->rendered || e->va != 0)
+        return;
+    for (i = 0; i < g_rendered_surface_count; i++) {
+        if (g_rendered_surfaces[i] == e) {
+            g_rendered_surface_count--;
+            if (i < g_rendered_surface_count)
+                memmove(&g_rendered_surfaces[i], &g_rendered_surfaces[i + 1],
+                        (size_t)(g_rendered_surface_count - i) * sizeof g_rendered_surfaces[0]);
+            return;
+        }
+    }
+}
+
 /* A memo in front of the lookup by identity (va, data, format, size): with
  * the cache full, scanning 512 entries at every bind was TimeSplitters 2's
  * largest host-side cost. A memo holds only while g_tex_gen is what it was
@@ -613,6 +662,7 @@ static void entry_count(texture_entry *e, const texture_layout *t)
 /* Releases an entry's host texture and empties the slot. */
 static void entry_release(texture_entry *e)
 {
+    rendered_surface_untrack(e);
     if (e->host)
         host_ReleaseTexture(e->host);
     g_tex_bytes -= e->bytes;
@@ -819,12 +869,16 @@ static void framebuffer_probe(texture_entry *e, unsigned long now)
 }
 
 static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va,
-                                              const texture_layout *t, int source)
+                                              const texture_layout *t, int source,
+                                              texture_entry **entry_out)
 {
     unsigned long now = hle_d3d8_shadow_swaps();
     uint32_t data = HLE_MEM32(va + 4), format = HLE_MEM32(va + 12), size = HLE_MEM32(va + 16);
     texture_entry *e = NULL;
     int i;
+
+    if (entry_out)
+        *entry_out = NULL;
 
     for (i = 0; i < g_texture_count; i++) {
         texture_entry *c = &g_textures[i];
@@ -881,13 +935,14 @@ static IDirect3DTexture8 *framebuffer_texture(IDirect3DDevice8 *dev, uint32_t va
             }
         }
     }
+    if (entry_out)
+        *entry_out = e;
     return e->host;
 }
 
 static IDirect3DTexture8 *rendered_surface_for(uint32_t data, uint32_t format, uint32_t size,
                                                unsigned long now);
-static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size,
-                                   unsigned long now);
+static texture_entry *rendered_surface_find(uint32_t data, uint32_t format, uint32_t size);
 static void rendered_surface_drawn(uint32_t data, uint32_t format, uint32_t size,
                                    unsigned long now);
 
@@ -920,13 +975,17 @@ static int tex_trace_data(uint32_t data, unsigned long now)
     return 1;
 }
 
-static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
+static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va,
+                                       texture_entry **entry_out)
 {
     unsigned long now = hle_d3d8_shadow_swaps();
     texture_layout t;
     texture_entry *e = NULL;
     uint32_t data = obj_field(va, 4), format = obj_field(va, 12), size = obj_field(va, 16);
     int i;
+
+    if (entry_out)
+        *entry_out = NULL;
 
     /* Memory the title rendered into as a bare surface: the host's drawing
      * is the content (hle_d3d8_render_surface). First, even over frame-buffer
@@ -942,14 +1001,19 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
      * screen, sampled by the night and thermal vision for their trail, and
      * the stale loading screen the surface still held was laid over the
      * view. */
-    if (!(hle_d3d8_is_framebuffer(data & 0x0FFFFFFFu) &&
-          !rendered_surface_recent(data, format, size, now))) {
-        IDirect3DTexture8 *rs = rendered_surface_for(data, format, size, now);
-        if (rs) {
-            if (tex_trace_data(data, now))
-                fprintf(stderr, "[TEX-TRACE] swap %lu va 0x%08X data 0x%08X: a rendered "
-                        "surface over this memory answers\n", now, va, data);
-            return rs;
+    {
+        texture_entry *surface = rendered_surface_find(data, format, size);
+        if (!(hle_d3d8_is_framebuffer(data & 0x0FFFFFFFu) &&
+              !(surface && now - surface->drawn_swap <= 2u))) {
+            if (surface) {
+                surface->used_swap = now;
+                if (entry_out)
+                    *entry_out = surface;
+                if (tex_trace_data(data, now))
+                    fprintf(stderr, "[TEX-TRACE] swap %lu va 0x%08X data 0x%08X: a rendered "
+                            "surface over this memory answers\n", now, va, data);
+                return surface->host;
+            }
         }
     }
     /* A colour texture over the device's depth buffer: the title reading
@@ -975,7 +1039,7 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
                 drawn = g_textures[i].host && g_textures[i].va == va && g_textures[i].rendered &&
                         !g_textures[i].framebuffer;
             if (!drawn) {
-                IDirect3DTexture8 *dt = framebuffer_texture(dev, va, &t, FB_DEPTH);
+                IDirect3DTexture8 *dt = framebuffer_texture(dev, va, &t, FB_DEPTH, entry_out);
                 if (dt)
                     return dt;
             }
@@ -986,7 +1050,7 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
      * must be refreshed every frame, which a cache hit would skip. */
     if (hle_d3d8_is_framebuffer(data & 0x0FFFFFFFu) && read_layout(va, &t) &&
         can_be_screen(&t)) {
-        IDirect3DTexture8 *fb = framebuffer_texture(dev, va, &t, FB_SCREEN);
+        IDirect3DTexture8 *fb = framebuffer_texture(dev, va, &t, FB_SCREEN, entry_out);
         if (fb)
             return fb;
     }
@@ -1022,6 +1086,8 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
                 e && e->framebuffer ? ", frame buffer" : "",
                 e ? e->quick : 0u, read_layout(va, &t) ? texel_sample(&t) : 0u);
     if (e) {
+        if (entry_out)
+            *entry_out = e;
         e->used_swap = now;
         /* RECOMP_HLE_D3D8_TEX_EVERY_BIND=1: check the texels at every bind,
          * not only the first bind of a frame. A title that rewrites one
@@ -1062,7 +1128,7 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
      * the guest side, so they are zeros; the host's frame goes in instead, and
      * the entry is marked so the zeros never overwrite it. */
     if (hle_d3d8_is_framebuffer(t.phys) && can_be_screen(&t)) {
-        IDirect3DTexture8 *fb = framebuffer_texture(dev, va, &t, FB_SCREEN);
+        IDirect3DTexture8 *fb = framebuffer_texture(dev, va, &t, FB_SCREEN, entry_out);
         if (fb)
             return fb;
     }
@@ -1094,6 +1160,8 @@ static IDirect3DTexture8 *host_texture(IDirect3DDevice8 *dev, uint32_t va)
     g_uploads++;
     entry_count(e, &t);
     enforce_budget(now);         /* this one was used now, so it stays */
+    if (entry_out)
+        *entry_out = e;
     return e->host;
 }
 
@@ -1773,6 +1841,7 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
     e->format = format;
     e->size = size;
     e->rendered = 1;
+    rendered_surface_track(e);
     e->checked_swap = e->used_swap = e->drawn_swap = now;
     fprintf(stderr, "[HLE-D3D8] shadow render target surface 0x%08X: format 0x%02X %ux%u "
             "at 0x%08X, sampled by any texture over that memory\n",
@@ -1780,34 +1849,33 @@ IDirect3DTexture8 *hle_d3d8_render_surface(IDirect3DDevice8 *dev, uint32_t surfa
     return e->host;
 }
 
+/* The first bare render surface over these pixels, in the same slot order as
+ * the cache scan this replaces. */
+static texture_entry *rendered_surface_find(uint32_t data, uint32_t format, uint32_t size)
+{
+    int i, count = g_rendered_surface_overflow ? g_texture_count : g_rendered_surface_count;
+
+    for (i = 0; i < count; i++) {
+        texture_entry *c = g_rendered_surface_overflow ? &g_textures[i] : g_rendered_surfaces[i];
+        if (c->host && c->rendered && c->va == 0 && c->data == data &&
+            same_pixels(c->format, c->size, format, size))
+            return c;
+    }
+    return NULL;
+}
+
 /* hle_d3d8_render_surface made that surface the target again. */
 static void rendered_surface_drawn(uint32_t data, uint32_t format, uint32_t size,
                                    unsigned long now)
 {
-    int i;
+    int i, count = g_rendered_surface_overflow ? g_texture_count : g_rendered_surface_count;
 
-    for (i = 0; i < g_texture_count; i++) {
-        texture_entry *c = &g_textures[i];
+    for (i = 0; i < count; i++) {
+        texture_entry *c = g_rendered_surface_overflow ? &g_textures[i] : g_rendered_surfaces[i];
         if (c->host && c->rendered && c->va == 0 && c->data == data &&
             same_pixels(c->format, c->size, format, size))
             c->drawn_swap = now;
     }
-}
-
-/* Whether the rendered surface over this memory has been drawn into lately:
- * within the last two Swaps. */
-static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size,
-                                   unsigned long now)
-{
-    int i;
-
-    for (i = 0; i < g_texture_count; i++) {
-        texture_entry *c = &g_textures[i];
-        if (c->host && c->rendered && c->va == 0 && c->data == data &&
-            same_pixels(c->format, c->size, format, size))
-            return now - c->drawn_swap <= 2u;
-    }
-    return 0;
 }
 
 /* The host render target a texture's memory was drawn into as a bare
@@ -1815,17 +1883,11 @@ static int rendered_surface_recent(uint32_t data, uint32_t format, uint32_t size
 static IDirect3DTexture8 *rendered_surface_for(uint32_t data, uint32_t format, uint32_t size,
                                                unsigned long now)
 {
-    int i;
-
-    for (i = 0; i < g_texture_count; i++) {
-        texture_entry *c = &g_textures[i];
-        if (c->host && c->rendered && c->va == 0 && c->data == data &&
-            same_pixels(c->format, c->size, format, size)) {
-            c->used_swap = now;
-            return c->host;
-        }
-    }
-    return NULL;
+    texture_entry *c = rendered_surface_find(data, format, size);
+    if (!c)
+        return NULL;
+    c->used_swap = now;
+    return c->host;
 }
 
 /* 1x1 opaque white, created once, never evicted. */
@@ -2186,6 +2248,7 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
     {
         IDirect3DDevice8 *dev = hle_d3d8_shadow_device();
         IDirect3DTexture8 *host = NULL;
+        texture_entry *bound_entry = NULL;
 
         if (!dev || stage >= MAX_STAGES)
             return;
@@ -2211,11 +2274,11 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
                 report();
                 return;
             }
-            host = host_texture(dev, texture);
+            host = host_texture(dev, texture, &bound_entry);
         }
         hle_d3d8_note_stage_texels(stage, texture ? obj_field(texture, 4) & 0x0FFFFFFFu : 0u);
         g_bound[stage] = host;
-        g_bound_entry[stage] = NULL;
+        g_bound_entry[stage] = bound_entry;
         if (stage == 0) {
             /* Whether this draw is one of the title's full-screen passes over
              * its own frame. Nothing else binds the frame buffer as stage 0,
@@ -2223,24 +2286,9 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
             g_stage0_framebuffer = 0;
             g_stage0_fb_size = 0;
         }
-        {
-            int i;
-            for (i = 0; host && i < g_texture_count; i++) {
-                texture_entry *entry = &g_textures[i];
-                if (entry->host != host)
-                    continue;
-                if (!g_bound_entry[stage])
-                    g_bound_entry[stage] = entry;
-                if (stage == 0 && entry->framebuffer == FB_SCREEN) {
-                    g_stage0_framebuffer = 1;
-                    g_stage0_fb_size = texture ? obj_field(texture, 16) : 0;
-                }
-                /* The first matching cache entry remains the bound entry; for
-                 * stage zero, keep scanning only if its screen-framebuffer
-                 * flag still has not been found. */
-                if (g_bound_entry[stage] && (stage != 0 || g_stage0_framebuffer))
-                    break;
-            }
+        if (stage == 0 && bound_entry && bound_entry->framebuffer == FB_SCREEN) {
+            g_stage0_framebuffer = 1;
+            g_stage0_fb_size = texture ? obj_field(texture, 16) : 0;
         }
         /* The host pixel shader samples every stage whatever its operation
          * (d3d8_shaders.c), and an unbound D3D11 slot reads as zero, so a
@@ -2259,10 +2307,7 @@ static void shadow_set_texture(uint32_t stage, uint32_t texture)
                                                                         : NULL));
         g_bound_count++;
         if (hle_d3d8_trace_on()) {
-            int fb = 0, i;
-            for (i = 0; host && i < g_texture_count; i++)
-                if (g_textures[i].host == host && g_textures[i].framebuffer)
-                    fb = 1;
+            int fb = bound_entry && bound_entry->framebuffer;
             fprintf(stderr, "[TRACE swap %lu] SetTexture stage %u <- 0x%08X common 0x%08X "
                     "data 0x%08X format 0x%08X size 0x%08X -> %s\n",
                     hle_d3d8_shadow_swaps(), stage, texture,
